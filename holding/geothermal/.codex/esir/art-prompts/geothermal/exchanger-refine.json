@@ -1,0 +1,9 @@
+{
+  "preview_task_id": "01a1ac67-3c23-7560-a8f2-b1ef85268ec1",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": ["glb"],
+  "texture_prompt": "Industrial geothermal heat exchanger with clearly distinct primary and secondary circuits. Weathered medium-gray steel tube bundle and foundation. The left brine manifold has oxidized copper-brown mineral deposits and rugged dark-steel couplings. The right water manifold has clean pale matte ceramic insulation and brushed steel fittings. Aged brass valve wheels, small amber inspection glass, realistic maintained seals. Strong material separation, non-emissive PBR surfaces, no text, logos, terrain or baked shadows.",
+  "response_format": "json"
+}

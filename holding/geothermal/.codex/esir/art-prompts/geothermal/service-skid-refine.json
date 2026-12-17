@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1acdf-02f7-73be-8c3c-82936254ae03",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR geothermal maintenance skid. Weathered medium-gray steel frame and manifold. Replaceable filter canisters in pale matte ceramic with dark sealing collars. Small aged brass dosing pump, copper-brown treatment plumbing and dark blue-gray sealed parts locker. Strong readable material blocks, maintained gaskets and couplings, restrained amber inspection details. Realistic non-emissive PBR surfaces. No lettering, logos, terrain, smoke or baked shadows.",
+  "response_format": "json"
+}

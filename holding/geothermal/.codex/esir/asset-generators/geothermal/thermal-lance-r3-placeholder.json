@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "thermal-lance-r3-placeholder-shadow",
+  "asset_name": "thermal-lance-rig",
+  "asset_role": "motion",
+  "render_manifest_sha256": "765d514f6ad04d0e60b43afef445c03f7028b3758a1ead553af0ad3a71b8b7a6",
+  "pass": "Shadow",
+  "edges": ["right"],
+  "reason": "Use the existing completed lance shadows as explicitly accepted placeholder art. Preserve their exact pixels and the failed border diagnostic; further renders are deferred.",
+  "decision": {
+    "path": ".codex/esir/asset-generators/geothermal/render-deferral.json",
+    "sha256": "9a5d4e82f046f47cefd55f3aeddca214bcf3301ea3795bbf2f016c44595e2043"
+  },
+  "completion": {
+    "path": "output/geothermal-completion-r1/lance-recovery-r3-completion.json",
+    "sha256": "d3bf54453bcc70781b7bb39955edd1cbab205dfcb367f63135e6cba7ed9368ca"
+  },
+  "diagnostic": {
+    "path": "output/geothermal-completion-r1/lance-motion-region-diagnostic-r1.json",
+    "sha256": "183aa6d88e790bd9f00136889add39d15239c89f5afed45ab3c4b467370a1ddf"
+  }
+}

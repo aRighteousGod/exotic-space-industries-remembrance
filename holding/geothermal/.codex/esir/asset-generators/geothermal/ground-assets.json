@@ -1,0 +1,38 @@
+{
+  "assets": [
+    {
+      "name": "encasement",
+      "source": ".factorio-qc\\managed\\44b5e9abb5d943028b6b861b65579f85\\remaining-pilots-r6\\encasement",
+      "review": "output\\geothermal-completion-r1\\ground-reviews\\encasement-native-final.json",
+      "icon_review": "output\\geothermal-completion-r1\\ground-icons-r1\\cocoon-icon-review.json",
+      "upper": [
+        {
+          "size": 2,
+          "source": ".factorio-qc\\managed\\44b5e9abb5d943028b6b861b65579f85\\encasement-upper-bands-r2\\band-2\\render",
+          "review": "output\\geothermal-completion-r1\\ground-reviews\\upper-2-native-final.json"
+        },
+        {
+          "size": 3,
+          "source": ".factorio-qc\\managed\\44b5e9abb5d943028b6b861b65579f85\\encasement-upper-motion-r2\\render",
+          "review": "output\\geothermal-completion-r1\\ground-reviews\\upper-3-native-final.json"
+        },
+        {
+          "size": 5,
+          "source": ".factorio-qc\\managed\\44b5e9abb5d943028b6b861b65579f85\\encasement-upper-bands-r2\\band-5\\render",
+          "review": "output\\geothermal-completion-r1\\ground-reviews\\upper-5-native-final.json"
+        },
+        {
+          "size": 9,
+          "source": ".factorio-qc\\managed\\44b5e9abb5d943028b6b861b65579f85\\encasement-upper-bands-r2\\band-9\\render",
+          "review": "output\\geothermal-completion-r1\\ground-reviews\\upper-9-native-final.json"
+        }
+      ]
+    },
+    {
+      "name": "blight",
+      "source": ".factorio-qc\\managed\\44b5e9abb5d943028b6b861b65579f85\\blight-r1\\render",
+      "review": "output\\geothermal-completion-r1\\ground-reviews\\blight-native-final.json",
+      "icon_review": "output\\geothermal-completion-r1\\ground-icons-r1\\blight-icon-review.json"
+    }
+  ]
+}

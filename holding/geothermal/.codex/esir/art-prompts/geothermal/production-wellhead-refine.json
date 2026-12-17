@@ -1,0 +1,9 @@
+{
+  "preview_task_id": "01a1ac41-1c0c-7604-9168-35e2f12d02c6",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": ["glb"],
+  "texture_prompt": "Geothermal pressure wellhead. Weathered medium-gray oxidized steel cylinder, thick bolted casing flange, pale matte ceramic pipe collars, aged brass valve wheel and gauges, restrained amber inspection glass. Mineral staining around the hot outlet, graphite seals at couplings. Functional early-industrial machinery with readable large material regions and maintained fittings. Physically based materials with matte roughness. No text, logos, terrain, baked shadows or large pure-black surfaces.",
+  "response_format": "json"
+}

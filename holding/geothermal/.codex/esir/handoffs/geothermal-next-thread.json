@@ -1,0 +1,605 @@
+{
+  "schema": 1,
+  "captured_at_utc": "2026-11-17T05:05:39Z",
+  "display_timezone": "America/Chicago",
+  "goal_status": "Complete for the user-revised alpha scope, including the Sterile Barrier connection fix; explicit deferrals and evidence qualifications preserved.",
+  "current_checkpoint": {
+    "status": "complete",
+    "active_jobs": [],
+    "pending_questions": [],
+    "remaining_authorized_work": [],
+    "evidence": "output/geothermal-completion-r1/completion-evidence-r3.json",
+    "reconciliation": {
+      "verdict": "pass",
+      "bindings": 364,
+      "prior_bindings_reconciled": 344,
+      "feature_media": 295,
+      "feature_sources": 169
+    },
+    "barrier": {
+      "native_run": "be4afdecae0a4f0e86095bb34bbf9cfd",
+      "native_images": 7,
+      "appearance": "All 16 adjacency masks, horizontal/vertical runs, live T-cross-T, dense blocks and night pass. Vanilla dense ground filler remains alpha material.",
+      "quick_assertions": 4241,
+      "strict_assertions": 6464,
+      "strict_rows": 3,
+      "strict_phases": 7,
+      "strict_scope": "Scoped static, final data, native phases; standalone structural assets passed separately.",
+      "qualification": "output/geothermal-completion-r1/barrier-connections-r1/qualification.json",
+      "asset_audit": "output/geothermal-completion-r1/barrier-connections-r1/qc-assets-audit.json",
+      "retired_media": 12,
+      "closed": true
+    },
+    "packages": {
+      "run_id": "a438784f082441728df431b797656466",
+      "count": 10,
+      "promotion_targets": 75,
+      "retired_lance_absent": 3,
+      "retired_barrier_absent": 12,
+      "closed": true,
+      "audit": "output/geothermal-completion-r1/current-package-r1/audit.json"
+    },
+    "audio": "All 36 field families resolved for alpha. Accepted Collapse R2 ships; Pulse unchanged. Inherited character remains placeholder quality. Rumble deferred; reminder already answered. No listening question remains.",
+    "protected_audio_cleanup": "R5 task closed with managed status failed/protected-error after one authorized changelog line changed following staging. Exact delta, original fingerprints and payload preserved; native/user acceptance separate. Do not force cleanup or repeat review.",
+    "deferred": [
+      "Further Blender renders and14 remaining machinery families",
+      "Organ motion corrections; root framing failure retained",
+      "Quench replacement held; prompt already delivered",
+      "Geological Rumble and combined ambient mix",
+      "Purge visible tip overrun",
+      "Bloom-unit redesign and alpha art/audio polish"
+    ],
+    "release_boundaries": [
+      "Packaged-ZIP engine loading",
+      "Broad full QC",
+      "Broader crafting-tab/research-stage and physical GUI input reviews",
+      "Localized layout/native-speaker review"
+    ],
+    "versions": {
+      "main": "1.4.04",
+      "engine": "2.1.24"
+    },
+    "supersedes": "All fields below this current_checkpoint are historical saved checkpoints, not live jobs or instructions. Preserve their original evidence verdicts."
+  },
+  "audio_shipping_current": {
+    "status": "R3 closed successfully. User accepted remaining seven machine/creature sound representatives for alpha, generally placeholder quality; audio-native-r3/human-acceptance.json binds unchanged full sound-family definitions. Revisit note added.",
+    "promotion": "Accepted Collapse R2 copied byte-exact to Graphics7 sounds/geothermal/mantle-collapse.ogg; SHA305ebf74da6055b3ec6252f6215639374cf218e2621d316274b5fd6576fbbb18. Original retained outside shipping. Pulse/rumble unchanged; main1.4.04.",
+    "evidence": "output/geothermal-completion-r1/audio-shipping-r1/promotion-executed.json and qc-quick-audit.json",
+    "quick": "265ed069733b4657b06397c77669e410 passed/closed;2348native assertions, archive CRC/hash bindings pass.",
+    "running": "Strict qc-targeted one-file scope; session29359. Inspect audio-shipping-r1/qc-targeted-result.json/log before proceeding. No final-data dump is selected by this sound-only scope; assets plus native final-prototype checks are the declared gate.",
+    "next": "After Strict completes/audit, stage fresh audio-native-r4 with wrapper stage audio-native-r4 --shipping. Prepared fixture adds full hit-effect graph/final minability and real player repair/mining events;13cases expected. Host4tests/2CLIrefusals and Lua parse pass. No live client now.",
+    "remaining": "Trace4hit effects/2Bloom mining groups, listen to SterileBarrier repair/mining (and any newly resolved hit sounds), current package and finaldocs. Rumble and art deferrals preserved."
+  },
+  "lance_death_fix_current": {
+    "issue": "User reported sprite parts remaining after lance death; R2 transcript confirms review-button deaths at ticks 51698 and 53230.",
+    "cause": "Private encyclopedia-based scene creates its worker without a production installation, then killed only the body.",
+    "fix": "audio-fixture/scenes.lua retains exact worker ownership; button death and existing tick invalidation cleanup remove owned helpers idempotently.",
+    "shipping_changes": "None. Production installation cleanup passed unchanged; no renders.",
+    "run_id": "84d41006f1964b7e81a3a4d07b14763f",
+    "native": "Passed 196 lifecycle assertions across 49 cases: four lance facings plus three other rigs; scene button/external death/silent destruction; production death/mining/raised and silent destruction. Existing 12 audio cases also pass.",
+    "dossier": "output/geothermal-completion-r1/audio-native-r3",
+    "next": "Completed and closed after user's alpha sound acceptance. Do not repeat stage/test/launch/close; see audio_shipping_current.",
+    "verification": "audio-native-r3/death-cleanup-verification.json binds all196checks/49cases and fixture hashes; README.md and reported-issue.json retain diagnosis/old controls. Host4tests/2CLIrefusals and Lua syntax pass.",
+    "sound_acceptance": "User: Suitable in-game. Pulse and Collapse R2 accepted for native volume, presence and factory mixing; exact hashes in audio-native-r2/human-acceptance.json. R2 is closed. Rumble remains deferred; inherited families remain separate.",
+    "supersedes": "Older pending Pulse/Collapse question and open R2 client descriptions below. Goal remains active."
+  },
+  "closeout_evidence_current": {
+    "as_of": "2026-11-17T02:49:00Z",
+    "previous_goal_turn": "Progress: camera gates closed, private audio fixture corrected and native12cases passed; listening question issued.",
+    "this_goal_turn": "Progress: classified all36native sound field families, discovered explicit remaining coverage gaps, reconciled344bindings/current307media and corrected stale completion documentation.",
+    "evidence": "output/geothermal-completion-r1/completion-evidence-r2.json",
+    "ownership": "output/geothermal-completion-r1/media-ownership-closeout-r2.json:pass307media/166sources,no exclusive featuremedia inG6",
+    "sounds": "audio-native-r2/family-listening-map.json and remaining-sounds.md:21direct fieldfamilies/eightrepresentatives,includingroot alreadyinpendingquestion. Fourindirect hiteffects needfinalsoundtrace; twoBloommininggroups needfinalminability; SterileBarrierrepair/mining needactualinteraction. FourgroupsnoordinaryGUI,onemetadata,twobodydeathfieldslinkedtofullmix.",
+    "constraints": "Do not modify the bound audio fixture sources while client44420 remains open; extend only in fresh context after this listening run closes. Pulse/collapse question remains pending, do not repeat. No newrender, engine/performance/MP/camera/lance rerun or package launched.",
+    "locale": "All eight currentinterface files have325matching keys,no duplicates. Checklist former324count corrected; EnglishBloomdescription review recorded separately from otherlocalized layouts.",
+    "completion": "Not achieved. Sound acceptance/coverage, collapsepromotion,resulting focusedchecks,currentpackage/finaldocs remain; explicitrender/quench/rumbledeferrals preserved."
+  },
+  "audio_current": {
+    "as_of": "2026-11-17T02:36:00Z",
+    "direction": "User: Keep rumble deferred; review the other sounds. Do not repeat the reminder or reopen R4.",
+    "status": "R1run24dff8cb207148ae90cadd42d3f42a65 FAILED/CLOSED/pinned:11casespassed, maskingfactory0products. Corrected private recipeenable/nativegrid. R2e87b6369d82b4168aed87c7859e0f6c7 PASSED all12cases,28productsperassembler;31canonicaldefinitions/36fieldfamilies/9candidate routes/2nativeunitdeathlayers. Stoppedseed/settings/sourcebindings verified.",
+    "candidate": "Accepted Collapse R2 SHA305ebf74da6055b3ec6252f6215639374cf218e2621d316274b5fd6576fbbb18, copied only into the private helper; shipping unchanged.",
+    "evidence": "output/geothermal-completion-r1/audio-native-r2/native-audit.json",
+    "runner": "output/geothermal-completion-r1/run-audio-review-r1.py",
+    "client": "PID44420 initialized/loadedverifiedsave, audioenabled, no loggedstartup error. Computeruse activation accessdenied, then refreshedcapturetimeout; UI/listeningunverified. Read audio-native-r2/listening-request.json and startup snapshot.",
+    "next": "R2 pinned/open for humanlistening. Pulseaboutminute/factoryoff-on/acceptedCollapseR2native mix question is pending; do not repeat. Then inheritedfamilies. No rumble. Wrapper close audio-native-r2 afterquit. Never repeat completedstage/test/launch or overwrite logs. No camera/lance gate repeats."
+  },
+  "factoriopedia_current": {
+    "as_of": "2026-11-17T02:24:00Z",
+    "completed_native_run": "0d0f8247ff2c4d2c8d0db71f710c3034",
+    "completed_native": "Passed/closed/compacted:143simulation assertions pluscapturecheck,30pages/60images,CRC/allhashes/sourcebindings pass. Appearance failed for57images obscured by InformaTron welcome; original native pass remains valid.",
+    "diagnosis": "Installed InformaTron0.5.0 auto-opens aftertick1200 unless player.cheat_mode. Private outer capture player now uses cheat mode; no hand crafting or user-setting changes. Exact per-frame attestation and explicit selected-page contract.13hostchecks,5CLIplanning/refusal cases and Lua parse pass.",
+    "r3_completed": "b9a19a4db68d4fd2a6f2744ef4aeae75 closed/compacted,138simulation checks+capturecheck,29pages/58images. Combined with2r2abyssal originals:30pages/60images,960maininputs/scenes/G7identity matched. All six boards reviewed; welcome suppressed. English Bloom descriptions readable. Four small Bloom previews need closer cameras.",
+    "r4_completed": "5916bfca70e5472980c0ee082d2a2b84 passed/closed/compacted:22simulation assertions pluscapturecheck,fourpages/eightimages. Original-pixel manual camera review passes.",
+    "final_review": "factoriopedia-family-review-r2/appearance-review.json passes30pages/60images,52reused+8new;959unchangedmaininputs/G7same,onlyfourcamera scene deltas. No repeated capture needed.",
+    "quick_completed": "9e89b65eb560436a9311fca328a0a5e1 passed2348assertions/one row/one phase, closed and archived evidence audited.",
+    "strict_completed": "b4b346890cc34ed9b1eb01ab81556ecd passed2348assertions/one row/one phase plusstatic/finaldata/assets, no gaps. Closed/compacted child evidence audited. Camera gate complete; do not repeat.",
+    "running_session": null,
+    "running_run": null,
+    "dossier": "output/geothermal-completion-r1/factoriopedia-family-r4",
+    "scope": "Four camera-only edits in main scripts/data-final-updates/entity-presentation-geothermal.lua:blight4,node2.5,units2 at{2,0}.8image native recapture; immutable bound finding in review-r1/appearance-review.json. Sourcebefore/after hashes andpatch inr4. No art/gameplay changes.",
+    "next": "Native audio r2 clientPID44420 is open for review. Package helpers already point to finalreview-r2, unexecuted; await stable audio before fresh packaging. Rumble deferral reconfirmed. No repeated camera or lance gates."
+  },
+  "lance_placeholder_export_current": {
+    "as_of": "2026-11-17T01:16:00Z",
+    "status": "alpha-accepted-installed-strict-passed-closed",
+    "evidence": "output/geothermal-completion-r1/lance-placeholder-export-r1/README.md",
+    "bundle": "output/meshy/thermal-lance-rig/factorio-export-placeholder-r3/bundle",
+    "validation": "20 retained-pixel 16-bit atlases;392 raw/atlas comparisons and color metadata pass. Exact128-frame right-edge Shadow placeholder exception retained; original diagnostic remains failed.26 exporter and9 native-fixture host checks pass. Pack/export runs successful and task-closed.",
+    "native_run": "185fa13c9d0a410b8325dc082c4c2ad9",
+    "native_session": null,
+    "native_validation": "2152checks/680images pass; successful/task-closed/compacted. CRC/all680hashes/boundinputs verified.24sample composition review passes; user subsequently accepted continuous day/night motion for alpha.",
+    "review": "output/media-review/reviews/175f9379869a430faef61911e1e519c9/review.json",
+    "review_state": "User: Suitable for alpha. Both day/night playback observations recorded; review saved/exported/closed. Art/shadows and motion accepted for alpha.",
+    "acceptance": ".codex/esir/asset-generators/geothermal/thermal-lance-alpha-acceptance.json",
+    "promotion_run": "6eda8b124faf42068a475ec0a0471e37",
+    "promotion_session": null,
+    "promotion_state": "Successful/taskclosed/pinned. All21shipping hashes and raw witnesses equal exact accepted draft; prior catalogue retained.",
+    "shipping_quick_session": null,
+    "shipping_quick_run": "9240e30094c84380a11cfbb95ad62bd1",
+    "shipping_quick_result": "Passed4231assertions/two rows, closed. Exact6installed-family consumer witnesses empty; only3lance sheets retired with retained source hashes verified. Other families untouched.",
+    "ownership_refresh": "Passed307featuremedia/166sources, no featuremedia inG6; media-ownership-after-promotion.json.",
+    "shipping_strict_run": "3f00da813e2a47f3a0509e0ff7efe67d",
+    "shipping_strict_session": null,
+    "shipping_strict_result": "Passed/closed:6455assertions,3rows/7phases,21paths/11launches. Both Quality lifecycle, static/final-data/assets; no gaps. Archive/identity/closed-state audit passes. Post-removal proof verifies6emptyconsumers,21acceptedshippinghashes and3retainedoriginals. Lance completion closed.",
+    "next": "Do not repeat lance renders/captures/approval/QC. Factoriopedia-family-r2 is running in session21023:30actualpages/60images, acceptedpurgepage reused. Reconcile its native.log/result.json before anotherheavyjob. R1 failed before allocation/images on temporary-folder permissions; emptyfolder safelyremoved. R2 uses authorized filesystem access. Goalactive/renderdeferral unchanged."
+  },
+  "gui_launcher_completion_current": {
+    "as_of": "2026-11-16T23:31:36Z",
+    "status": "complete",
+    "behavior": "Native top-left mod_gui launcher beside Ecology and Administration; personal default-on toolbar visibility toggle, open center preserved when hidden, Ctrl+G retained, old quickbar shortcut removed, eight locales updated.",
+    "evidence": "output/geothermal-completion-r1/gui-launcher-r1/README.md",
+    "validation": "Factorio 2.1.24 strict final-data plus 4105 assertions across both quality profiles and candidate/reload/configuration; native layout 244 checks, three 1280x720/1x English screenshots directly reviewed. All runs closed; failed capture attempts remain failed.",
+    "tooling": "GUI capture runner preserves the configured engine entry path and supplies the passing native suite's child-only SteamAppId/SteamGameId; no gameplay changes followed strict validation.",
+    "next": "Do not repeat launcher validation. Continue non-render plan work with main 1.4.04 and the explicit render deferral below; overall goal remains active."
+  },
+  "latest_user_direction": {
+    "date": "2026-11-16",
+    "instruction": "lance shadows are fine, the entire graphic is placeholder quality anyway, defer further renders",
+    "decision": ".codex/esir/asset-generators/geothermal/render-deferral.json",
+    "action": "Accept current lance/shadows as placeholder art; no corrective shadow render or repeated approval. Defer additional geothermal Blender asset renders, including remaining Bloom/machinery. Preserve completed pixels and original receipts; continue non-render work. Goal remains active. This supersedes render-correction/resume instructions below."
+  },
+  "execution_checkpoint_current": {
+    "as_of": "2026-11-16T22:28:00Z",
+    "precedence": "Supersedes all historical execution-state fields in completion_checkpoint below. Goal remains active; no heavy job remains at this checkpoint.",
+    "storage": "Complete and freshly rechecked. Three archived roots retain correct C: junctions to D:, temporary originals absent, C: about45.7GiBfree. New Bloom output is on C:. See output/geothermal-completion-r1/storage-archive-r1/followup-verification.json. Do not repeat transfer.",
+    "lance": "R3 completed128frames/384original16-bit PNGs,77adopted+51new. Full completion gate and fresh384hash check pass. Export separately blocked: all128Shadow frames clipped at right render region;128Object and128LightA pass. Frame1opaque cutoff confirmed. No motion atlas/shipping write. See lance-shadow-region-failure-r1.json. Fix shadow projection/border only, preserving valid body/glow/base and original receipts.",
+    "bloom": "Run9be45df912764a1bbcf139a77062006b closedFAILED/pinned. Queue71480/launcher78628 exited. Root32frames/96PNGs saved, then exit1 for geometry margin11.4748percent below12percent,9poses. No crash asserted. Actual pixel clearance79body/51shadow/128glow;96hashes and11bindings match. FIXED14/CUDA/noCPUco-render and childOIDN limits/no polling recorded. Read bloom-root-r2-reconciliation.json. Explicitly qualify retained root framing; fresh resume only four unrendered organs with framing checked before final render.",
+    "native_fixture": "One-family machinery private capture implemented:9hostchecks pass including CLI planning/refusals and generated Lua parsing. Native not executed. Read machinery-native-fixture-host-checks-r1.json. Bloom native/OpenRV review before remaining long machinery batch; quench held."
+  },
+  "completion_checkpoint": {
+    "sequential_bloom_handoff_r2": "Fresh queue71480 live21:52UTC, waits on exact launcher4336 process handle, no affinity polling.31input bindings, positive PlanOnly/two refusal checks/PS syntax pass. Full lance completion gate before five regular-final Bloom renders, then stop for raw/native/OpenRV review. Read lance-to-bloom-queue-r2-state/process/plan receipts. Do not duplicate or edit bindings. Old r1/watcher stay cancelled. Latest lance123/128. Bloom per-organ custody validator10hostchecks pass; actual native render gate pending.",
+    "lance_base_packing": "Eight16-bit atlases newly packed from current completed r4 base, raw/metadata/crop/registration checks pass. Dossier lance-base-export-custody-r1.json and planned lance-motion-candidate-r1.json. Old packed-base has different source and stays retained. No rerender or shipping change. Direction4poses97/105/113 bounded Object-only registration pass at nominal native scale; material fit and continuous native motion still open. See lance-direction4-review-r1/review.json.",
+    "machinery_export_readiness": "Original-precision PNG/metadata, complete inventory, crop/shift/native-layout and source/projection/quality guards implemented. Explicit candidate declaration/fresh staging and unselected catalogue preservation.18hostchecks pass including full draftCLI; dossier machinery-export-host-checks-r1.json. No shipping changes; do not re-export accepted survey. Complete camera transforms absent in old manifests; native composition remains required. Latest lance live118/128; read r3-progress for current count. Four bindings unchanged. No watcher or automatic queue; Bloom unstarted.",
+      "latest_override": "User rejected affinity polling. Watcher 64324 stopped; automatic queue 64424 cancelled before Bloom admission. Do not restart either. Lance remains live with unchanged launch-bound fixed14 workers. Read output/geothermal-completion-r1/lance-recovery-r3-progress.json for count. This supersedes earlier watcher/queue/resource-guard fields.",
+      "native_thread_policy": "Future children use blender_process.py: native FIXED14 threads, child-local OIDN_NUM_THREADS capped14 preserving lower limits and OIDN_SET_AFFINITY=0. Installed OIDN2.5 CPU device readback passed. Actual next Blender render remains pending. Remaining14family machinery plan refreshed preserving source rows, Ultra, framing and renderer fields; previous plan retained.",
+      "storage_completed": "Completed 2026-11-16T21:23Z. Three approved historical folders, 37872files/36.848GiB, archived under D:/ESIR/archive/geothermal/53d3dd95a778 with verified original C: compatibility junctions. Temporary originals removed. Old registrations released/pinned; historical result files unchanged. Read output/geothermal-completion-r1/storage-archive-r1/closeout.json. Nine host checks pass including extended-path cleanup recovery;52current inputs/36catalogue references unchanged; portable engine2.1.24 readback passes. C:about45.7GiB free, both queued4/20GiB estimates fit with unchanged10GiB reserve. No archive process remains. Newest work stays on C:; active lance stays on D:through completion, latest live112/128 with four bindings unchanged. No further exporter edits yet. Bloom unstarted, native/OpenRV review before long machinery, quench held.",
+    "automatic_lance_to_bloom_handoff": "Hidden queue PID64424 verified live, waiting for exact lance launcher4336/starttime. Read lance-to-bloom-queue-r1-state/process/plan receipts before any new job. Lance85/128,43remaining, only Blender37484 running, actual0x3fff. Queue freezes29inputs and requires successful managed close plus full128frame/384PNG source/hash/format/log/quality/camera validation before approved regular-final Bloom; then stops for raw/native/OpenRV review, no machinery/promotion. ActualPlanOnly/parsing pass and running predecessor correctly refused. Positive completion validation pending. Do not edit frozen queued inputs or manually launch Bloom. Cancel handoff before admission via lance-to-bloom-queue-r1.cancel without killing renderer. Failures preserve output and require reconciliation; no automatic retry.",
+    "resource_guard_and_live_r3": "R3 live at83/128,77adopted+6new,45remaining. All18new pass PNGs78-83 match1474square16bitRGBA/journal/hash/native-save/compositor witnesses. Four bound inputs unchanged. Blender37484/launcher4336/watcher64324live, actual0x3fff. Readr3-progress for observationtime. Queued Bloom/machinery now use guarded_blender.py for every child, held processhandle and500ms corrective polling. Five Windows host checks pass including real repeated affinity widening and preserving child output after guard failure. Machinery plan regenerated/actual launcher PlanOnly passed with all14source rows, Ultra/render/preparation/framing/CUDA unchanged; only orchestration bindings changed. resource-guard-verification-r1.json and prior plan retained. No new Blender launched. Current lance keeps separatewatcher/frozeninputs. Bloom regularfinal next, prioritize native review before remaininglongbatch. Quench held and README corrected.",
+    "r3_first_frame_and_affinity": "Frame78all3passes1474square16bitRGBA/hash verified;77adopted+1new at checkpoint, seeprogress. Blender37484/launcher4336live. Affinity widened0xffff afterstartup although14configuredworkers; exactPID/starttime watcher64324 restores0x3fff every500ms, firstcorrection/live14mask verified. Receipt lance-recovery-r3-affinity.json/process.json; watcherexitswithrenderer. No boundrenderfileschanged. Futurejobs verifyactualaffinity afterfirstframe; resourcepolicy reference updated. Pollingguard is not hardbetweenpolls guarantee.",
+    "render_recovery_current": "R2 interrupted after77frames; terminal39699 missing, elevatedprocessinspection found no renderer/runner. Causeunknown.82a527e376974e0ebcefc22aa94f5a49 closedFAILED/taskclosed/cleanupready,pinned. All231PNGs verified1474square16bitRGBA. r2frozenimplementation/snapshot and chained interruptionreceipt retained;16hosttests pass. R3b082b74866a544e79d4d94d15f12b204 RUNNING, detachedlauncherPID4336/Blender37484. Readlance-recovery-current.json/r3-active/r3-progress. Adopts1-77, rendersONLY78-128, samefrozenrenderer/source/Ultra. Actual128pose qualification passes14workers/12.5percentreserve/CUDA/noCPUcorender/liveaffinity0x3fff.4bindingsfrozen. Older r2live/sixworker notes superseded. No otherheavyjob untilreconciled.",
+    "render_recovery_extra_pose_review": "lance-recovery-r3-inspection/review.json: additional direction2/3 poses pass boundedhost registration; spindle/shield movement visible between samples. Brightsmoothceramic material compatibility remains open; no nativecolor/shadow/glow or direction4/continuousmotion acceptance. r5admission now usescurrentlancepointer, not failedr2state.",
+    "documentation_followup": "Nine Bloom localized descriptions now reuse existing8locale hazard/rescue keys.2metadata assignments/comment only; inverse patch matches native capture source SHA,75of76reviewinputs unchanged. Preserve unit alpha acceptance/organ rejection. Current367feature+324UI keys perlocale,5528entries, sixInformatron routes and purge/rescue parameter wiring pass source audit. Changelog1.4.04 updated. QuickPlanOnly1launch; StrictPlanOnly2profiles/10launches inclfinaldata, no omissions; actualnative/9Factoriopedia descriptions pending. Include prototypes/mantle-bloom.lua in finalscope.",
+    "documentation_preflight": "Completed FAILED:2unrelated beacon-profiles.lua blueprint ownership errors; gate-estimator header warning. Syntax/locale/assets/encoding/requires/version checks pass. Reports documentation-preflight-r1.json and documentation-preflight-summary-r1.json preserve failed verdict. Unrelated files unchanged.",
+    "latest_ground_and_render": "All41promoted groundfiles still match executed integration receipt; ground-shipping-identity-current-r1.json. Finalshipping appearance pending. Lance lastobserved76of128,52pending,originalPID89996live and4bindingsunchanged; refreshedprogress hasexacttime. Supersedes73frame count below.",
+    "current_execution_latest": "Live lancePID89996 confirmed,73of128 complete (59adopted+14new),55remaining; refreshed lance-recovery-r2-progress.json has exact observation. Active4bindings unchanged, no restart. Supersedes older18:38 counts.",
+    "bloom_private_review_ready": "bloom_candidate.py/data-bloom.lua plus --asset bloom --bloom-pulse-only ready.110day/night captures, no accepted-unit/terrain repetition. Five-organ hash-bound catalogue with reviewed32frame/full crops; validate PNGs before stage, native log witnesses and post-capture hashes.9hosttests incl Lua parsing and4CLIplans pass; native pending after corrected renders/raw packing. Native-fixture-host-checks.json retained. Unit review both sources recorded/saved/exported/CLOSED.",
+    "remaining_machinery_r5": "Prepared NOT STARTED:14exact original source rows after excluding recovering lance and held quench. OriginalUltra,14workers,12.5percentreserve. run-machinery-r5.ps1 -PlanOnly passed; admission requires successful lance/Bloom closeout and freeheavy lane. Prioritize Bloom native review before long batch. machinery-motion-r5-plan-verified.json retained. No render/native/appearance acceptance inferred.",
+    "render_cpu_budget": "User allows7of8cores. Verified Ryzen7 5700X3D8physical/16logical. Queued machinery and Bloom use14workers,12.5percent reserve, CUDA/noCPUcorender. Active lance82a527e376974e0ebcefc22aa94f5a49 stays launch-bound6workers; no live hook and no restart. Preserve active bindings/receipts/completed frames. Future-job preference supersedes old6worker notes.",
+    "as_of": "2026-11-16",
+    "bloom_unit_alpha_acceptance": "User: they're fine for alpha, they will need to be redone later. Both native day/night scavenger/carrier approach-and-attack clips accepted FOR ALPHA ONLY. Record/save/close review5b727b15d41c48718f5fa0384246a4a0; acceptance receipt bloom-review-r1/units-user-acceptance.json and REVISIT_NOTES retain later redesign. No new unit render required; rejected organ pulse still needs correction. Supersedes unit-review-pending notes.",
+    "current_execution_1838_utc": "Lance recovery82a527e376974e0ebcefc22aa94f5a49/session39699 RUNNING,67of128 complete including59adopted. Bindings unchanged; frame60 all3passes1474square16bitRGBA. Reconcile lance-recovery-r2-active.json/progress before heavy work. Retry21bd2fd9760844f090c08e414ce8cfa7 failed closed before PNG on float32 guard; corrected exact stored-value comparison, settings unchanged;8hosttests pass. Supersedes old recovery52944 pending statements.",
+    "bloom_user_rejection_and_fix": "User: motion is imperceptible. Organ OpenRV2e59025db9e649a7940632221e91d229 saved/closed, open findinge709e53bdf1647f8b6045756bc5159c2. strengthen-bloom-pulse.py plus run-bloom-pulse-r2.ps1 ready but Blender NOT EXECUTED. Five original prepared hashes verified. Stronger/broader grounded deformation; rest/materials/32frames/timing preserved. User explicitly selected REGULAR FINAL. Queue after lance, then raw/native/user review before promotion. See bloom-pulse-r2/status.json. Shipping unchanged. Unit review5b727b15d41c48718f5fa0384246a4a0 open, verdict pending.",
+    "ownership_refresh": "media-ownership-current-r1.json:290featuremedia/155active sources pass, no feature media/path inG6; host-only, before new stronger-pulse preparer. Shared resolved-native coverage remains separate.",
+    "latest_user_direction": "Proceed with other work: overall goal ACTIVE, quench ON HOLD for replacement model. Exactly three front ports beneath cross-handled valves, no side/rear ports; no gameplay role assigned to third port. Replacement prompt supplied. Do not promote compact-r1 or resume quench geometry.",
+    "quench_hold": "Four final base views complete. Native attempts 3eab7314d7f540aeb7767678672ab9f3 and d85f58be7a5f4c24804325bbd30452d1 closed FAILED, no native acceptance. Owned client76552 closed on user pause. Shipping unchanged. Supersedes older quench_compact/live statements.",
+    "bloom_capture": "1b3fb30074d74ef399749093a5aa43bf completed/closed:844checks,418originalPNGs. Visual review pending; reuse captures. Prepare explicit OpenRV sequences after archive/receipt/input/hash audit because generic result lacks foam-native adapter identity fields. Do not rewrite original receipts.",
+    "lance_recovery": "Frozen renderer plus adoption journal implemented;8hosttests pass. Run7a88a6abab6342a6863270eff2575e14 failed before Blender due D: sandbox access, now failed/closed. Elevated retry session52944 active; reconcile lance-recovery-r1-active.json and process. Adopt1-59, render only60-128; base unchanged. Blender qualification pending.",
+    "quench_compact": "User reopened quench pipe art: normalize facing-dependent pipes and pull base/pipes inward with vanilla connectors flush. compact-r1 derivative proposes5x3,4.7x2.7 ground-grid plate,pump0.15inward,16obsoleteplumbingobjects removed; native assembler2 pipes/covers privatefixture. Shipping unchanged. Run c71f35f34d644187aede694c05f60c41/session84275 final4baseviews Ultra,128poseframingpass. Read dossier quench-connectors-r1/active.json. Six-image native join matrix source/PlanOnly pass; actualcapture, motion, integrationpending.",
+    "r4_interruption": "Supersedes all LIVE70751 notes: handle Unknown process id; elevatedprocessquery no Blender/batch/runner. Causeunknown. df2f570735564a0fb532c7bec8970ec1 closedfailed/pinned, cleanupready. Basecomplete; motion1-59 all3passes16bitRGBA1474square and saved/composite logverified. Receipt machinery-r4-interrupted-r1.json SHA79700ce1a661ace701aea770bbf93817999640ee4c0e6de5d38d8d5e62f756b1. Oldrenderer frozen byteexact at dossier frozen/geothermal/render-geothermal.py SHAe6c5a821c53ea8a62c18fb67e8f931d92715957c96355bd5bd8b7d18acb3ec5e, ROOT valid. Currentrenderer/batch changedforquench. Qualify missing60-128 recovery usingfrozeninputs; no rerendercompletedbase/59frames, no blind old16batchrestart.",
+    "retirement_host_gate": "motion_retirement.py and scoped auditor --retirement-inventory are implemented. Eight hosttests/independentreview pass: exact51 canonical nativechecknames, booleanpasses, matchingfilenames, emptyconsumers, sixmarkeridentityfields bound to recorded --test-arg. Retainedpassing482e975 marker hash/launchverified and correctly rejected for lackofcoverage; oldpassunchanged. No newnative/deletion. Freshsource/replacement/original hashes remain separate. See motion-retirement-r1/{host-gate-review,retained-native-rejection}.json. retirement-qc-plan-r2.json:8paths/2candidaterows/nogaps, PlanOnly; addpromotedartpaths beforefinalexecution.",
+    "latest_render_observation": "LIVE70751 directly reverified16:08UTC; thermal-lance motion47/128 saved. First32 Object/Shadow/LightA frames saved. Base complete, all9implementationbindings unchanged. Do not restart; final-role manifest pending.",
+    "first_motion_pose": "LIVE70751/Blender73124 verifiedlive in thermal-lance motion; firsttwo Object/Shadow/LightA poses saved. First-pose zero-offset/full1474canvas 8bit hostcomposition registration passes main/independent. Bright/simple cream moving parts remain a material concern for finalnative-size review. See thermal-lance-first-pose-r1/custody.json and review.json. No addedglow/native/fullcycle acceptance. Runningmotionmanifest notyetwritten; livecommand/commonframing/sourcepinsbind this boundedview. All9renderinputs/settings unchanged.",
+    "machinery_mode_map": "machinery-motion-mode-map-r1.json binds current source choices:2worker rigs,3nativegenerators,2recipeprocessors,1native-full cultivation,8ambient supports. Supports are script-disabled; ambient loops cannot indicate operation/pumping/power/containment. Existing survey native mode retained. Shippingdeclaration unchanged; independentmapreviewpassedall16/sourcepins. Native advancement doesnotclaim idleparts/glow vanish; explicitdefinitionadded. Native/appearancegatesopen. Latestmotion4/128poses, LIVE70751 reverified13:38UTC.",
+    "authoritative_progress": "output/geothermal-completion-r1/progress.md",
+    "purge_performance": "Qualified pass: all24 r10 trials closed, full custody and independent recalculation passed; retain timing/submission variance. See performance-review.json in the dossier.",
+    "purge_moving": "b47e80ffa8e3448799a386f870df3839 closed:104checks/128frames, currentr10 tracking, sampled wrap and clearing reviewed. Continuous moving playback not viewed; r5 tip deferral unchanged.",
+    "live_queue": "Ground promotion and quick are closed:41 shipping files,4667 passing assertions. LIVE70751 runs machinery-motion-r4, run df2f570735564a0fb532c7bec8970ec1 onD:. Thermal-lance BASE completed exit0/3446.84seconds, all4Object+4Shadow originals verified1474square/16bitRGBA. Main bounded fixed-body review passed all4; independent requested. machinery-first-base-complete-r1.json binds this role. MOTION128frames now running. All128framingposes pass; Ultra/CUDA/sixthreads unchanged. Full/composedmotion pending. Reconcile machinery-motion-r4-active.json; do not restart. Failedr3 preserved/closed/zeroPNGs. FinalcombinedStrict and shipping/UIappearance remainseparate.",
+    "paid_front": "Quality-enabled candidate7083c1a08bc1414dbfab6f6fcf2f4ca6 passed925checks, including actual36000tick quiet protection expiry. See paid-front-native-review.json; default shipping fallback, not draft cosmetic or reload evidence.",
+    "encasement_size3_pulse": "Accepted by user: Accept the pulse and readability. Reuse the retained 32-frame 6fps loop at 1x from the 2x native capture.",
+    "encasement_acceptance": "output/geothermal-completion-r1/encasement-pulse-user-acceptance.json",
+    "encasement_review": "45582d56194b4438a63271b24684d8b5 saved and closed",
+    "ground_plan": "Promoted41files, executedresultSHA cbbf25a6cd41a2af52201974d79b46c167a6185830ead11b6ce8ce69d7d6c063. Dryrunaudit e157008e849cc78d8e39372a44314fa33016043a1beb4bb88e491c795c9e6a55 verifies38decodedRGBA/placement-equivalent sheets,2exactapprovedicons. PNGcolor metadata differs fromcapturedatlases; finalshipping/UI appearance remainsseparate. Independentmapping/gates pass. Shippingquick90301 passed4667assertions,closed/audited. Existingparent40e2124259794403938358dd4c923979 staysprotected.",
+    "retained_encasement_stages": "ground-reviews/retained-encasement-custody.json verifies73original/managedPNGpairs,35packedsheets,fiverawmanifestpins,threeunchangedregistrars and closedcompactedfc1439bbeffb4dd1ba6968ee960343f3. Main20day/independent20night passplacement/progression with subtleband1/coarseband4-5 limits. Newclarity8b447225ff64424ba1e87373bcfde587 passed20checks/10originals actualday/night, bothreviewerspassoverlayplacement/readability. Underlyinglargemachinetexturesremainsoft. Do not repeat40stages,10clarity or acceptedpulse.",
+    "audio_fixture": ".codex/esir/asset-generators/geothermal/audio-fixture; expanded12cases and31canonical sound definitions; main/independent source review-r2 passes. Native execution and listening pending.",
+    "isolated_audio_review": "Original rumble/collapse rejected. R2 collapse accepted for isolated listening: SHA305ebf74da6055b3ec6252f6215639374cf218e2621d316274b5fd6576fbbb18, freeze exact bytes. R2 rumble too steady; R3 rollercoaster-wheel character rejected. User deferred R4: defer this and remind me. Stop rumble iteration; remind at next native audio review before final audio promotion. Workflow reminder only, no calendar notification scheduled. R4 remains unaccepted. See dossier audio-revision-r4/review-request.json and review/audition.html; candidate SHA6e270363dc750ac4d6ff44ca951b0b1838fb82c0943c2357cd338241d61c26da. Numerical/page custody pass, all9renderbindings unchanged. Pulse original bytes retained without separate isolated acceptance. No shipping audio/native volume change; native activity/listening/mixing pending. Continue the rest of the goal.",
+    "retirement_consumer_gate": "Presentation data.lua now scans every non-mod-data prototype for exact replaced static filenames, including hidden workers/clones. Parsing and independent review pass; consumer-scope-review.json matches all51 inventory paths after planned16+survey installation. Today's survey-only catalogue produces3checks. Before deletion require the exact51 native check-name set, every passed with empty consumers, source-bound receipt plus replacement/source hashes. No native execution/deletion. Add data.lua and presentationREADME to finalscope; PlanOnly selected geothermal-presentation/default candidate with no gaps.",
+    "first_machinery_base_review": "Thermal-lance base completed exit0; all4Object+4Shadow originals verified, main/independent all4Object views boundedpass. machinery-first-base-complete-r1.json SHA02ef23ae695997a24d6092cdff153a2225e9561bfc0c1d33b299c9a2ad422afe; companion machinery-first-base-independent-r1.json closes prior pending reviewer state. Shadow/composedmotion/native acceptance remainpending;128frame motionrole running.",
+    "postpromotion_progress": "Shipping-native review, quick/Strict and ten-package dry-run complete. purge-package-r10-audit.json verifies tenarchiveSHA/CRC/metadata and all970main+255G7sourceentries including12promotedfiles. purge-package-r10-closeout.json confirms success/task_openfalse/compacted. Actual packagedZIP engine loading remains separate.",
+    "actual_family_pages": "Reviewed fixture INSTALLED in scripts/qc/geothermal-presentation. Three implementationhelpers unchanged; tests relocate scratch to ignoredoutput. RendererSHA c563036d5a873b7271a2b3913eb31583f1cdbf87fc150213687f4b583e6543ea; fouractualCLIplans and tenhosttests pass. See factoriopedia-family-installed-review-r1.json. Capture30pages/60GUIstills afterfinalground/machineryintegration; purge reused. No nativefamilyrun or appearanceacceptance.",
+    "machinery_retirement": "Registrar and alpha replay now skip static bodies replaced by installed motion, retaining icons/empty worker bases. Seven host tests, parsing and independent source review pass; native pending afterrender. motion-retirement-r1/inventory.json binds51oldstaticfiles to exactretainedsources; no deletion. Require replacementverification and resolvedfinalconsumerabsence before retiring. Preserve icons/heat-head/wall/basic+advancedrigs. Four newpaths in qc-quick-plan.json must join finalscope; changespostdategroundquick. Active9renderbindings unchanged."
+  },
+  "scope": "Freeze r5 stream. User explicitly deferred further stream-tip corrections and approved completing integration; this is an intentional appearance exception, not a visual pass. Finish Graphics 7 ownership, purge validation/promotion, then remaining Step E presentation.",
+  "active_completion": {
+    "decision": ".codex/esir/asset-generators/geothermal/purge-stream-exception.json",
+    "dossier": "output/geothermal-completion-r1",
+    "protected_run": "6055275bfc39443e98e4b0834b7995d5",
+    "promotion": true,
+    "historical_feedback_below_is_superseded": true
+  },
+  "transfer_pins_are_historical": true,
+  "continuation": {
+    "pullback_controller": {
+      "latest_feedback":"User reports NW contact near center but SE past target; visible tip must always pull back toward turret and align with impact. Native .75 anchors pass; R5 appearance NOT accepted. Isolation06db798e53cb4732a4fb4775e7647773 passed50/40,closed/compacted,CRC/hashes verified; main/independent review confirms SPINE overrun, extra.375/.75 inadequate. Registration/fade78d9487406c945f8be68c6f0cecb9626 also passed50/40,closed/compacted,CRC/hashes verified; main age144 SE/NW variants2-5 show zeroX reduces some overrun but shift/fade1/end0 still do not consistently align visible contact. No production correction adopted. Both sessions exited; no active native job. Keep .75 choice and impact orientation; next work must control rendered spine endpoint without undoing aperture seating. Prior Strict passed/closed.",
+      "candidate":"output/geothermal-purge-pullback-r5/turret/native-catalogue.json",
+      "native_run":"26ec172a65fb4fda8ad971eae3f32b56",
+      "status":"SUCCESS/CLOSED:68candidate/69reload checks; archiveCRC verified. Nine finite damage/fluid pairs match, including legendary22tile range. Original native observations prove9x10visual batches in40ticks after target replacement in both phases. Final motion d92c4f7e8d48492c8be8231c977d7f5a SUCCESS/CLOSED/COMPACTED:91checks/552images,1472impact-burst pairs, actual0.75 landing error below0.005tile. All24nozzle originals inspected; final user motion acceptance pending.",
+      "motion_audit":"output/geothermal-purge-pullback-r5/motion-audit.json",
+      "openrv":{"review":"output/media-review/reviews/4f89afc6c15f4c9b97126d684c38e6e1/review.json","id":"a2eaefe08843412aa6c2b64d1486120c","finding":"9d881b4cea78425e93b230dfa76d4150","state":"Opened1x cardinalLEFT/diagonalRIGHT,695frames. Latest saved state paused frame264/sample103, user-set loop97-312. Preserve inspection state. User final motion review requested."},
+      "strict":"Initial attempt failed before launch on transient registry lock. Retry7a2d9aa7df2b4ec09492415a0b69e8c7 passed/closed; nativeed6e468b039244ae8f87832afffdfc3d passed2307assertions/compacted. output/geothermal-purge-pullback-r5/targeted-retry-summary.json",
+      "source":"exotic-space-industries-remembrance/scripts/control/geothermal-purge-foam.lua",
+      "mechanism":"Native source/created pair admits body/stream custody; deadlines service at most64 due records/tick. Reacquire current shooting target each visit: native can reuse a stream after target replacement. Keep custody through temporary target gaps. Quality range multiplier honored. Visual-only batches; gameplay actions stay on original stream. Native stream positions are not current aim/muzzle evidence; actual landing callbacks verify endpoints.",
+      "failed_preserved":["20fc034b652149958f676de29e253628","5f13cbd96f6f49989ac7a661565f1156","7194b33b45f14509869d07bb8227bcce","37478ea005b14d578dd9a7b2c5105e2d","48302e3b3e0442198d24e41d45adaed6","323f6b2aa55f41c1a4b4df8ba8705f6f"]
+    },
+    "endpoint_placement": {
+      "run": "d1fe421416a145bf9055606e72e1a4f8",
+      "path": "output/geothermal-foam-delivery-final-review/endpoint-probe-r4",
+      "status": "84 checks /60 images passed; normal closeout, archiveCRC/all original hashes verified. 0.75/1.5-tile cosmetic target offsets work E/SE, gameplay endpoints unchanged. Temporary jet segmented; placement-only proof, not continuous-motion acceptance.",
+      "implementation_boundary": "Private fixture observes native fluid debits before replenishment; unsuitable as a production firing controller because network inflow hides consumption. Both native stream-start and sibling instant ammo effects fire only once per continuous stream. Real controller/lifecycle and cost remain unfinished.",
+      "failed_trial": "769c636a68fa4467a07c6ebb1718563a failed4sustained checks;60images retained, failed/closed/compacted, CRC/hashes verified. Do not relabel or repeat.",
+      "appearance": "USER SELECTED0.75tile toward turret (LEFT). Placement choice accepted; temporary segmented jet/motion and production controller still unfinished. Do not reopen offset choice. OpenRV sparse comparison uses inspection holds, not native playback timing.",
+      "openrv": {"review":"output/media-review/reviews/5c48156870224e8bb2219edce9252f53/review.json","id":"04a4cf5e328f4b85bbf0b02bf79fa931","finding":"c762e1232fdc4a6d82c491dfe1e2e9eb","state":"Closed, saved/exported; placement finding resolved. User acceptedLEFT0.75tile. Do not claim motion acceptance."}
+    },
+    "live_inspection": {
+      "run": "06e134d3870f4bab935d478e9d11a0ad",
+      "status_file": "output/geothermal-purge-live-r2/status.json",
+      "state_at_handoff": "Closed failed by normal driver after verified task-owned client was stopped: remained tick0/damage0, native_firing_verified=false; exact startup cause unknown because desktop control unavailable. Earlier live248e29ae480b4a7d9f7dbdf628970345 closed normally and supplied defect feedback.",
+      "lifetime": "User-requested live inspection; background driver keeps the view active until client exit, then attempts normal closeout; check status before cleanup"
+    },
+    "delivery_followup": {
+      "candidate": "output/geothermal-foam-aperture-r1/turret/native-catalogue.json",
+      "dossier_run": "3d8300466b9c4c379ebb14a758ed05ce",
+      "native_run": "19f467d540444f4595ad772b72d42643",
+      "status": "Half-size spine selected: scale0.25/shift{0.375,0.0390625}; eight-direction5f09d80e70904038a80b5f9f7beb0f59 passed50checks/552images and1472impact-burst pairs. All24nozzle views inspected. Normal closeout recovered, archiveCRC/all original hashes verified. Scoped Strict75a21f30fb7340bda5e92c46e9b9d203 passed static/final-data/assets/native with no omissions; native1e700bc0e0ec416e83a8f85616b7e997 passed2307assertions. All closed cleanly. User motion review pending.",
+      "openrv": {"review":"output/media-review/reviews/34dc3c55664d4b81b3600ce544606fe2/review.json","id":"373d7107e3634782a0d5b45bca9241bd","finding":"405e02172fe441708549ad6ae2a3ff30","status":"User requested endpoint changes. Finding updated, saved/exported/closed. Replaced by endpoint placement review5c48156870224e8bb2219edce9252f53."},
+      "final_dossier":"a55eec3ce6544b76a7af22f2e45ecd1e",
+      "dossier_closeout":"3d8300466b9c4c379ebb14a758ed05ce successful/task-closed; a55eec3ce6544b76a7af22f2e45ecd1e released/task-closed via supported API because registration referenced directories. Protected payload/media retained; separate current OpenRV placement review remains open. No production endpoint completion claimed.",
+      "width_probe": {"run":"8e9758db23c148c19687b77d601b08d3","path":"output/geothermal-foam-width-r1","status":"200 native checks and190images retained; managed storage contention/ZIP lock failed overall run; preserve protected failure. Earlier e68e attribution was incorrect and belongs to other work. Selected variant4."},
+      "strict_invalidated": "090d9551c2c240d3a86f8f10f08021bb failed source consistency after concurrent Aquilo/eight water-freezing locale edits; preserve unrelated edits and failed evidence",
+      "report": ".codex/esir/asset-generators/geothermal/purge-delivery-review-2026-11-15.md",
+      "remaining": "Placement0.75 accepted, r5 controller and native capture complete; final continuous-motion review is open. Preserve accepted top-facing spread and physical gameplay target. Broader purge performance/multiplayer/shipping gates remain separate."
+    },
+    "latest_user_choice": "Authored TOP edge faces firing turret; supersedes earlier bottom-facing choice",
+    "current_candidate": "output/geothermal-foam-top-facing-r1/turret-edge-r4/native-catalogue.json",
+    "latest_cover_boundary": "No foundation geometry changes or scale increase; ENTIRE base must have collision; flush covers have priority; small diagonal overhang accepted; turret unreleased",
+    "cover_edge_change": "Collision3.4square/selection4square; alignmentgrid4x3; realcardinalports+/-1.5 andalt+/-2; coverleaves inward0.5 E/W and1 N/S preserve flush seams; connected-only stockstraight/frozen exterior pipe sections bridgegap; all original art files reused",
+    "cover_edge_capture": "96b8d139d05640d2a828dbd131889f18 passed912checks224images; driver0; normalcloseout; archiveCRC/all224originalhashesverified",
+    "cover_edge_native_audit": "output/geothermal-foam-top-facing-r1/cover-final-native-audit.json",
+    "full_base_containment": "output/geothermal-foam-top-facing-r1/full-base-collision-proof.json; measuredgroundfootprintcontainedall8; actualnativecollision3.3984375square/selection4square",
+    "cover_visual_review": "Mainconnected/UG1-4 andindependent5-8; all8capped/removed inspected;16matchingphaseimagesexactlyequalprior, no disconnectedresidue; acceptedbest-effortdiagonaloverhang",
+    "targeted_check": "geothermal-presentation Strict passed static/final-data/assets/native with no omitted requirements; parent e8bf89b2a8d24cb1864e3c9d5b366cd2 closed successfully; native child 3d348e7969314d33ac116484eedbf937 passed 2307 assertions and archive CRC; output/geothermal-foam-top-facing-r1/targeted-summary.json",
+    "full_collision_intermediate": "6e3e06d362c74c45aa6ae9ec40c92cc2 FAILED2neighbor-placement checks of912;224images retained andclosed; all64pipeplacements/allconnections passed; capped8day images identicaltoflushpilot; fixturesearchwidened andconnectedgapaddressed next",
+    "cover_edge_intermediate": "cca81d6ae7d746919fae0dd0c2a0ab8c passed912checks224images and closed0; selection-only pilot, not full collision acceptance",
+    "current_dossier_run": "e61a8dc2780b4e5c87af58896a766a1c",
+    "current_dossier_status": "success; task closed; protected-evidence retained; bounded foam/cover/collision scope complete",
+    "current_native": {"run": "aa019d4201cc43d0b41ef6fd7992f858", "checks": 48, "images": 528, "status": "passed; closed; archive CRC and all original hashes verified"},
+    "current_review": "output/media-review/reviews/1f0110c5b30a44cbb20f9ca89bd8d49c/review.json",
+    "current_review_id": "6cd2df862f6d4f36ad8871e8ede0c430",
+    "current_review_order": ["top-facing cardinal directions", "top-facing diagonal directions"],
+    "current_motion_status": "User accepted complete top-facing1x loop, centering and restart; resolved finding2ff60356f33a4bcfb6fc25eccd9b7ec6; saved/exported/closed; do not request again",
+    "foundation_derivative": {"path": "output/geothermal-foam-top-facing-r1/front-contact-fit-r1/prepared.blend", "receipt": "output/geothermal-foam-top-facing-r1/front-contact-fit-r1/fit.json", "status": "WITHDRAWN by explicit user direction; render and pack completed; retain original eight base views instead; do not rerender", "render": "output/geothermal-foam-top-facing-r1/front-contact-render-r1", "historical_capture": {"run":"ddc5fc50a8604a1d99a9ade29aaeac7e","checks":848,"images":224,"exit_code":0,"status":"passed and closed; withdrawn art"}},
+    "bottom_capture_closeout": "191e9312cbdb400b92bf3f12da5ee69c passed48/528; original release blocked by audio ZIP lock, retry now flags later prototype comment edit; remains protected-error with genuine evidence retained",
+    "audio_session": "User authorized close; verified PID52532 had already exited",
+    "openrv_layout": "Fixed-height no-wrap status panel;11 tests and61 live measurements/25seconds/loop-wrap passed; review saved/exported/closed after user acceptance",
+    "report": ".codex/esir/asset-generators/geothermal/purge-cover-review-2026-11-15.md",
+    "centered_draft": "output/geothermal-foam-centered-r1/turret/native-catalogue.json",
+    "registration": "output/geothermal-foam-centered-r1/registration.json",
+    "derivative": "output/geothermal-foam-centered-r1/turret/derivative.json",
+    "native_run": "9594123e0f9b44b5a1bfc718c1019ba1",
+    "native_checks": 709,
+    "native_images": 524,
+    "native_host_closeout": "success; archive verified",
+    "openrv_review": "output/media-review/reviews/d6d9e706e0294422adc7013c94cb44a6/review.json",
+    "openrv_review_id": "d22b6c179ff640f994980395a34306be",
+    "openrv_order": ["rejected registration", "centered correction"],
+    "motion_status": "Historical bottom-facing choice superseded by current top-facing candidate above",
+    "direction_dossier": "output/geothermal-foam-direction-final-r1",
+    "direction_retention_run": "2d9f192f33a14fb8936915016e25f098",
+    "direction_native_run": "191e9312cbdb400b92bf3f12da5ee69c",
+    "direction_status": "Historical bottom-facing capture passed48/528; cleanup remains protected-error; superseded by current top-facing candidate",
+    "direction_candidate": "output/geothermal-foam-direction-final-r1/turret/native-catalogue.json",
+    "direction_axis_evidence": {"run": "e880c1a28479470ca0fe6c25c954cc95", "checks": 144, "images": 96, "status": "passed; closed/compacted; all hashes verified", "measurement": "output/geothermal-foam-direction-r4/axis-measurement.json", "finding": "Native topfaces source; exact per-cell180reversal and shiftnegation makesoriginalbottomfaceturret; correct_rotationfalse avoidspivotoffset"},
+    "direction_completed_probe": {"run": "2156d17035f64db1a9f1e7ebdaee9127", "checks": 336, "images": 288, "status": "passed; closed and compacted; all hashes verified", "finding": "Native pixels rotate repeatably although early creation orientation is zero; actual angle needs axis trace"},
+    "direction_prior_failures": ["1da26b123def4d86b909381d076d8189", "87416de6922e4f6cbf807e0fe9fa8c29"],
+    "direction_prior_boundary": "Closed/compacted observer-fixture failures; zero usable images, no orientation verdict",
+    "compact_foam": "output/geothermal-foam-direction-r2/compact/compaction.json",
+    "compact_foam_validation": "96frames exact16-bitRGBA reconstruction, color metadata and fixed-sprite placement; independent review passed",
+    "cover_status": "Complete bounded correction: original geometry retained; full-base collision/exterior ports/flush covers passed all8 native and visual review plus scoped Strict acceptance",
+    "cover_projection": "output/geothermal-nexus-ultra-r1/cover-review-r1/foundation-projection.json",
+    "draft_retention_run": "20cdf141b0f64449b3cbd71951253da9",
+    "draft_retention_status": "success; task closed; individual files protected. Earlier directory-only registration af321cfa11a14f5791548006f4366595 released after registration correction.",
+    "renders_repeated": false,
+    "gameplay_changed": true,
+    "gameplay_change_scope": "User-authorized physical footprint, selection and exterior fluid ports; combat timing, range, throughput and fluid cost unchanged",
+    "promotion": false
+  },
+  "head": "b663ae144a4632c29beb77b7f8a84007f65211ed",
+  "whole_feature": {
+    "alpha": "accepted Nov5",
+    "guided_ui": "implemented with explicit physical-input gap",
+    "abc": "accepted Nov8 with authorized physical-input environment-failure boundary",
+    "step_e": "incomplete; turret/foam priority"
+  },
+  "latest_user_finding": {
+    "category": "incoming foam impact direction and full-base collision with flush pipe covers",
+    "status": "Top-facing motion accepted; bounded cover/collision correction complete with native and scoped Strict evidence",
+    "observation": "Keep original foundation and scale; collision must cover entire base; flush covers take priority; some diagonal overhang acceptable"
+  },
+  "capture": {
+    "run_id": "f6b532dba6304984b209cff890c9c096",
+    "registry_status": "success",
+    "task_open": false,
+    "cleanup_status": "compacted",
+    "storage_roots_status": "Original paths below are historical; scratch/source view retired through maintained closeout, retained images and evidence archive verified",
+    "storage_roots": {
+      "store_root": "C:\\Users\\Theorun\\Documents\\github\\exotic-space-industries-remembrance\\.factorio-qc\\storage\\payload",
+      "source_mode": "private-mutable",
+      "scratch_root": "C:\\Users\\Theorun\\Documents\\github\\exotic-space-industries-remembrance\\.factorio-qc\\scratch\\f6b532dba6304984b209cff890c9c096",
+      "mod_view_root": "C:\\Users\\Theorun\\Documents\\github\\exotic-space-industries-remembrance\\.factorio-qc\\v4e6897ad9f2c\\mods",
+      "evidence_root": "C:\\Users\\Theorun\\Documents\\github\\exotic-space-industries-remembrance\\.factorio-qc\\managed\\f6b532dba6304984b209cff890c9c096"
+    },
+    "marker_summary": {
+      "passed": true,
+      "run_id": "f6b532dba6304984b209cff890c9c096",
+      "input_hash": "2cf68eedd1c7dd68f289aa76403785856961b949e585b187752019ab72ec0423",
+      "engine": "2.1.24",
+      "scope": "Purge native composition and idle-cycle captures; not physical input or natural planetary operation",
+      "check_count": 933,
+      "all_checks_passed": true,
+      "frame_count": 572
+    },
+    "png_count": 572,
+    "archive_exists": true,
+    "driver_result_exists": false,
+    "boundary": "Genuine host receipt/result and all images verified; original interruption was during source-view cleanup. Managed finish recovered normally. Historical driver exit remains unknown; do not rerun."
+  },
+  "matching_live_processes": [],
+  "next": [
+    "Preserve completed cover/collision correction and accepted top-facing foam; no repeat renders, connector captures or foam review",
+    "Freshly bind broader native/performance/shipping drivers to current turret-edge-r4 and a matched baseline; old drivers name superseded catalogues",
+    "Finish broader purge behavior, multiplayer, performance, package and shipping-path gates before promotion"
+  ],
+  "versions": {
+    "factorio": "2.1.24",
+    "main": "1.4.04",
+    "graphics7": "1.0.0"
+  },
+  "resources": {
+    "quality": "ultra",
+    "gpu": "full compute and all driver-reported available VRAM; no CPU co-render",
+    "nexus_cap": "job-local override restored afterward; shared defaults unchanged",
+    "cpu_workers": 6,
+    "heavy_jobs": "sequential"
+  },
+  "credits": {
+    "approved": 840,
+    "consumed": 730,
+    "pending": 0,
+    "remaining": 110,
+    "new_paid_generation": false
+  },
+  "promotion": false,
+  "continuous_playback": "User accepted top-facing full1x loop including restart; recorded and closed",
+  "pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "28208b20848d302e1bf869fe8cd952e79673c4011eda649b5747068bd40f3d8a",
+      "bytes": 13967
+    },
+    {
+      "path": ".codex/esir/factorio-development.json",
+      "sha256": "14a373b932c03bb7621e87b8c6be385de839979f523ec7d0ede5ea6523becc24",
+      "bytes": 510
+    },
+    {
+      "path": ".codex/esir/handoffs/geothermal-next-thread.md",
+      "sha256": "10d68b6c252adf1487d4941790aec7840a028ec878effdc1897511ac7a601968",
+      "bytes": 20077
+    },
+    {
+      "path": ".codex/esir/handoffs/geothermal-new-thread-prompt.txt",
+      "sha256": "b1cfc26665833bf99e741529817c19274ced3fe4acfb3647c940c37465c065fa",
+      "bytes": 2086
+    },
+    {
+      "path": ".codex/esir/blueprints/geothermal.md",
+      "sha256": "bf31d4f7526bd8fa9b6eee011eeddd14fb8237e802791ee46dbcf9071e8f9d0b",
+      "bytes": 41812
+    },
+    {
+      "path": ".codex/esir/blueprints/mantle-bloom.md",
+      "sha256": "4519d8a9f65e9f1522d2d075713670a2dca73457eff4aa8f5ba2ee103cf43142",
+      "bytes": 18376
+    },
+    {
+      "path": ".codex/esir/geothermal-alpha-acceptance.md",
+      "sha256": "c9e22b0aef9a4e1bb307354a6cf156c9eae0e64028b1954f37808c4895cf63d5",
+      "bytes": 9193
+    },
+    {
+      "path": ".codex/esir/geothermal-abc-implementation.md",
+      "sha256": "8d666e324032f88c788c5c0030097d948d30a3a98c7e2eb01f95b33c56d99791",
+      "bytes": 27356
+    },
+    {
+      "path": ".codex/esir/geothermal-ui-acceptance.md",
+      "sha256": "3b9341e65372a148a283dd17648a7f931a3823cad57531088c0cfe73a47e0d28",
+      "bytes": 24701
+    },
+    {
+      "path": ".codex/esir/geothermal-operating-assessment.md",
+      "sha256": "8a4bd95bf88387c3a9df05e952ead621ff6d999df2acec9b4dec690cebad3db6",
+      "bytes": 13456
+    },
+    {
+      "path": ".codex/esir/asset-generators/geothermal/purge-replacement-fit.json",
+      "sha256": "526923b8fce4a2accf2f456735eb69d656eaccb174adb39af02669a525427f14",
+      "bytes": 1124
+    },
+    {
+      "path": "exotic-space-industries-remembrance/info.json",
+      "sha256": "7645527b42f496a156e3e7bbbcd27cf19c8289efb6afb6e3279db8dfdb085a77",
+      "bytes": 4294
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-7/info.json",
+      "sha256": "712f97b6a8d99e7c554888bbae8f4e16f84d615ad2b85f47e82c201f1aab0a30",
+      "bytes": 537
+    },
+    {
+      "path": "exotic-space-industries-remembrance/lib/geothermal-config.lua",
+      "sha256": "aa766d7fcdafa86ff8cabd39aa3de765ab8505ebcbddd03c48c720d84907a450",
+      "bytes": 11708
+    },
+    {
+      "path": "exotic-space-industries-remembrance/prototypes/geothermal-purge.lua",
+      "sha256": "aad30b44e967f3bed12fd7b0e91c8528e779dd7db410a21d01d571a7d848ecc0",
+      "bytes": 15080
+    },
+    {
+      "path": "exotic-space-industries-remembrance/prototypes/geothermal-purge-assets.lua",
+      "sha256": "2516afaea4d824c89de0165d8c9ac0e66c487fa349abf9611dce8de9419df42e",
+      "bytes": 95
+    },
+    {
+      "path": "exotic-space-industries-remembrance/prototypes/mantle-bloom-assets.lua",
+      "sha256": "6523d049c0c5e611253e978e40182ac7008871e34191d4c43209caa0215a6283",
+      "bytes": 1749
+    },
+    {
+      "path": "exotic-space-industries-remembrance/prototypes/mantle-bloom-ground-assets.lua",
+      "sha256": "e7fd7b6cc3e210989a830ded1578d00144c2678cc944167cf059cdae21cf42d7",
+      "bytes": 630
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/mantle-bloom.lua",
+      "sha256": "68d876f6b87c5c97b8ae8e1789de8a4b4a2d60b187d6b51cb7d8b7f7e42efe8e",
+      "bytes": 48211
+    },
+    {
+      "path": "scripts/qc/geothermal-presentation/render.py",
+      "sha256": "1839622ed3a8ec825970bd0b210cf80b299c8e1dee3c0652bb295f5d9c0b9113",
+      "bytes": 49827
+    },
+    {
+      "path": "scripts/media-review/README.md",
+      "sha256": "dd034fe1bbbb634e1034949f43bffd1fac8b419cae3467dd42a38d842801a58c",
+      "bytes": 11782
+    },
+    {
+      "path": "scripts/media-review/QUALIFICATION.md",
+      "sha256": "935aa2fb82887bc23f69567868ce5737959ff0ff8ba2588cf9d486ecffe93db2",
+      "bytes": 6509
+    },
+    {
+      "path": "output/meshy/geothermal/meshy-ledger.json",
+      "sha256": "22219ed9892a821667039782fd805c4832986367abb02958e56b249a4478206d",
+      "bytes": 22389
+    },
+    {
+      "path": "output/geothermal-filekeeping-20261114/summary.json",
+      "sha256": "93294785b05fdc3b21d3696864a791f13d4c2510a228d1053782168c1f8a4175",
+      "bytes": 1765
+    },
+    {
+      "path": "output/geothermal-nexus-ultra-r1/managed/final-ultra-r1/turret/native-catalogue.json",
+      "sha256": "4a5b91ac5a591e3329feb020bfce5117a3ef0abed351e0471a547f7c682f2bbe",
+      "bytes": 35906
+    },
+    {
+      "path": "output/geothermal-nexus-ultra-r1/managed/final-ultra-no-trim-r1/turret/native-catalogue.json",
+      "sha256": "7a64b89444d652d873b24a7345de1eb2cc4107ea970db76a7df3be8a9f880ff7",
+      "bytes": 35564
+    },
+    {
+      "path": "output/geothermal-nexus-ultra-r1/managed/performance-baseline-r4/turret/native-catalogue.json",
+      "sha256": "a175557cef4aa4d666e80642c57c3052c65cfc6ec3082353a558b76d10a14714",
+      "bytes": 36364
+    },
+    {
+      "path": "output/geothermal-nexus-ultra-r1/openrv-final-comparison-prepare.json",
+      "sha256": "d4666701da72946cf817331cd166716b706a28f52d0d9318f14acd747ab055b9",
+      "bytes": 361
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/result.json",
+      "sha256": "60af474329e7d8358512dacea12e47864d40d45431fa021c18d8401a55fe3bdc",
+      "bytes": 199
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/anchors/combined.json",
+      "sha256": "f59f8b6ed4446aeabe5d42a39532173cbde22d2c2143c040eff282e700be158d",
+      "bytes": 11831
+    },
+    {
+      "path": ".factorio-qc/scratch/f6b532dba6304984b209cff890c9c096/client/script-output/geothermal-visual.json",
+      "sha256": "1132da417d89d6bb892130101ef0495a3fedf1295823747184882806ed420b77",
+      "bytes": 245722
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r1/foam/spine/nexus-source.json",
+      "sha256": "f1edf75f2eb4a55ded49320f907459b690adc825ac8a75b2ce8a17f645105b12",
+      "bytes": 2633
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r1/foam/particle/nexus-source.json",
+      "sha256": "515888fae346689964f26b12062cc061c8ff925161b6d523be37039276dfc545",
+      "bytes": 2091
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/renders/splash/render-completion.json",
+      "sha256": "79b60ca2904e039f513075549bd69735c08264b435e9c8560d960a3bb262cf85",
+      "bytes": 12701
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/foam/splash/nexus-source.json",
+      "sha256": "c27b47d96478050239c58f5568fec94f3248205066e26b80bf5b15eccd1390b2",
+      "bytes": 2423
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/review-splash/appearance-review.json",
+      "sha256": "bef1a369809f74d5e6da8b3070eccab93cf056a855065b1f6524ee7eb7332daf",
+      "bytes": 5605
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/renders/splash-2/render-completion.json",
+      "sha256": "3cc871828663e55020aa411ffce0dcaae384e81c98bf1ed89177de60a53ba067",
+      "bytes": 12719
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/foam/splash-2/nexus-source.json",
+      "sha256": "a107eb3030bb92c6acd1919a981daa4a86826f76dac740ff699fe1f8e06e2f71",
+      "bytes": 2438
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/review-splash-2/appearance-review.json",
+      "sha256": "f4e54311aed558dc90bf862ba0bce2b35d6b14ca9b367e9eb229b33bc03696cc",
+      "bytes": 5930
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/renders/splash-3/render-completion.json",
+      "sha256": "88bb4dfc0d0d1fce687044dbeba560a7545db1dd07cd563fb9bca035a332c79c",
+      "bytes": 12718
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/foam/splash-3/nexus-source.json",
+      "sha256": "5041851fa485621883f9fb8051b6a819db36b6bd2c371460dc08bad78720a7bd",
+      "bytes": 2440
+    },
+    {
+      "path": "output/geothermal-foam-final-ultra-r2/review-splash-3/appearance-review.json",
+      "sha256": "262d6cc5c9603f0da71a6626a50c3e0e9108e1efdf5dd4090b1eca41dae933af",
+      "bytes": 5750
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 11-5-2026
+  Features:
+    - Added a dedicated geothermal media companion for Exotic Space Industries: Remembrance.
+  Graphics:
+    - Initial alpha machinery sprites, item and technology icons, and Geothermal crafting-group artwork.
+    - Native placeholder artwork remains in use for unfinished creature and turret presentation.
+  Sounds:
+    - Added synthesized geothermal rumble, Mantle Bloom pulse and collapse effects.

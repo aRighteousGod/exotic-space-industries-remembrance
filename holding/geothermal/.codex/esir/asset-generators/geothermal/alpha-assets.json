@@ -1,0 +1,29 @@
+{
+  "phase": "alpha placeholder sprites; pipe artwork and strict visual review deferred",
+  "machines": [
+    ["survey-station", "assembling-machine", "native-overlay-r4/layout"],
+    ["thermal-lance-rig", "assembling-machine", "containment-review"],
+    ["abyssal-boring-rig", "assembling-machine", "containment-review"],
+    ["production-wellhead", "assembling-machine", "connected-review"],
+    ["reinjection-wellhead", "assembling-machine", "connected-review"],
+    ["sealed-loop-head", "assembling-machine", "connected-review"],
+    ["heat-export-head", "heat-pipe", "connected-review"],
+    ["exchanger", "assembling-machine", "connected-review"],
+    ["binary-turbine", "generator", "connected-review"],
+    ["condensing-turbine", "generator", "connected-review"],
+    ["service-skid", "assembling-machine", "connected-review"],
+    ["relief-stack", "assembling-machine", "family-review"],
+    ["vent-collector", "assembling-machine", "family-review"],
+    ["containment-pylon", "assembling-machine", "family-review"],
+    ["quench-assembly", "assembling-machine", "family-review"],
+    ["anomalous-separator", "assembling-machine", "family-review"],
+    ["anomalous-converter", "generator", "family-review"],
+    ["cultivation-vessel", "assembling-machine", "textured-alpha"]
+  ],
+  "wall": ["single", "straight-horizontal", "straight-vertical", "ending-left", "ending-right"],
+  "native_placeholders": ["purge-turret", "mantle-bloom-scavenger", "mantle-bloom-carrier"],
+  "retained_animation": ["boring-rig"],
+  "animations": [
+    {"name": "advanced-boring-rig", "body": "packed-base", "motion": "packed-motion", "icon_source": "prepared-review/Object/0001.png"}
+  ]
+}

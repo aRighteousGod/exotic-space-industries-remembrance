@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1ace8-d23b-715e-a205-839d7ff712ec",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR geothermal pressure relief assembly. Heavy valve block and pressure chimney in weathered medium-gray steel, graphite pressure seals, pale matte ceramic bypass collar and insulation bands, aged brass valve wheels. Restrained copper-brown mineral staining around the vent throat and capture connection. Maintained industrial fittings, clear large material regions, realistic non-emissive PBR surfaces. No lettering, logos, terrain, steam, smoke or baked shadows.",
+  "response_format": "json"
+}

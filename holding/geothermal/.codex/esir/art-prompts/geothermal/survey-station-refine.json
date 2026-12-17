@@ -1,0 +1,9 @@
+{
+  "preview_task_id": "01a1ab71-a378-70aa-ba96-9a7f384109e4",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": ["glb"],
+  "texture_prompt": "Severe early-industrial geothermal survey equipment. Oxidized dark steel foundation and instrument housing, pale matte ceramic probe insulation, aged brass recording drum and instrument collars, charcoal rubber hoses, restrained amber instrument glass. Distinguish functional parts with material boundaries. Weathered but maintained. Physically based non-emissive materials, clean readable contrast at small orthographic sprite scale. No lettering, logos, dirt scenery or baked lighting.",
+  "response_format": "json"
+}

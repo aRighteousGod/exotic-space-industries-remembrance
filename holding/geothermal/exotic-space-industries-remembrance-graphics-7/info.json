@@ -1,0 +1,12 @@
+{
+    "name": "exotic-space-industries-remembrance-graphics-7",
+    "version": "1.0.0",
+    "title": "Exotic Space Industries: Remembrance Graphics 7",
+    "author": "aRighteousGod",
+    "factorio_version": "2.1",
+    "license": "GPL-3.0-or-later",
+    "description": "Geothermal machinery, Mantle Bloom, exploration and research graphics, icons and feature sounds for Exotic Space Industries: Remembrance. Initial alpha presentation uses rendered models and native placeholders.",
+    "dependencies": [
+        "base >= 2.1.24"
+    ]
+}

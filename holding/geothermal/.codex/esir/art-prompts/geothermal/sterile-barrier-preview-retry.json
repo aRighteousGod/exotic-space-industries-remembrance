@@ -1,0 +1,15 @@
+{
+  "ai_model": "meshy-7.1",
+  "model_type": "standard",
+  "geometry_resolution": "standard",
+  "topology": "triangle",
+  "target_polycount": 30000,
+  "should_remesh": true,
+  "target_formats": [
+    "glb"
+  ],
+  "origin_at": "bottom",
+  "auto_size": true,
+  "prompt": "One isolated armored factory WALL PANEL on a square foundation. Squat broad flat steel shield plate, thick rectangular pale ceramic top cap, two squared vertical end posts, recessed rectangular membrane cartridge in the center. Width 1 tile, depth 0.45 tile, height 0.8 tile. Flat end faces join neighboring panels edge-to-edge. Severe ESIR geothermal containment engineering, thick load-bearing weathered steel and ceramic, readable top-down silhouette. No pipes, cylinders, barrels, tanks, text, logos, terrain, smoke, holograms or baked shadows.",
+  "response_format": "json"
+}

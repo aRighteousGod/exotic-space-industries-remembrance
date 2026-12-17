@@ -1,0 +1,9 @@
+{
+  "preview_task_id": "01a1abea-c713-72e6-aaa2-1a30bf03ee94",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": ["glb"],
+  "texture_prompt": "Industrial geothermal rotary drilling rig. Mid-value weathered gray steel load-bearing derrick, oxidized brown joints, pale stone ceramic insulation on pipe collars, aged brass instrument fittings, dark rubber fluid hoses. Distinct material regions separate the rotary table, spindle, carriage, motor housing, casing rack and foundation. Restrained amber instrument glass. Keep the main structure readable with medium gray albedo and matte roughness. No large pure-black panels, text, logos, scenery or baked shadows.",
+  "response_format": "json"
+}

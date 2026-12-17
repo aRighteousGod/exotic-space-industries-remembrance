@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "saved_at_utc": "2026-11-05T11:34:09.191406+00:00",
+  "workspace": "C:\\Users\\Theorun\\Documents\\github\\exotic-space-industries-remembrance",
+  "branch": "master",
+  "head": "b663ae144a4632c29beb77b7f8a84007f65211ed",
+  "entrypoint": ".codex/esir/handoffs/geothermal-2026-11-05.md",
+  "task_owned_files": [
+    {
+      "path": ".codex/esir/art-prompts/geothermal/README.md",
+      "bytes": 15445,
+      "sha256": "65506d11a0d602132f7beea2848750b9a75527f9ce0a9177e0c6ccb4921f45b2",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/art-prompts/geothermal/item-sources.csv",
+      "bytes": 1810,
+      "sha256": "3f86bc3fa38192dca7d352607075bed0a47342523ef13b2cf7e80c14c281fc64",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/art-prompts/geothermal/symbol-sources.csv",
+      "bytes": 741,
+      "sha256": "29012bbb2e5c2ada50ae6ec89ef69e62467404ccbb57338e82b2c6ea7dd556f5",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/art-prompts/geothermal/technology-sources.csv",
+      "bytes": 2920,
+      "sha256": "e0dde8d05b20f7d8f0293651479845e1b27697ee913133f39b620ff2099e72cb",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/asset-generators/geothermal/export-icons.ps1",
+      "bytes": 1174,
+      "sha256": "69f2fa3bc48831ff6c17a8e10bdb91ca12c6768e13b4fe4fc200c9f227649053",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/asset-generators/geothermal/export-technologies.ps1",
+      "bytes": 2349,
+      "sha256": "31f3e37680a50a9a1d47b7f61cdb55553f2a284d191cb9180469add979d7b3fd",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/asset-generators/geothermal/generate-sounds.py",
+      "bytes": 3646,
+      "sha256": "4e1f082954518a95a5188498b409c2c88b7d9dcbd2aadf0020e0f79e72e6b3d2",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/asset-generators/geothermal/review-technologies.py",
+      "bytes": 1421,
+      "sha256": "dfbc6ad09a53fcfa5c834a17ad1c3f761b573fdb868748b7c90e1a7f902fa88e",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/blueprints/death-explosions.md",
+      "bytes": 5712,
+      "sha256": "9a7d2c6f6b85622cf146a2a8c882b417cef49fd3bf0d7d1839d7b71f495c92da",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/blueprints/entity-presentation.md",
+      "bytes": 7172,
+      "sha256": "0f435e9dafacf6984d3536db1c1fe3f57699b22f9c83dbe515648580fa2d2f4e",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/blueprints/geothermal.md",
+      "bytes": 9135,
+      "sha256": "b63817817e1b71521e32e35f361bf2cd3c75b157fa4cadcbb3b41f7b1fa50423",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/blueprints/index.md",
+      "bytes": 8683,
+      "sha256": "0a9daae4d9209db074a3f4f4768bab0e3d0f5d5f8882dca1977f6d7db5fcaff7",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/blueprints/mantle-bloom.md",
+      "bytes": 6012,
+      "sha256": "2a315e5b4add7e08a3bd131fae133ca119beed15186de67fc4443556bb18a70c",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/blueprints/research-and-progression.md",
+      "bytes": 9775,
+      "sha256": "520a30776eefc1fb91915e40a25328fdac92bf9c15bc593bc0c2c6c4a7c7e021",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/blueprints/runtime-alerts.md",
+      "bytes": 8834,
+      "sha256": "622be7d6c07b8620d779215a0f643aca0cd3654d6312d882438a5e63992a8b39",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/blueprints/runtime-options.md",
+      "bytes": 8196,
+      "sha256": "1321d4118e2ae49c73c1c97bf268b704f541897ecea4084c5af0082b8505c94a",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/blueprints/runtime-orchestration.md",
+      "bytes": 15724,
+      "sha256": "1c4e048147c4c09c442edba00bee7cd3b617fdb95a37fdaf17f53be1bdffe69a",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/blueprints/startup-and-integration.md",
+      "bytes": 12310,
+      "sha256": "f4d8e9134f5750c17dcde214325643d8898ebd0dc0a034f390d8d76c700eb51f",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/blueprints/terrain-evolution.md",
+      "bytes": 25914,
+      "sha256": "eadaa9fd1a41e944852bf5bef1cf2545b7823b719a0f47b95b48ed539a877e2e",
+      "untracked": false
+    },
+    {
+      "path": ".codex/esir/geothermal-implementation.md",
+      "bytes": 11883,
+      "sha256": "f3e8269f960a2160c5375f005e88d0146e86bebec2b9a0c316208b404a8179d9",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/handoffs/geothermal-2026-11-05.md",
+      "bytes": 20846,
+      "sha256": "17f37601fa258488b78f3b589a9ed43b790ffad0e6c78444c4f8a3e94b7855de",
+      "untracked": true
+    },
+    {
+      "path": ".codex/esir/test-suites.json",
+      "bytes": 136119,
+      "sha256": "1fa596fbcb9748412e95db94821a16eea65ffc8eaee256c528b29920442a0f1a",
+      "untracked": false
+    },
+    {
+      "path": ".codex/skills/esir-dev/references/native-testing.md",
+      "bytes": 14787,
+      "sha256": "e6c51988de588f8cd8cefa39023e7b81ab3a9a56284c9bea25e789c79b2d714f",
+      "untracked": false
+    },
+    {
+      "path": ".codex/skills/esir-dev/references/runtime-alerts.md",
+      "bytes": 13888,
+      "sha256": "40d87ff4ea9765f73c7d2b6278062e28ac4e5a2ab925e757dea76db5b4a53ae3",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-abyssal-casing.png",
+      "bytes": 24667,
+      "sha256": "f03bb53b0af2649e01fffdae674cc7320659cacf319246aad3143bb44bfc32a4",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-anomalous-fluid.png",
+      "bytes": 14719,
+      "sha256": "af195479b6abbb35d7bfd6ad602906741b7b266c50894e30a0ac41b0fde1527a",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-basic-casing.png",
+      "bytes": 21379,
+      "sha256": "677ac67eb2bed4a938a7d06f019f25a8301ccd20a89ac892536a777c69b34b87",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-binary-working-fluid.png",
+      "bytes": 22093,
+      "sha256": "058f21b5bc3bd5cc742fbfdcfd9e5df192300f56022a6b2367b624beac3590dd",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-containment-membrane.png",
+      "bytes": 24949,
+      "sha256": "11b6803adcc9a806af3846299fec2918448c0a06f4f9bd4e79a5a9f5fbe86dda",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-cutting-head.png",
+      "bytes": 26373,
+      "sha256": "c16e30fb12904569a8545dbbd312d99399df484eb00d8d0fb8b11ddebc3755aa",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-hydrothermal-concentrate.png",
+      "bytes": 31230,
+      "sha256": "3966031aaee5f8c0867264c4ba8da917b953377a461e41e368a281e5be7925f2",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-imprint-gel.png",
+      "bytes": 19965,
+      "sha256": "7a960ef2af8aa5b10a91d4a02e11945747263a8429d99c7943a2e91037f801fb",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-inert-mantle-biomass.png",
+      "bytes": 30133,
+      "sha256": "e6662a29e5e159537bf395ef754773a4432299ad8b1b48ed7b099d33be2fdecf",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-refractory-casing.png",
+      "bytes": 22707,
+      "sha256": "f79454d5761d0e8a61f65922af330a1a232856f71131d292e28c5148f75dfed7",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-reinforced-casing.png",
+      "bytes": 21881,
+      "sha256": "cf6247a5e71e2271c815d9d41d2074eb5eec662ca9c3265d49a3325b1c7aca09",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-service-pack.png",
+      "bytes": 33076,
+      "sha256": "34ff04110a2f4695876acab6877f4308f5318dac85b3d28388349499fcc27cb2",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-sterilant.png",
+      "bytes": 13355,
+      "sha256": "b2d992776047e917a577d46d5aba021e2a9d9edb9708de003ecdfc742c4ddce9",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/items/geothermal-treatment-compound.png",
+      "bytes": 18008,
+      "sha256": "f22bda4fb03e00e256b6a4891ffa95daf030981a2eb5acebbf6aa24efa008635",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/other/geothermal-group.png",
+      "bytes": 23693,
+      "sha256": "772d123804e644d0d78ab9b1cc5222d5be6ed742460feb2ff945c5805a7d55f9",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-abyssal-access.png",
+      "bytes": 431311,
+      "sha256": "74cae2cecf4864cc08f611df975e680ea7c94ed01930651d0c50ea70e2f5bade",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-abyssal-tomography.png",
+      "bytes": 430179,
+      "sha256": "985a4a5777a39e7be03be4b035adc8b5854bf86fa48516dd527b781c8a8173be",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-anomalous-thermal-conversion.png",
+      "bytes": 270039,
+      "sha256": "06100aa1c97d826da19c5e07e0963796525e69896a47c047a5c317d69d7e353f",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-binary-thermal-conversion.png",
+      "bytes": 537305,
+      "sha256": "b755f2dbc776b61030626d5f62b3ce71667d66439f34db19006403f135b661fb",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-contained-thermobiotic-cultivation.png",
+      "bytes": 333547,
+      "sha256": "4c5bfdcf527f849404c98c0e0407ad1304df2090e26ada4cb368e61ef9876511",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-deep-thermal-confinement.png",
+      "bytes": 539168,
+      "sha256": "6c34b087783a641bf1bb8f5995c7b46239653a2536af7b9c7bbe6dd4085fe61c",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-enhanced-geothermal-systems.png",
+      "bytes": 536188,
+      "sha256": "48bb8885ce6905ff5d0f7d64354bc197015d8964e61b38bbb5b934f2f3109e88",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-exploratory-boring.png",
+      "bytes": 325372,
+      "sha256": "ae452d34dd01aad7ef4f86d46f663584c3852384c5047bb60ab89f653d56833f",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-geophysical-surveying.png",
+      "bytes": 436340,
+      "sha256": "40efbdb0e0a8ab80b6c97efa32189cf87f67b1997ff25737c6a315834215a34e",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-hydrothermal-mineral-recovery.png",
+      "bytes": 330621,
+      "sha256": "2af0911cffc9c8733af12b67bccc5c8a2119023f966cace13ea864a5e06beb58",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-industrial-assimilation-studies.png",
+      "bytes": 359170,
+      "sha256": "0d032c26a5d885069f7150e8ba5902dd8c962667993eed764b4d4ed4287fc6c9",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-industrial-geothermal-heat.png",
+      "bytes": 465195,
+      "sha256": "f89748c197e7a09cb0a68a0f25eb9e108052b65ce1d32cdb64ba92761917b730",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-reservoir-circulation.png",
+      "bytes": 522907,
+      "sha256": "1caf94e2639311395c31443fe90d3e242215a46071cf1a734fc0a7e3d4409b27",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-reservoir-tomography.png",
+      "bytes": 434223,
+      "sha256": "35532621b39c47f665c74f071552683670f0ab6bbe93e7103ea4ff270994bc51",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-sealed-circulation.png",
+      "bytes": 445211,
+      "sha256": "cf16b46ccfef82e2b9b15cc669a6eadd3a079a8990402043b018391dcbcf4227",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-steam-extraction.png",
+      "bytes": 467082,
+      "sha256": "f4fa363fabf07478fa43e265542f5d3c6898bb8bd770a81672a7e814ca3a9529",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-subcrustal-containment.png",
+      "bytes": 475421,
+      "sha256": "3aa5392975bd8777550c42e7fbf09f5c09b19515bedf795944b3c4f4ae9573d9",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-subcrustal-thermobiology.png",
+      "bytes": 374438,
+      "sha256": "f3349e78e15510818fe86e49ee2a84bc97ddadc00a26c21e96b42a4989f11511",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-thermal-intrusion-drilling.png",
+      "bytes": 389022,
+      "sha256": "a1200976d0db8950070b7ab2534bf4459338987528585ae91105bae8fb4ef9ee",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/geothermal-well-servicing.png",
+      "bytes": 447172,
+      "sha256": "c444c09594c45f23527013ce29c683e3fa59877a3970678c374de2a35489da9e",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/symbol-biology.png",
+      "bytes": 13417,
+      "sha256": "01c0b46314987867029fdbfff3aa4b24c1ece79b4cca31615a710ef36925ceca",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/symbol-boundary.png",
+      "bytes": 10522,
+      "sha256": "36f64c0df8bc627487cac6e525cf3ef1b8a27a6f5d68094671ef525f4a1a507b",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/symbol-circulation.png",
+      "bytes": 9901,
+      "sha256": "ef4bbfbf25ada142ecb8e8b16d49d81e99dee069ed527f611caee7cc00ae6460",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/symbol-containment.png",
+      "bytes": 14754,
+      "sha256": "d0885f237d189e0c3e512df719be8ca94c520a6dc4c2410c8d280a8df5212d4f",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/symbol-mimic.png",
+      "bytes": 16143,
+      "sha256": "763137f9823c0f4113a289cb2850621e14eee14a7cb6b7a93652fa44e8c7788b",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/graphics/techs/geothermal/symbol-survey.png",
+      "bytes": 13261,
+      "sha256": "95fc5e8a397da3a42a77a2e328553d94076331216ee75560a70f7eb6d3b047cc",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/sounds/geothermal/geological-rumble.ogg",
+      "bytes": 16512,
+      "sha256": "b5bca3c0dd214a1e57d96d2d4449c75ea722d5ae2591dbdbcb60c0ff2e2691ad",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/sounds/geothermal/mantle-collapse.ogg",
+      "bytes": 11206,
+      "sha256": "bfbc7642398e4a799bb67c17cbdb79b89483e62a0c2b81003aa5c25cfe479e47",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance-graphics-6/sounds/geothermal/mantle-pulse.ogg",
+      "bytes": 31709,
+      "sha256": "b899942f4dc8dbe03ae04c8c7ea134392e4b3f2b63e6c31dec679c74e1eef6f5",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/control.lua",
+      "bytes": 126003,
+      "sha256": "7930b8c00b703f043031cd44ef1da188fbb57b6d9ad18f4ac41bdd130b7cb500",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/data-final-fixes.lua",
+      "bytes": 10464,
+      "sha256": "7379dc3d7ca453f5d7fd1a341b777d56fbb67638599c9cf4d26ab533928ce777",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/data.lua",
+      "bytes": 3915,
+      "sha256": "682cabd8d544e70bf9382660d5659074ff0f639e9af51e4d54e76cf1f6ff1fff",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/lib/alert-catalog.lua",
+      "bytes": 5118,
+      "sha256": "b200b4026b554829eaa5756de4b6405dfeac928b3e7a3c49997ccf9dacb21e0b",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/lib/alert-icon-sets.lua",
+      "bytes": 15740,
+      "sha256": "728bdc72183fe964e9348a9b65fc354c7f18481b6208703cb7ab35b31b2b287b",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/lib/geothermal-config.lua",
+      "bytes": 8856,
+      "sha256": "118c9f6e960c1ad0aae128449d0d828360750714b3c54e237bdae9e913afd6a9",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/lib/runtime-options-config.lua",
+      "bytes": 7215,
+      "sha256": "064d08b923df2ab66cd57edae8d99bc3709cd495abbe6b618797171bee920bf0",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/locale/de/geothermal.cfg",
+      "bytes": 34743,
+      "sha256": "a91d251535be4ab51256aa724c61e82f967b3eaf3aa2c5bc4ab9b7b3388ce378",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/locale/en/geothermal.cfg",
+      "bytes": 31555,
+      "sha256": "6ef911972b6f3a735db1012d139eba39ef72a0dd0756a358da391608b85b45cb",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/locale/fr/geothermal.cfg",
+      "bytes": 35941,
+      "sha256": "3a10c30f4c59f8776c529032d44b78d1e136fa2ed59df6ae30301a071850dca0",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/locale/ja/geothermal.cfg",
+      "bytes": 34268,
+      "sha256": "b13522467f03d7189e4c627841ceaf7525bf503535ee468ede48dc435e543ea8",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/locale/pl/geothermal.cfg",
+      "bytes": 34058,
+      "sha256": "54dd788f54c414ef56de040a3c664530fc7cd9000574de07d16677d057878265",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/locale/ru/geothermal.cfg",
+      "bytes": 53606,
+      "sha256": "cd9c6955a926bfe9ab08091517055de0d0c21a325960b2e88da861c3e2b96c7b",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/locale/zh-CN/geothermal.cfg",
+      "bytes": 27874,
+      "sha256": "b792b4026deee9bfaa22da87622be470685dae3341f3fceea4d7f73565ea3c95",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/locale/zh-TW/geothermal.cfg",
+      "bytes": 28006,
+      "sha256": "a91f809fc965b5d3f6f7c9d6f152fd31d2a85424ca6137fe103a3e257b3d9cb7",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/prototypes/geothermal.lua",
+      "bytes": 34515,
+      "sha256": "b444a6bfeff83d88c59cb1ff4519e8af855ad504aa1077ff90e9aa888620e49a",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/prototypes/mantle-bloom.lua",
+      "bytes": 2621,
+      "sha256": "4e4c26818bd0695e6f36f052a00f9fd86d02413ec5ac8a71e04346baaee88ee4",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/geothermal-geology.lua",
+      "bytes": 16393,
+      "sha256": "65d78e3e1c5a7954ab9271886af4f33e92eb1092d4701fa102dde725c37ab26a",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/geothermal-gui.lua",
+      "bytes": 28566,
+      "sha256": "9ba1c19af6b3a2def6b9cfefb2b568bc2da8e5da0f0efa83da1434137a4ac77a",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/geothermal-incidents.lua",
+      "bytes": 12758,
+      "sha256": "c0376081a19418830f1df74ce81c7298cf748dec9f9dc0a13b427476d37afa63",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/geothermal-wells.lua",
+      "bytes": 37728,
+      "sha256": "e9adb5da9c85af3ec7a3c202d8f91b928fe1276d5591159231d539a123667e01",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/geothermal.lua",
+      "bytes": 19154,
+      "sha256": "38502d8259b465aab49cff0b90d68b1b32399e67f8888bc3b1a792dadb7036c9",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/informatron.lua",
+      "bytes": 90649,
+      "sha256": "dcf9d12fc643255107e9fe38705e32576e8b35db904bbf341e8af09d2f122f6e",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/mantle-bloom.lua",
+      "bytes": 36907,
+      "sha256": "82f5708fa41a58f38ea5c9b252401af66efbc0bc7ae8db44900ee13e63df43c7",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/control/terrain-evolution.lua",
+      "bytes": 90496,
+      "sha256": "667582fbed1027eb08b43952918d0920e024df0d46a927558e5b5692f1101c76",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/data-final-updates/death-explosions.lua",
+      "bytes": 87722,
+      "sha256": "81c26db5cce0dea4650948825bf867a7da2e5e0b9524d23781bed3fbe6921210",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/data-final-updates/entity-presentation-geothermal.lua",
+      "bytes": 8352,
+      "sha256": "77c924b26da0e59182d840e10c6c456663dfc8866e9cafaf1e05b214df35f2c6",
+      "untracked": true
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/data-final-updates/entity-presentation.lua",
+      "bytes": 28143,
+      "sha256": "d5281089a6a50fd05e65cff3969c2b432a8cc48b3604571f361f8af3b3e7d6c2",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/scripts/data-updates/tech-structure.lua",
+      "bytes": 6534,
+      "sha256": "1714b58ce924df52eda92c903e79fa088b347e271ca6ede2fb92b92c0eea3966",
+      "untracked": false
+    },
+    {
+      "path": "exotic-space-industries-remembrance/settings.lua",
+      "bytes": 17275,
+      "sha256": "67c17b4d88031e794db9c0a589a6fa842c2a51a7288cd6365a983d3d81f810d5",
+      "untracked": false
+    },
+    {
+      "path": "scripts/esir-qc-version-staging.ps1",
+      "bytes": 14413,
+      "sha256": "4bdbc97bef3d1da16f0ae9b035235670ee8344b6d462f04228aa968b62486d6a",
+      "untracked": false
+    },
+    {
+      "path": "scripts/qc/geothermal-catalogue/adapter.py",
+      "bytes": 1464,
+      "sha256": "d870a1755c3a0c3226d89a1c69f6cbf8093993537b6a450297d73bea9d9138de",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal-catalogue/data.lua",
+      "bytes": 4509,
+      "sha256": "b9425cc86b6952eb0f3581dc21d2a72fea47b9327c446f2cc94ee5b083de4b50",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal-catalogue/runtime.lua",
+      "bytes": 4138,
+      "sha256": "a8fe5dc35b7399fd32a4c34f90321f82174c99d623a15e954eae5d456a061fab",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal-performance/adapter.py",
+      "bytes": 706,
+      "sha256": "e1855e6cb126a1ae7df357e260712ef203d58d3edb82415a35d7a8b7f783c2bf",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal-performance/runtime.lua",
+      "bytes": 9099,
+      "sha256": "0b469192720ed2125d784311cb4200e6fd8761dadd6e5f68914c8c552abb4cf7",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal-presentation/adapter.py",
+      "bytes": 503,
+      "sha256": "aedfcf6592240c1dcfc31b7ddb4ee6a7b46a5141816eb80e0d84b0580602cebc",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal-presentation/data.lua",
+      "bytes": 2083,
+      "sha256": "d7c126562593fde9e2e879e8d09ecec9fd13cb39054ad094af4b4ccfd21dd950",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal-presentation/runtime.lua",
+      "bytes": 3442,
+      "sha256": "693d028eb9f3c57bfc7f3140575f19726da69eace4f8de22df1b9c6995359855",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/adapter.py",
+      "bytes": 1094,
+      "sha256": "ef5892830b6ba78828a4fbf7e35ae8b765a7a69e40e3e4c691f3e3de3391f806",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/circulation.lua",
+      "bytes": 13267,
+      "sha256": "1fcb782ac6bd3ea6421816a2ea409bcb80017f34cc97bd1d230313721cdb03bc",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/conversions.lua",
+      "bytes": 7522,
+      "sha256": "d7b75ff727b4c778a5252884b973050f6aecf5b6bc0103aa181996d2136212c0",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/data.lua",
+      "bytes": 1913,
+      "sha256": "edce265e14917144571122e67acbaf364f0c10958b655b3abff0a450cccdee66",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/hazards.lua",
+      "bytes": 10363,
+      "sha256": "36e1f8ba207830ac2f873855b623350bb1f944ec2674ae9d87db3f12992e4e14",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/interface.lua",
+      "bytes": 5462,
+      "sha256": "8df2d7da33bd5b7c59c7f2ede63208c7aab4fa3abdf83de2176b6ae608aa1ece",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/lifecycle.lua",
+      "bytes": 11226,
+      "sha256": "36d94813441ea44b31638ef1bb19ca9c8f3afd0c6913342237c87b8303de3f85",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/native.lua",
+      "bytes": 2642,
+      "sha256": "f15ca77416bc7b8a61756424623fc0288df97ab301267f5e6382925334d58593",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/persistence.lua",
+      "bytes": 7631,
+      "sha256": "41964a9d48ea86c69f6aec135769d0359a3696f8badfaac0e317c3dd4720624f",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/geothermal/runtime.lua",
+      "bytes": 10211,
+      "sha256": "3cb21ed69533e070acce723bffde4a3da84543b6525706a9874e9fdb499b50bf",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/mantle-bloom/adapter.py",
+      "bytes": 1055,
+      "sha256": "eaa809c897658d39707f209ba26e66008bbb990200d153b4c9b68f6a3cf306d9",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/mantle-bloom/colonies.lua",
+      "bytes": 6448,
+      "sha256": "0af3c4629355145e4641a6b3cf7be020614651e29ba1e37ae94af361910f0658",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/mantle-bloom/persistence.lua",
+      "bytes": 7024,
+      "sha256": "576783b46ef78adbf68f1dc3cdc9fd46b0e39eeca81a000033ced7a9293f5902",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/mantle-bloom/runtime.lua",
+      "bytes": 9460,
+      "sha256": "729b99c2af0a5f6acddf1eb9867e657badabdcb6f679c94f70ad4770548e5982",
+      "untracked": true
+    },
+    {
+      "path": "scripts/qc/native-tests/managed.ps1",
+      "bytes": 7427,
+      "sha256": "4b6258fd7551da812369db41ef16cd4571d5f6639ba3b1e2ccae8688546067b5",
+      "untracked": false
+    },
+    {
+      "path": "scripts/qc/native-tests/runner.py",
+      "bytes": 31256,
+      "sha256": "652e7948c1d5c618f1b8cba1bb43ada2bb8ef209a4932a0ab83b30c01a324dfe",
+      "untracked": false
+    },
+    {
+      "path": "scripts/qc/native-tests/runtime_adapters.py",
+      "bytes": 24669,
+      "sha256": "42cb990d754c75d37b840c78ff235102b0a47b61b44495a0cfd1ebd65450f7e0",
+      "untracked": false
+    },
+    {
+      "path": "scripts/qc/native-tests/test_helpers.ps1",
+      "bytes": 8373,
+      "sha256": "5958531dff6cc209a0dbdae2cc09e2d6fe6293c042e0d90b97ba5f1b26cd768a",
+      "untracked": false
+    }
+  ],
+  "protected_other_work": [
+    "exotic-space-industries-remembrance/changelog.txt",
+    "exotic-space-industries-remembrance/info.json",
+    "outputs/esir-feature-checklist-2026-10-19/ESIR-feature-checklist.xlsx.inspect.ndjson",
+    "outputs/esir-feature-checklist-2026-10-19/~$ESIR-feature-checklist.xlsx"
+  ],
+  "meshy": {
+    "approved_credits": 840,
+    "submitted_credits": 20,
+    "verified_balance": 1360,
+    "pending_preview": "01a1ab71-a378-70aa-ba96-9a7f384109e4",
+    "ledger": "output/meshy/geothermal/meshy-ledger.json"
+  },
+  "active_qc": {
+    "outer": "e7260795db494968b825defa3f5f3db8",
+    "performance": "43d8508807b8406c930c531303606832",
+    "sequence": [
+      "geothermal-performance/normal",
+      "geothermal-presentation/default"
+    ]
+  },
+  "protected_art_run": "40e2124259794403938358dd4c923979"
+}

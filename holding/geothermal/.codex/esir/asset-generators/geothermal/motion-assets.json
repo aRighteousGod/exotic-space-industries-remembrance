@@ -1,0 +1,9 @@
+{
+  "machines":[
+    {"name":"survey-station","kind":"assembling-machine","mode":"native",
+      "base_raw":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/machinery-motion-r1/survey-station/base",
+      "motion_raw":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/machinery-motion-r1/survey-station/motion",
+      "base":"output/meshy/geothermal/survey-station/motion-r1-packed/base",
+      "motion":"output/meshy/geothermal/survey-station/motion-r1-packed/motion"}
+  ]
+}

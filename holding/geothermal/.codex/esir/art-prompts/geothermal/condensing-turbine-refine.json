@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1acd6-840b-752c-b197-d787f6b50f45",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR condensing steam turbine. Heavy horizontal turbine casing in weathered medium-gray steel, lower condenser vessel wrapped in pale matte ceramic insulation, dark structural frame, brushed steel shaft, aged brass valve and pipe collars. Clear separation of the steam inlet and water return. Maintained industrial seals, restrained amber inspection glass, realistic non-emissive PBR surfaces. No text, logos, terrain, smoke or baked shadows.",
+  "response_format": "json"
+}

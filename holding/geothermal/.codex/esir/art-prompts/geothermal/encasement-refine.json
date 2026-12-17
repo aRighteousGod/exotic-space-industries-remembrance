@@ -1,0 +1,6 @@
+{
+  "preview_task_id":"01a1bb71-df5b-7185-a633-f0fc55245809",
+  "ai_model":"meshy-7.1","enable_pbr":true,"texture_resolution":"4k","target_formats":["glb"],
+  "texture_prompt":"Modular subcrustal encasement pieces. Branches and root bands are charcoal mineral-black with rough ochre folds. Membranes are dry dark ochre, deeply creased, opaque and leathery. Broken shell plates are pale warm-gray ceramic crust with chipped charcoal edges. Sparse muted violet seams only. Rough non-emissive base surfaces, no bright green, human skin, lettering, baked light or cast shadow. Preserve separate pieces and all clear gaps.",
+  "review":"Ten connected islands, not eight: rooted branches, two ribbed bands, three folded/crusted membranes, flat membrane, split shell pair, and a utility disc. The disc is retained in source custody; omit it from encasement unless a grounded supported use is declared. Pieces are laid out in X/Z and must be reoriented locally."
+}

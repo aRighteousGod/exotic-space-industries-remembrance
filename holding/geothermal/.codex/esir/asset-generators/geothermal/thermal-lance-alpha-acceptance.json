@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "date": "2026-11-17",
+  "asset": "thermal-lance-rig",
+  "status": "accepted-for-alpha",
+  "user_response": "Suitable for alpha",
+  "review_question": "OpenRV is playing the retained lance at 1x: daylight LEFT, night RIGHT, cycling north/east/south/west over28.3seconds. Does the moving assembly stay seated and stop/restart naturally in all four facings? This is a motion check of the accepted placeholder; its art and shadows are already accepted.",
+  "review_id": "130ea5c0501a47f5b87afdda3e102f31",
+  "review": "output/media-review/reviews/175f9379869a430faef61911e1e519c9/review.json",
+  "native_run": "185fa13c9d0a410b8325dc082c4c2ad9",
+  "native_input_hash": "dd8baae8e8bf7302dc3c1d9a0c9de15359f5ad3213832078045f72888cf3121d",
+  "candidate_receipt": "output/meshy/thermal-lance-rig/factorio-export-placeholder-r3/bundle/integration-receipt.json",
+  "candidate_sha256": "b1a0ca438fb56c22df85d917881ef2026416a44378b038579044f7dfbde288b7",
+  "coverage": "Four facings, daylight and actual night, native working/stopped/restarted motion at1x over85/3seconds per comparison source.",
+  "placeholder_exception": ".codex/esir/asset-generators/geothermal/thermal-lance-r3-placeholder.json",
+  "boundary": "Accept the retained lance for alpha, including its previously accepted placeholder art/shadows. Preserve the original failed shadow-region diagnostic. Final-art quality remains deferred; no additional Blender render is authorized. Shipping integration, consumer absence and package gates remain separate."
+}

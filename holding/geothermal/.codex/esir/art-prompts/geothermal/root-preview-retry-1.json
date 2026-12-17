@@ -1,0 +1,9 @@
+{
+  "asset": "root",
+  "revision": "radial-ground-mound-r1",
+  "reason": "First source was a tall bilateral humanoid-like creature, not a ground-attached colony. Rejected before texturing.",
+  "prompt": "A very low wide radial mound permanently attached to the ground, five times wider than tall. Top-down factory-game geothermal root colony. An irregular flat mineral cyst hugs a circular broken bore collar; eight thick short branching roots spread horizontally over the ground like tree buttresses. Broad squat central pressure dome, overlapping stone-ceramic crust plates and folded membranes. Rotational radial layout, absolutely no upright body, head, shoulders, arms, hands, legs or face. One connected 5x5 floor-level asset. No scenery, pedestal, text, smoke or separate objects.",
+  "preview": {"ai_model":"meshy-7.1","model_type":"standard","geometry_resolution":"standard","topology":"triangle","target_polycount":30000,"should_remesh":true,"target_formats":["glb"],"origin_at":"bottom","auto_size":true},
+  "cost":20,
+  "approval":"Within original840credit ceiling and November8 stepE generation approval."
+}

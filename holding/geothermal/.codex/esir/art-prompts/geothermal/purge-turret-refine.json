@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1ad0d-4ba9-70ea-a239-63141dad1ca1",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR industrial sterilant spray turret foundation. Heavy octagonal pressure base with weathered medium-gray steel armor, dark graphite seals, pale matte ceramic insulation on pressure collars and reservoir surfaces, restrained brass fasteners. Maintained industrial fittings, readable top-down material blocks. Keep ownership trim neutral pale gray for a separate engine tint mask. Realistic non-emissive PBR surfaces. No lettering, logos, terrain, smoke or baked shadows.",
+  "response_format": "json"
+}

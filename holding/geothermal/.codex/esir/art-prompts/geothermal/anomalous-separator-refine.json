@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1ad26-d9fb-7055-a530-dea74ae98ade",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR anomalous geothermal containment foundation. Massive nested steel isolation rings in dark medium gray, pale refractory ceramic bands, graphite sealing gaps and bolted outer armor. Restrained violet staining only inside the innermost containment ring. Severe functional engineering with readable large material regions, maintained pressure joints and realistic non-emissive PBR surfaces. No text, logos, terrain, smoke, sparks or baked shadows.",
+  "response_format": "json"
+}

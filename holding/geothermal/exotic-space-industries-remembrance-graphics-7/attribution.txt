@@ -1,0 +1,18 @@
+Exotic Space Industries: Remembrance — Geothermal media
+
+Copyright (C) aRighteousGod
+Distributed with the repository's GPL-3.0-or-later license; see LICENSE.md.
+
+Machinery sources were generated through the authorized Meshy workflow, then
+prepared and rendered with Blender. Procedural derivatives, sprites, icons and
+technology compositions belong to the geothermal feature's replayable art pipeline.
+Prompt provenance, source-task identifiers and source hashes are retained under
+.codex/esir/art-prompts/geothermal/ in the development repository.
+
+Geothermal audio is synthesized by generate-sounds.py using deterministic noise
+and oscillators. It contains no sampled third-party audio.
+
+This is an alpha presentation pass. Placeholder status is not final model,
+animation or pipe-artwork approval.
+
+FOAM supplies the purge cannon, icon and foam effects separately.

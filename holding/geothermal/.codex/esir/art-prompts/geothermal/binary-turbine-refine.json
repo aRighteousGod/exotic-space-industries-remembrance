@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1acb3-67c8-710a-8a0b-5e62762e0ef5",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR industrial binary turbine with closed circulation. Dark medium-gray weathered steel turbine enclosure, pale matte ceramic insulation on the receiver and return condenser, maintained brass valve collars, cool blue-gray cooling-fan housings. Clear differences between structural steel, insulation and pressure vessels. Small restrained amber gauges. Functional heavy engineering, realistic non-emissive PBR surfaces, no lettering, logos, ground, smoke or baked shadows.",
+  "response_format": "json"
+}

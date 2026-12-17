@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "organs": [
+    {"name":"root","render":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/root-final-r2","revision":"mineral-r2","animation_speed":0.12},
+    {"name":"node","render":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/node-final-r2","revision":"pore-r2","animation_speed":0.12},
+    {"name":"siphon","render":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/siphon-final-r1","revision":"loops-r1","animation_speed":0.12},
+    {"name":"brood-loom","render":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/brood-loom-final-r1","revision":"mineral-r1","animation_speed":0.12},
+    {"name":"furnace","render":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/furnace-final-r1","revision":"throat-r3","animation_speed":0.12}
+  ],
+  "units":[
+    {"name":"scavenger","revision":"scar-r4",
+      "move":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/scavenger-move-final-r4",
+      "attack":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/scavenger-attack-final-r4"},
+    {"name":"carrier","revision":"animated-r4",
+      "move":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/carrier-move-final-r4",
+      "attack":".factorio-qc/managed/44b5e9abb5d943028b6b861b65579f85/carrier-attack-final-r4"}
+  ]
+}

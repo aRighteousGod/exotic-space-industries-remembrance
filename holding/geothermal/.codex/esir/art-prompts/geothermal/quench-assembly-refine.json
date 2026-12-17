@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1ad1a-bdcd-72ff-99e8-512ef201f15e",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR deep geothermal quench assembly. Dense heavy steel manifold in weathered medium gray, pale matte ceramic insulation on expansion vessels and return loops, dark graphite seals, brass emergency isolation valves. Cool blue-gray vessel jackets distinguish the redundant quench circuits. Clear large material regions with maintained fittings and restrained amber gauges. Realistic non-emissive PBR surfaces. No text, logos, terrain, steam, smoke or baked shadows.",
+  "response_format": "json"
+}

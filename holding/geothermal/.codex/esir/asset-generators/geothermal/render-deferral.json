@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "date": "2026-11-16",
+  "decision": "defer-further-renders",
+  "instruction": "lance shadows are fine, the entire graphic is placeholder quality anyway, defer further renders",
+  "lance": {
+    "status": "accepted-as-placeholder",
+    "shadows": "Use the existing shadows as-is for the placeholder lance; no corrective shadow render or repeated shadow approval is required.",
+    "retained_render": "output/geothermal-completion-r1/lance-recovery-r3-completion.json",
+    "boundary": "This accepts the current placeholder quality. It does not claim that the previously recorded border diagnostic passed or that the art is final quality. Preserve all completed base, body, glow and shadow frames."
+  },
+  "render_scope": "Defer additional geothermal Blender asset renders, including the remaining Bloom correction and machinery batch. Resume only when the user reopens rendering; continue non-render implementation, integration and validation work where useful.",
+  "bloom": "Preserve the completed root correction and its failed framing receipt. Four other corrected organs remain unrendered and deferred; their previous organ-pulse rejection is unchanged.",
+  "preserve": "Quench model hold, accepted alpha Bloom units, accepted purge decisions, deferred rumble, source/evidence records and the completed C:/D: storage arrangement remain in force.",
+  "shipping_boundary": "No shipping file changes are made by this decision record. Any reuse/export must preserve exact retained pixels and carry the explicit placeholder exception without silently weakening general validation."
+}

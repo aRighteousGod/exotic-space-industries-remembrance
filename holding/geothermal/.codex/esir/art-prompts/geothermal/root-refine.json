@@ -1,0 +1,8 @@
+{
+  "preview_task_id":"01a1bb22-340c-735f-84d7-f2e2aa552e74",
+  "ai_model":"meshy-7.1",
+  "enable_pbr":true,
+  "texture_resolution":"4k",
+  "target_formats":["glb"],
+  "texture_prompt":"Pressure-grown mineral colony, not a flower. Broad upper plates are rough pale warm-gray ceramic and black mineral crust, dark chipped edges and soot in seams. Root buttresses are charcoal basalt tissue wrapped in dry ochre folded membranes. Central circular bore collar is scarred dark industrial iron. Sparse muted violet internal veins, no bright green, pink petals or white gloss. Restrained readable contrast, rough non-emissive base material, no painted lighting or baked cast shadows. No lettering."
+}

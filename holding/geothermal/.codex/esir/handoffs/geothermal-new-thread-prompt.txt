@@ -1,0 +1,69 @@
+The approved ESIR geothermal alpha completion plan is finished in:
+C:\Users\Theorun\Documents\github\exotic-space-industries-remembrance
+
+Read only the TOP current checkpoint first:
+.codex/esir/handoffs/geothermal-next-thread.md
+.codex/esir/handoffs/geothermal-next-thread.json
+output/geothermal-completion-r1/completion-evidence-r3.json
+
+Do not reload the old conversation or restart jobs from older checkpoints.
+There are no active task-owned jobs or pending listening questions. Further work
+should follow the user's new request while preserving the decisions below.
+
+LATEST FIX: STERILE BARRIER CONNECTIONS
+Five retained sheets compose native wall joins; reversed end labels, wrong T arm
+and short vertical endpoint are corrected. Twelve obsolete PNGs are retired, with
+verified originals outside shipping. Native shipping run
+be4afdecae0a4f0e86095bb34bbf9cfd passed seven captures/count checks and closed.
+All 16 adjacency masks, horizontal/vertical lines, live T-cross-T, dense blocks
+and night pass direct visual review. Dense ground filling retains vanilla texture
+as an alpha material limitation. No Blender render or gameplay change.
+Quick 4,241 and Strict 6,464 assertions passed and closed; Strict covers 3 rows/7 phases
+plus scoped static/final data. Standalone structural assets also passed/closed:
+b48409fff3a2435ca15d98d16804155d. No completed captures or checks need repeating.
+Evidence: output/geothermal-completion-r1/barrier-connections-r1/qualification.json
+
+FINAL CLOSEOUT
+completion-evidence-r3.json passes 364 bindings, reconciles 344 earlier bindings,
+and verifies 295 feature media/169 sources with no exclusive feature media in Graphics 6.
+Current ten-package run a438784f082441728df431b797656466 is audited/closed:
+all ZIP hashes/CRCs/metadata, main/G7 source bytes and 75 accepted promotion targets;
+retired 3 lance/12 barrier files absent. No deployment or publication.
+Actual packaged-ZIP engine loading and broad full QC remain release gates.
+
+AUDIO
+All 36 field families resolved for alpha. Pulse/Collapse R2 accepted in-game;
+other representatives fine for alpha, generally placeholder quality. Final
+repair/mining/water-debris mixes accepted. Collapse R2 shipping SHA:
+305ebf74da6055b3ec6252f6215639374cf218e2621d316274b5fd6576fbbb18
+Its quick/Strict each passed 2,348 checks; Pulse and shipping rumble unchanged.
+Rumble remains deferred; the reminder was already answered. Do not ask again.
+R5 run 31204943732a4a38b7f95afea86f5321 is task-closed but managed closeout failed
+protected-error because an authorized changelog line changed after staging.
+Preserve original fingerprints/payload and audio-native-r5/closeout-diagnosis.json.
+Native/user evidence is separately verified. Do not force cleanup or repeat reviews.
+
+PRESERVE ACCEPTED AND DEFERRED WORK
+
+- Purge r5 frozen: 0.75-tile anchor pullback, three top-facing impacts, accepted
+  aperture, original foundations, full-base collision and best-effort stock covers.
+  Visible tip overrun remains deferred, not a visual pass.
+- Lance art/shadows/motion and Bloom unit motion accepted for alpha only.
+  Private review-scene lance helper cleanup fixed; production cleanup passed.
+- 31 canonical Factoriopedia pages reviewed; top-left launcher/personal toggle,
+  Ctrl+G and all 8 locales/325 interface keys complete.
+- Ground 41 targets integrated; size-3 encasement pulse accepted.
+- Further Blender renders, 14 machinery families and organ corrections deferred.
+  Rejected organ motion and root framing failure stay rejected/failed.
+- Quench replacement held; prompt supplied for exactly 3 front ports below cross
+  valves, no side/rear ports. Third port has no assigned gameplay role.
+- MP/performance/blight/shadow qualifications stay explicit. Broader research-stage
+  GUI and native-speaker/localized layouts remain separate review boundaries.
+- Approved older storage lives on D: with verified C: junctions; newest work on C:.
+  No additional relocation is authorized.
+
+Exact Factorio 2.1.24/main 1.4.04. No version bump, publishing, deployment, paid
+generation, broad full QC or new agents without authorization. Preserve dirty work.
+Use maintained managed storage/closeout helpers; preserve protected failures.
+Keep heavy jobs sequential and shipping inputs unchanged while they are staged.
+Use OpenRV for future motion review. Do not repeat accepted renders or reviews.

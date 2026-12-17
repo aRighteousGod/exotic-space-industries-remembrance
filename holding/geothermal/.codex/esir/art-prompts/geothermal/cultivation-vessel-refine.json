@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1ad35-ef39-7111-ac7d-d394118420ef",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR sealed thermobiotic cultivation vessel. Armored medium-gray steel enclosure, pale matte ceramic sterilization jacket, graphite gasket seams, dark segmented inspection glass and maintained brass feedstock-lock fittings. Tiny restrained violet reflections inside the inspection recess, ochre biological traces contained behind glass. Functional heavy containment with clear large material regions, realistic PBR surfaces. No text, logos, terrain, green slime, smoke or baked shadows.",
+  "response_format": "json"
+}

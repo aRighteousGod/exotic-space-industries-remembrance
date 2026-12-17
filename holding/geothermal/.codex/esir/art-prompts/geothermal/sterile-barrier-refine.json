@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1ad04-2d30-760e-a4db-637315a06ff5",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR sterile containment wall panel. Broad armored plate of dark medium-gray weathered steel, thick pale matte ceramic top cap, graphite gasket seams and a recessed rectangular membrane cartridge with ceramic weave. Readable material blocks and restrained brass corner bolts. Flat defensive industrial panel, maintained sealed surfaces, realistic non-emissive PBR materials. No text, logos, terrain, glowing holograms, smoke or baked shadows.",
+  "response_format": "json"
+}

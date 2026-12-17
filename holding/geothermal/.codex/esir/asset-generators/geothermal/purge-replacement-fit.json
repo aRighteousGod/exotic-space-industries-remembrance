@@ -1,0 +1,24 @@
+{
+  "source_sha256": "394a09672351deb89539b3a5229d5cce7540ce2f8b11ba8554854e60915a21f0",
+  "source_forward_axis": "+X",
+  "bearing_cut_z": 0.088,
+  "bearing_center_xy": [-0.074, 0.0007],
+  "foundation_center_xy": [-0.0004245, 0.000152],
+  "ground_z": -0.8706219792366028,
+  "uniform_scale": 1.77,
+  "foundation_offset_local": [0, 0, 0],
+  "nozzle_center": [0.918, 0.0007, 0.553],
+  "nozzle_lip_extent": [0.875, 0.950],
+  "inlet_layout": "centered",
+  "status": "Industrial cannon: 50 percent larger than centered-covers-r1; stock conditional covers only, no pipe pictures; final native fit pending. Visual crowding accepted by user.",
+  "native_connections": {
+    "north": [[[-0.5, 0], [-1, 0]], [[0.5, 0], [1, 0]]],
+    "north_east": [[[-1, 0], [-1, 0]], [[1, 0], [1, 0]]],
+    "east": [[[0, -0.5], [0, -1]], [[0, 0.5], [0, 1]]],
+    "south_east": [[[0, -1], [0, -1]], [[0, 1], [0, 1]]],
+    "south": [[[0.5, 0], [1, 0]], [[-0.5, 0], [-1, 0]]],
+    "south_west": [[[1, 0], [1, 0]], [[-1, 0], [-1, 0]]],
+    "west": [[[0, 0.5], [0, 1]], [[0, -0.5], [0, -1]]],
+    "north_west": [[[0, 1], [0, 1]], [[0, -1], [0, -1]]]
+  }
+}

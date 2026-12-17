@@ -1,0 +1,11 @@
+{
+  "preview_task_id": "01a1acf3-029a-72f0-b1d0-c074427bb987",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": [
+    "glb"
+  ],
+  "texture_prompt": "ESIR subcrustal containment pylon. Anchored dark medium-gray steel tower, nested pale matte ceramic field rings, graphite seals and a small protected amber-white core behind dark inspection glass. Functional defensive industrial machinery with thick load paths and replaceable membrane cartridge. Readable large material regions and restrained brass fasteners. Realistic non-emissive PBR surfaces, no text, logos, holograms, terrain, smoke or baked shadows.",
+  "response_format": "json"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "date": "2026-11-15",
+  "id": "purge-stream-tip-overrun",
+  "decision": "deferred-by-user",
+  "instruction": "skip changing the stream further",
+  "scope": "Keep the current r5 stream while finishing purge integration",
+  "source_candidate": "output/geothermal-purge-pullback-r5/turret/native-catalogue.json",
+  "limitation": "The actual cosmetic landing anchor is 0.75 tile toward the turret, but the finite stretched-spine artwork can visibly extend beyond it, especially southeast. This defect was not corrected and is not a visual pass.",
+  "retained_decisions": "Top-facing centered impacts, three complete variations, narrow aperture seating, original foundation, flush best-effort covers and full-base collision remain fixed.",
+  "authorization": "The user approved the complete finish plan and subsequently requested implementation. No further stream tuning or repeated foam acceptance loop is required. Other behavior, presentation, performance and shipping gates remain required."
+}

@@ -1,0 +1,803 @@
+{
+  "schema_version": 1,
+  "approved_credit_ceiling": 840,
+  "planned_sources": 23,
+  "planned_credits": 690,
+  "reserve_credits": 150,
+  "execution": "One source at a time. Recover the active ledger task before any submission. Review each source before texture refinement and rendering.",
+  "ledger": "output/meshy/geothermal/meshy-ledger.json",
+  "render_contract": {
+    "machinery_frames": 32,
+    "static_directions": 4,
+    "mobile_directions": 16,
+    "mobile_move_frames": 16,
+    "mobile_attack_frames": 16,
+    "encasement_stages": 4,
+    "preset": "factorioRenderingPreset_v4.blend",
+    "passes": [
+      "base",
+      "shadow",
+      "glow",
+      "ownership-mask-where-required"
+    ],
+    "staging_root": "output/meshy/geothermal",
+    "shipping_pack": "exotic-space-industries-remembrance-graphics-7"
+  },
+  "sources": [
+    {
+      "asset": "survey-station",
+      "footprint": [
+        3,
+        3
+      ],
+      "age": "steam",
+      "subject": "Low tripod geophones around a brass recording drum, weighted ground-contact probe and compact drill-fluid power enclosure. One inlet at the north center. Separate the rotating drum, pulsing probe and valve.",
+      "motion": "drum-spin,probe-pulse",
+      "prompt": "Isolated industrial geothermal survey station for Exotic Space Industries: Remembrance, 3x3 tile footprint. Low tripod geophones around a brass recording drum and weighted ground-contact probe, compact drill-fluid power enclosure. Weathered oxidized steel, ceramic insulation, restrained brass and amber. Severe functional engineering, thick structure, high orthographic readable silhouette. Flat foundation, ground origin. Distinct drum, probe and valve parts. No people, terrain, lettering, logos, smoke, background or baked shadow. Non-emissive base, separate luminous parts.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "boring-rig",
+      "footprint": [
+        7,
+        7
+      ],
+      "age": "steam",
+      "subject": "Tall braced derrick, circular bore collar, rotary table, winch, rod rack and squat drive housing. Drill-fluid inlet at north center. Separate spindle, short-travel carriage and winch.",
+      "motion": "spindle-spin,carriage-stroke",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 7x7 tile footprint. Tall braced derrick, circular bore collar, rotary table, winch, rod rack and squat drive housing. Drill-fluid inlet at north center. Separate spindle, short-travel carriage and winch.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "thermal-lance-rig",
+      "footprint": [
+        9,
+        9
+      ],
+      "age": "quantum",
+      "subject": "Broad refractory drilling tower, concentric heat shields, heavy coolant loops and descending central lance. North-center fluid inlet. Separate shield rings and lance, with a controlled white-orange throat.",
+      "motion": "lance-stroke,shield-turn",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 9x9 tile footprint. Broad refractory drilling tower, concentric heat shields, heavy coolant loops and descending central lance. North-center fluid inlet. Separate shield rings and lance, with a controlled white-orange throat.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "production-wellhead",
+      "footprint": [
+        3,
+        3
+      ],
+      "age": "steam",
+      "subject": "Low circular pressure wellhead, bolted casing flange, guarded valve wheel and amber inspection slit. Large hot outlet at south-left edge and water inlet at north-left edge. Separate valve wheel.",
+      "motion": "valve-turn",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 3x3 tile footprint. Low circular pressure wellhead, bolted casing flange, guarded valve wheel and amber inspection slit. Large hot outlet at south-left edge and water inlet at north-left edge. Separate valve wheel.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "exchanger",
+      "footprint": [
+        5,
+        5
+      ],
+      "age": "computer",
+      "subject": "Large horizontal tube bundle with two visibly separate fluid circuits. Mineral-stained rugged brine circuit on the left and clean ceramic water circuit on the right. Two north inputs, two south outputs. Separate valve and inspection-light parts.",
+      "motion": "valve-pulse",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 5x5 tile footprint. Large horizontal tube bundle with two visibly separate fluid circuits. Mineral-stained rugged brine circuit on the left and clean ceramic water circuit on the right. Two north inputs, two south outputs. Separate valve and inspection-light parts.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "binary-turbine",
+      "footprint": [
+        7,
+        5
+      ],
+      "age": "computer",
+      "subject": "Enclosed horizontal turbine hall, low-boiling-fluid receiver, return condenser and paired cooling fans. Input at north center and return at south center. Separate fans and rotor details. Dark alloy and pale insulation.",
+      "motion": "fan-spin,rotor-spin",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 7x5 tile footprint. Enclosed horizontal turbine hall, low-boiling-fluid receiver, return condenser and paired cooling fans. Input at north center and return at south center. Separate fans and rotor details. Dark alloy and pale insulation.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "condensing-turbine",
+      "footprint": [
+        5,
+        3
+      ],
+      "age": "steam",
+      "subject": "Horizontal steam turbine with conspicuous lower condenser vessel, heavy steel and pale insulation. Steam inlet at north center, water-return outlet at south center. Separate shaft detail.",
+      "motion": "shaft-spin",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 5x3 tile footprint. Horizontal steam turbine with conspicuous lower condenser vessel, heavy steel and pale insulation. Steam inlet at north center, water-return outlet at south center. Separate shaft detail.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "service-skid",
+      "footprint": [
+        3,
+        3
+      ],
+      "age": "computer",
+      "subject": "Small manifold with large replaceable filter canisters, treatment dosing pump and sealed parts locker. Two north fluid inputs and front maintenance access. Separate dosing piston.",
+      "motion": "dosing-stroke",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 3x3 tile footprint. Small manifold with large replaceable filter canisters, treatment dosing pump and sealed parts locker. Two north fluid inputs and front maintenance access. Separate dosing piston.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "relief-stack",
+      "footprint": [
+        3,
+        3
+      ],
+      "age": "steam",
+      "subject": "Heavy pressure chimney on a reinforced valve block with emergency bypass collar. Removable capture hood stored separately beside the chimney within the asset. Separate hood and relief valve. No steam geometry.",
+      "motion": "relief-valve",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 3x3 tile footprint. Heavy pressure chimney on a reinforced valve block with emergency bypass collar. Removable capture hood stored separately beside the chimney within the asset. Separate hood and relief valve. No steam geometry.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "containment-pylon",
+      "footprint": [
+        2,
+        2
+      ],
+      "age": "quantum",
+      "subject": "Short anchored defensive tower, nested pale ceramic field rings and a protected luminous core. Robust steel footings. Separate ring and core pieces, no holographic field geometry.",
+      "motion": "ring-turn",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 2x2 tile footprint. Short anchored defensive tower, nested pale ceramic field rings and a protected luminous core. Robust steel footings. Separate ring and core pieces, no holographic field geometry.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "sterile-barrier",
+      "footprint": [
+        1,
+        1
+      ],
+      "age": "quantum",
+      "subject": "Low armored membrane wall segment, ceramic cap and sealed replaceable cartridge. Straight edge-to-edge joining geometry. Thick legible blocks and restrained inspection slit. No baked hologram.",
+      "motion": "static",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 1x1 tile footprint. Low armored membrane wall segment, ceramic cap and sealed replaceable cartridge. Straight edge-to-edge joining geometry. Thick legible blocks and restrained inspection slit. No baked hologram.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "purge-turret",
+      "footprint": [
+        3,
+        3
+      ],
+      "age": "quantum",
+      "subject": "Rotating industrial spray head, twin sterilant reservoirs, broad guarded nozzle and thick supply pipe. Sterilant port at rear center. Separate rotating nozzle head, base and neutral pale ownership trim.",
+      "motion": "turret-aim",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 3x3 tile footprint. Rotating industrial spray head, twin sterilant reservoirs, broad guarded nozzle and thick supply pipe. Sterilant port at rear center. Separate rotating nozzle head, base and neutral pale ownership trim.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "quench-assembly",
+      "footprint": [
+        5,
+        5
+      ],
+      "age": "quantum",
+      "subject": "Three heavy insulated expansion vessels on a dense quench manifold, redundant return loops and emergency isolation valves. Water inlet at north-left, steam outlet at south-left. Separate valve and pump pieces.",
+      "motion": "pump-stroke,valve-turn",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 5x5 tile footprint. Three heavy insulated expansion vessels on a dense quench manifold, redundant return loops and emergency isolation valves. Water inlet at north-left, steam outlet at south-left. Separate valve and pump pieces.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "anomalous-separator",
+      "footprint": [
+        7,
+        7
+      ],
+      "age": "exotic",
+      "subject": "Severe containment vessel split by a narrow vertical inspection chamber, layered recovery rings and external quench pipes. Two north inlets and two south outlets. Fully enclosed white-violet interior process. Separate containment rings and inner chamber.",
+      "motion": "ring-turn,core-pulse",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 7x7 tile footprint. Severe containment vessel split by a narrow vertical inspection chamber, layered recovery rings and external quench pipes. Two north inlets and two south outlets. Fully enclosed white-violet interior process. Separate containment rings and inner chamber.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "cultivation-vessel",
+      "footprint": [
+        5,
+        5
+      ],
+      "age": "exotic",
+      "subject": "Armored sealed bioreactor, thick segmented inspection glass, feedstock locks and sterilization jacket. A small mineral-black ochre mantle organism inside, separate from the enclosure. North sterilant inlet. Separate feed lock and organism.",
+      "motion": "lock-stroke,organism-pulse",
+      "prompt": "Isolated ESIR geothermal industrial game asset. Severe functional engineering, thick weathered steel, ceramic insulation, readable high orthographic silhouette, flat ground-origin foundation. No people, terrain, lettering, logos, smoke or baked shadow. 5x5 tile footprint. Armored sealed bioreactor, thick segmented inspection glass, feedstock locks and sterilization jacket. A small mineral-black ochre mantle organism inside, separate from the enclosure. North sterilant inlet. Separate feed lock and organism.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "root",
+      "footprint": [
+        5,
+        5
+      ],
+      "age": "bloom",
+      "subject": "Low pressure-swollen mantle organism gripping a ruptured bore with thick radial roots, contracting central chamber and embedded industrial fragments. Separate feeding roots and central lobe. No recognizable human organs.",
+      "motion": "root-pulse,tendril-flex",
+      "prompt": "Isolated non-humanoid industrial-horror organism for ESIR. Mineral-black tissue, ochre membranes, pale ceramic plates, muted violet veins. Heavy top-down silhouette, heat and pressure adaptation. No face, human anatomy, landscape, text, smoke or baked shadow. 5x5 tile footprint. Low pressure-swollen mantle organism gripping a ruptured bore with thick radial roots, contracting central chamber and embedded industrial fragments. Separate feeding roots and central lobe. No recognizable human organs.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "node",
+      "footprint": [
+        2,
+        2
+      ],
+      "age": "bloom",
+      "subject": "Compact anchored mineral cyst with three feeding tendrils and a pulsing pore. Separate tendrils and soft membrane, clear small silhouette.",
+      "motion": "cyst-pulse",
+      "prompt": "Isolated non-humanoid industrial-horror organism for ESIR. Mineral-black tissue, ochre membranes, pale ceramic plates, muted violet veins. Heavy top-down silhouette, heat and pressure adaptation. No face, human anatomy, landscape, text, smoke or baked shadow. 2x2 tile footprint. Compact anchored mineral cyst with three feeding tendrils and a pulsing pore. Separate tendrils and soft membrane, clear small silhouette.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "scavenger",
+      "footprint": [
+        1,
+        1
+      ],
+      "age": "bloom",
+      "subject": "Low crawling colony on six short gripping limbs, a blunt mineral cutting mouth and flexible rear biomass sac. Limbs separated from body for a crawl cycle, mouth and sac distinct. Symmetric neutral stance with limbs extended.",
+      "motion": "crawl,attack",
+      "prompt": "Isolated non-humanoid industrial-horror organism for ESIR. Mineral-black tissue, ochre membranes, pale ceramic plates, muted violet veins. Heavy top-down silhouette, heat and pressure adaptation. No face, human anatomy, landscape, text, smoke or baked shadow. 1x1 tile footprint. Low crawling colony on six short gripping limbs, a blunt mineral cutting mouth and flexible rear biomass sac. Limbs separated from body for a crawl cycle, mouth and sac distinct. Symmetric neutral stance with limbs extended.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "carrier",
+      "footprint": [
+        2,
+        2
+      ],
+      "age": "bloom",
+      "subject": "Heavy low mobile mound with plated front, clustered short gripping limbs and two protected resource sacs. Limbs separated from body for a burdened crawl, frontal attack lobe distinct. Neutral stance with limbs extended.",
+      "motion": "crawl,attack",
+      "prompt": "Isolated non-humanoid industrial-horror organism for ESIR. Mineral-black tissue, ochre membranes, pale ceramic plates, muted violet veins. Heavy top-down silhouette, heat and pressure adaptation. No face, human anatomy, landscape, text, smoke or baked shadow. 2x2 tile footprint. Heavy low mobile mound with plated front, clustered short gripping limbs and two protected resource sacs. Limbs separated from body for a burdened crawl, frontal attack lobe distinct. Neutral stance with limbs extended.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "siphon",
+      "footprint": [
+        3,
+        3
+      ],
+      "age": "bloom",
+      "subject": "Living imitation of a pump manifold. Muscular loops converge on one hardened intake collar, with asymmetrical valves grown from swallowed pipe fragments. Separate loops and intake tendril.",
+      "motion": "intake-pulse",
+      "prompt": "Isolated non-humanoid industrial-horror organism for ESIR. Mineral-black tissue, ochre membranes, pale ceramic plates, muted violet veins. Heavy top-down silhouette, heat and pressure adaptation. No face, human anatomy, landscape, text, smoke or baked shadow. 3x3 tile footprint. Living imitation of a pump manifold. Muscular loops converge on one hardened intake collar, with asymmetrical valves grown from swallowed pipe fragments. Separate loops and intake tendril.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "brood-loom",
+      "footprint": [
+        5,
+        5
+      ],
+      "age": "bloom",
+      "subject": "Living imitation of an assembling machine. Ribbed enclosing frame, contracting extrusion chamber and tendril gantries. A factory function grown from tissue. Separate chamber and gantries.",
+      "motion": "extrusion-pulse",
+      "prompt": "Isolated non-humanoid industrial-horror organism for ESIR. Mineral-black tissue, ochre membranes, pale ceramic plates, muted violet veins. Heavy top-down silhouette, heat and pressure adaptation. No face, human anatomy, landscape, text, smoke or baked shadow. 5x5 tile footprint. Living imitation of an assembling machine. Ribbed enclosing frame, contracting extrusion chamber and tendril gantries. A factory function grown from tissue. Separate chamber and gantries.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "furnace",
+      "footprint": [
+        4,
+        4
+      ],
+      "age": "bloom",
+      "subject": "Living imitation of a furnace, ceramic-like armored plates surrounding a glowing throat and outward-facing pressure vents. Short-range thermal attack origin at front. Separate throat membrane and plates.",
+      "motion": "throat-pulse",
+      "prompt": "Isolated non-humanoid industrial-horror organism for ESIR. Mineral-black tissue, ochre membranes, pale ceramic plates, muted violet veins. Heavy top-down silhouette, heat and pressure adaptation. No face, human anatomy, landscape, text, smoke or baked shadow. 4x4 tile footprint. Living imitation of a furnace, ceramic-like armored plates surrounding a glowing throat and outward-facing pressure vents. Short-range thermal attack origin at front. Separate throat membrane and plates.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    },
+    {
+      "asset": "encasement-kit",
+      "footprint": null,
+      "age": "bloom",
+      "subject": "Modular root bands, opaque membranes and partial shell plates, arranged as separate disconnected pieces. Enough pieces to wrap small, medium and large industrial machines. No enclosed machinery or ground base.",
+      "motion": "four-encasement-stages",
+      "prompt": "Isolated non-humanoid industrial-horror organism for ESIR. Mineral-black tissue, ochre membranes, pale ceramic plates, muted violet veins. Heavy top-down silhouette, heat and pressure adaptation. No face, human anatomy, landscape, text, smoke or baked shadow. Modular root bands, opaque membranes and partial shell plates, arranged as separate disconnected pieces. Enough pieces to wrap small, medium and large industrial machines. No enclosed machinery or ground base.",
+      "preview": {
+        "ai_model": "meshy-7.1",
+        "model_type": "standard",
+        "geometry_resolution": "standard",
+        "topology": "triangle",
+        "target_polycount": 30000,
+        "should_remesh": true,
+        "target_formats": [
+          "glb"
+        ],
+        "origin_at": "bottom",
+        "auto_size": true
+      },
+      "refine": {
+        "ai_model": "meshy-7.1",
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "target_formats": [
+          "glb"
+        ]
+      }
+    }
+  ],
+  "derivatives": [
+    {
+      "asset": "advanced-boring-rig",
+      "source": "boring-rig",
+      "change": "Twin-rail gantry enclosure, automatic casing rack, ceramic collar, dark housings. Preserve north-center inlet and 7x7 footprint."
+    },
+    {
+      "asset": "abyssal-boring-rig",
+      "source": "thermal-lance-rig",
+      "change": "Nested segmented containment collars, black shaft, handling arms and closing jaws. Preserve 9x9 footprint and north-center inlet."
+    },
+    {
+      "asset": "reinjection-wellhead",
+      "source": "production-wellhead",
+      "change": "Return manifold with downward pipe geometry, accumulator and ceramic north-left inlet. Preserve matching 3x3 foundation."
+    },
+    {
+      "asset": "sealed-loop-head",
+      "source": "production-wellhead",
+      "change": "Twin protected concentric tubes and closed bore cap, north-left inlet and south-left outlet. Preserve 3x3 family."
+    },
+    {
+      "asset": "heat-export-head",
+      "source": "production-wellhead",
+      "change": "Refractory cap and four broad heat lugs at the cardinal edges. Replace fluid collars, preserve 3x3 foundation."
+    },
+    {
+      "asset": "vent-collector",
+      "source": "relief-stack",
+      "change": "Fit the shared removable capture hood and south-left hot-fluid outlet. Preserve 3x3 valve block."
+    },
+    {
+      "asset": "anomalous-converter",
+      "source": "anomalous-separator",
+      "change": "Keep shared 7x7 containment chamber, add electrical conversion collar, north-center input and south-center spent output."
+    },
+    {
+      "asset": "blight",
+      "source": "encasement-kit",
+      "change": "Procedural connected ground overlay from root fragments, preserving underlying terrain and collision."
+    }
+  ]
+}

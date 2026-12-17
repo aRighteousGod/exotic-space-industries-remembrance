@@ -1,0 +1,9 @@
+{
+  "preview_task_id": "01a1abff-0daf-746d-a0ed-63b0511c0213",
+  "ai_model": "meshy-7.1",
+  "enable_pbr": true,
+  "texture_resolution": "4k",
+  "target_formats": ["glb"],
+  "texture_prompt": "Quantum-age geothermal thermal-lance installation. Pale matte refractory ceramic tower ribs and concentric collars, medium-value charcoal steel load-bearing housing, dark carbon joints, brushed steel coolant loops, restrained warm white-orange inspection glass. Clearly distinguish thermal shields, central lance opening and fluid manifolds by material. Severe weathered functional machinery, high orthographic readability. Physically based non-emissive textures. No lettering, logos, large pure-black panels, terrain or baked shadows.",
+  "response_format": "json"
+}

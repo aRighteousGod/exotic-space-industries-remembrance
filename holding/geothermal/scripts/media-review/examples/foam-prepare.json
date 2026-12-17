@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "action": "prepare",
+  "name": "Purge turret foam: retained native qualification",
+  "sources": [{"kind": "native", "run": "7e07b5ef5fba41dd979e81639da8e127", "capture_kind": "foam-playback"}]
+}
