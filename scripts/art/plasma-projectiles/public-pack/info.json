@@ -1,0 +1,12 @@
+{
+  "name": "helios-plasma-effects",
+  "version": "1.0.0",
+  "title": "HELIOS (High-Energy Library of Impacts, Orbs, and Scars)",
+  "author": "aRighteousGod",
+  "license": "GPL-3.0-or-later",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.25"
+  ],
+  "description": "Six composable plasma effect families with glowing trails, target hits, explosions, cooling scars and terrain shockwaves. Includes a documented Lua library."
+}

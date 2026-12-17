@@ -1,0 +1,10 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-06
+  Features:
+    - Each family supports per-weapon visual scale and an independent projectile and trail scale.
+    - Six plasma effect families combine spinning orbs and glowing particle trails with target hits, explosions and cooling scars.
+    - Each family has its own shockwave pattern and terrain light. Dust and debris vary with the ground at the impact site.
+    - A documented data-stage API lets mods select individual effects or register a complete family for their own projectiles.
+  Optimizations:
+    - Ground impacts share one event-driven timer per active surface. Factorio plays the terrain lights through their fade, and active shockwaves resume across save and load.
