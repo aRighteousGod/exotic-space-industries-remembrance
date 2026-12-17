@@ -1,3 +1,4 @@
+local salvo = require("__salvo-projectile-effects__.lib.graphics")
 local spark_sheet = ei_graphics_3_path .. "graphics/effects/stickers/spark.png"
 local smoke_sheet = "__base__/graphics/entity/fire-smoke/fire-smoke.png"
 local smoke_glow_sheet = "__base__/graphics/entity/fire-smoke/fire-smoke-glow.png"
@@ -132,6 +133,12 @@ local function make_smoke(name, opts)
     }
 end
 
+-- blueprint-ref: .codex/esir/blueprints/combat-doctrines.md#attached-exotic-magazine-reactions
+local style_setting = settings and settings.startup["ei-bullet-lingering-style"]
+local lingering_style = style_setting and style_setting.value or "custom-standard"
+---@param name string
+---@param opts table
+---@return data.StickerPrototype
 local function make_sticker(name, opts)
     opts = opts or {}
 
@@ -178,19 +185,6 @@ local function make_smoke_effect(opts)
     }
 end
 
-local function make_source_effects(family)
-    if not family.source_effect_name then
-        return nil
-    end
-
-    return {
-        {
-            type = "create-explosion",
-            entity_name = family.source_effect_name,
-        },
-    }
-end
-
 local function make_impact_created_effect(family)
     local target_effects = {}
     local impact_smokes = family.impact_smokes or {
@@ -232,12 +226,8 @@ end
 local families = {
     {
         key = "compound",
-        source_tint = {r = 0.32, g = 0.96, b = 1.0, a = 0.96},
         hit_tint = {r = 0.84, g = 0.98, b = 1.0, a = 0.95},
-        source_light = {intensity = 0.58, size = 18, color = {r = 0.34, g = 0.92, b = 1.0}},
         impact_light = {intensity = 0.68, size = 28, color = {r = 0.84, g = 0.96, b = 1.0}},
-        source_scale = 0.72,
-        source_animation_speed = 0.46,
         hit_scale = 0.95,
         hit_animation_speed = 0.32,
         hit_scale_out_duration = 16,
@@ -313,12 +303,8 @@ local families = {
     },
     {
         key = "corrosive",
-        source_tint = {r = 0.94, g = 1.0, b = 0.28, a = 0.96},
         hit_tint = {r = 0.4, g = 0.92, b = 0.28, a = 0.95},
-        source_light = {intensity = 0.5, size = 16, color = {r = 0.92, g = 1.0, b = 0.32}},
         impact_light = {intensity = 0.62, size = 27, color = {r = 0.38, g = 0.95, b = 0.28}},
-        source_scale = 0.66,
-        source_animation_speed = 0.34,
         hit_scale = 0.9,
         hit_animation_speed = 0.28,
         hit_scale_out_duration = 18,
@@ -392,13 +378,9 @@ local families = {
     },
     {
         key = "cryo",
-        source_tint = {r = 0.72, g = 0.9, b = 1.0, a = 0.94},
         hit_tint = {r = 0.68, g = 0.93, b = 1.0, a = 0.95},
-        source_light = {intensity = 0.4, size = 17, color = {r = 0.76, g = 0.92, b = 1.0}},
         impact_light = {intensity = 0.58, size = 26, color = {r = 0.78, g = 0.96, b = 1.0}},
         impact_base_explosion = "big-cold-explosion",
-        source_scale = 0.8,
-        source_animation_speed = 0.26,
         hit_scale = 0.5,
         hit_animation_speed = 0.26,
         hit_scale_out_duration = 18,
@@ -477,13 +459,9 @@ local families = {
     },
     {
         key = "oxyfluoride",
-        source_tint = {r = 1.0, g = 0.82, b = 0.34, a = 0.98},
         hit_tint = {r = 1.0, g = 0.86, b = 0.45, a = 0.95},
-        source_light = {intensity = 0.9, size = 21, color = {r = 1.0, g = 0.9, b = 0.56}},
         impact_light = {intensity = 0.74, size = 30, color = {r = 1.0, g = 0.88, b = 0.52}},
         impact_base_explosion = "big-explosion",
-        source_scale = 0.82,
-        source_animation_speed = 0.88,
         hit_scale = 0.5,
         hit_animation_speed = 0.46,
         hit_scale_out_duration = 12,
@@ -563,12 +541,8 @@ local families = {
     },
     {
         key = "morphium",
-        source_tint = {r = 0.92, g = 0.22, b = 1.0, a = 0.94},
         hit_tint = {r = 0.3, g = 0.02, b = 0.48, a = 0.92},
-        source_light = {intensity = 0.38, size = 15, color = {r = 0.86, g = 0.28, b = 1.0}},
         impact_light = {intensity = 0.48, size = 22, color = {r = 0.58, g = 0.16, b = 0.76}},
-        source_scale = 0.7,
-        source_animation_speed = 0.36,
         hit_scale = 0.88,
         hit_animation_speed = 0.24,
         hit_scale_out_duration = 20,
@@ -642,12 +616,8 @@ local families = {
     },
     {
         key = "hexafluoride",
-        source_tint = {r = 0.22, g = 0.94, b = 0.72, a = 0.95},
         hit_tint = {r = 0.3, g = 0.86, b = 0.62, a = 0.95},
-        source_light = {intensity = 0.52, size = 17, color = {r = 0.34, g = 0.96, b = 0.8}},
         impact_light = {intensity = 0.64, size = 24, color = {r = 0.34, g = 0.92, b = 0.7}},
-        source_scale = 0.7,
-        source_animation_speed = 0.5,
         hit_scale = 0.94,
         hit_animation_speed = 0.34,
         hit_scale_out_duration = 13,
@@ -724,12 +694,8 @@ local families = {
     },
     {
         key = "arc",
-        source_tint = {r = 0.32, g = 0.42, b = 1.0, a = 0.98},
         hit_tint = {r = 0.34, g = 0.46, b = 1.0, a = 0.95},
-        source_light = {intensity = 0.84, size = 17, color = {r = 0.46, g = 0.34, b = 1.0}},
         impact_light = {intensity = 0.72, size = 30, color = {r = 0.62, g = 0.74, b = 1.0}},
-        source_scale = 0.62,
-        source_animation_speed = 0.9,
         hit_scale = 0.98,
         hit_animation_speed = 0.54,
         hit_scale_out_duration = 10,
@@ -805,13 +771,9 @@ local families = {
     },
     {
         key = "neutron",
-        source_tint = {r = 0.88, g = 0.95, b = 1.0, a = 0.9},
         hit_tint = {r = 0.7, g = 0.88, b = 1.0, a = 0.95},
-        source_light = {intensity = 0.62, size = 18, color = {r = 0.72, g = 0.86, b = 1.0}},
         impact_light = {intensity = 0.8, size = 32, color = {r = 0.76, g = 0.9, b = 1.0}},
         impact_base_explosion = "big-explosion",
-        source_scale = 0.68,
-        source_animation_speed = 0.42,
         hit_scale = 0.46,
         hit_animation_speed = 0.3,
         hit_scale_out_duration = 16,
@@ -904,22 +866,13 @@ for _, family in ipairs(families) do
             end
         end
     end
-    add_if_present(prototypes, clone_explosion(
-        family.source_effect_name,
-        "explosion-gunshot",
-        {
-            tint = family.source_tint,
-            scale = family.source_scale,
-            animation_speed = family.source_animation_speed,
-            smoke = false,
-            smoke_count = 0,
-            light = family.source_light,
-            created_effect = false,
-            sound = false,
-        }
-    ))
-
-    source_effects_by_ammo_name["ei-" .. family.key .. "-ammo"] = make_source_effects(family)
+    local names = {muzzle=family.source_effect_name, primary="ei-"..family.key.."-ammo-sticker",
+        accent="ei-"..family.key.."-ammo-accent-sticker", release_prefix="ei-"..family.key.."-release-"}
+    local custom = lingering_style ~= "original"
+    local fx, definitions = salvo.definitions(family.key, {
+        components=custom and {"muzzle","lingering"} or {"muzzle"},
+        lingering_fidelity=lingering_style == "custom-lean" and "lean" or "standard"}, names)
+    source_effects_by_ammo_name["ei-"..family.key.."-ammo"] = {fx.muzzle}
 
     add_if_present(prototypes, clone_explosion(
         "ei-" .. family.key .. "-ammo-impact-burst",
@@ -938,16 +891,25 @@ for _, family in ipairs(families) do
         }
     ))
 
-    prototypes[#prototypes + 1] = make_sticker(
-        "ei-" .. family.key .. "-ammo-sticker",
-        family.sticker
-    )
-    if family.accent_sticker then
-        prototypes[#prototypes + 1] = make_sticker(
-            "ei-" .. family.key .. "-ammo-accent-sticker",
-            family.accent_sticker
-        )
+    local primary = make_sticker(names.primary, family.sticker)
+    local accent = make_sticker(names.accent, family.accent_sticker)
+    if lingering_style == "custom-lean" then
+        accent.animation = {filename="__core__/graphics/empty.png", width=1, height=1}
     end
+    -- Preserve gameplay on the established sticker. Only its presentation comes from SALVO.
+    for _, prototype in ipairs(definitions) do
+        if prototype.name == primary.name then
+            primary.animation, primary.update_effects = prototype.animation, prototype.update_effects
+            primary.single_particle = prototype.single_particle
+        elseif prototype.name == accent.name then
+            accent.animation = prototype.animation
+            accent.single_particle = prototype.single_particle
+        else
+            prototypes[#prototypes+1] = prototype
+        end
+    end
+    prototypes[#prototypes+1] = primary
+    prototypes[#prototypes+1] = accent
 end
 
 data:extend(prototypes)

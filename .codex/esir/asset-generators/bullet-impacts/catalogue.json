@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "revision": "industrial-anomalous-full-r1",
+  "scope": "Eleven families; approved pilot reused unchanged, eight additional families rendered in Ultra",
+  "quality": "ultra",
+  "fps": 60,
+  "render_resolution": 256,
+  "sprite_scale": 0.5,
+  "ortho_scale": 3.2,
+  "variants": [{"name": "a", "seed": 17041}, {"name": "b", "seed": 29173}],
+  "tiers": [{"name": "lean", "frames": 12, "slots": [0, 3, 6]}, {"name": "standard", "frames": 24, "slots": [0, 1, 2, 3, 4, 5, 6, 7]}],
+  "settings": {
+    "style": {"name": "ei-bullet-impact-style", "default": "custom-standard", "values": ["original", "custom-lean", "custom-standard"], "labels": ["Original", "Custom (Lean)", "Custom (Standard)"]},
+    "scale": {"name": "ei-bullet-impact-scale", "default": 1, "minimum": 0.25, "maximum": 2, "custom_only": true}
+  },
+  "families": [
+    {"key": "firearm", "ammo": "firearm-magazine", "native_family": 0, "color": [1.0, 0.59, 0.15], "dark_face": [0.11, 0.055, 0.018], "bright_face": [0.76, 0.43, 0.12], "signature": "Amber contact and solid metal spall", "target_spread_pixels": 24},
+    {"key": "corrosive", "ammo": "ei-corrosive-ammo", "native_family": 1, "color": [0.68, 1.0, 0.16], "dark_face": [0.055, 0.12, 0.008], "bright_face": [0.42, 0.69, 0.025], "signature": "Angular chemical spatter that flattens and evaporates", "target_spread_pixels": 32},
+    {"key": "morphium", "ammo": "ei-morphium-ammo", "native_family": 2, "color": [0.70, 0.19, 0.95], "dark_face": [0.065, 0.008, 0.12], "bright_face": [0.47, 0.08, 0.68], "signature": "Violet facets pull inward, misalign and collapse", "target_spread_pixels": 32},
+    {"key": "piercing", "ammo": "piercing-rounds-magazine", "native_family": 3, "color": [1.0, 0.51, 0.18], "dark_face": [0.09, 0.055, 0.04], "bright_face": [0.64, 0.32, 0.12], "signature": "Orange-white puncture and narrow steel splinters", "target_spread_pixels": 32},
+    {"key": "uranium", "ammo": "uranium-rounds-magazine", "native_family": 4, "color": [0.58, 1.0, 0.28], "dark_face": [0.025, 0.09, 0.025], "bright_face": [0.28, 0.66, 0.12], "signature": "Green-white contact and heavy luminous-faced fragments", "target_spread_pixels": 32},
+    {"key": "compound", "ammo": "ei-compound-ammo", "native_family": 5, "color": [0.24, 0.96, 1.0], "dark_face": [0.015, 0.075, 0.10], "bright_face": [0.12, 0.53, 0.63], "signature": "Paired cyan wedges split into crystalline fractures", "target_spread_pixels": 32},
+    {"key": "cryo", "ammo": "ei-cryo-ammo", "native_family": 6, "color": [0.69, 0.91, 1.0], "dark_face": [0.025, 0.08, 0.17], "bright_face": [0.33, 0.59, 0.84], "signature": "Broad ice plates with blue shaded faces", "target_spread_pixels": 32},
+    {"key": "oxyfluoride", "ammo": "ei-oxyfluoride-ammo", "native_family": 7, "color": [1.0, 0.79, 0.31], "dark_face": [0.13, 0.035, 0.006], "bright_face": [0.88, 0.24, 0.018], "signature": "White-gold ignition with short orange cinders", "target_spread_pixels": 32},
+    {"key": "hexafluoride", "ammo": "ei-hexafluoride-ammo", "native_family": 8, "color": [0.36, 1.0, 0.72], "dark_face": [0.012, 0.10, 0.07], "bright_face": [0.14, 0.60, 0.40], "signature": "Mint brittle plates and a brief chemical wisp", "target_spread_pixels": 32},
+    {"key": "arc", "ammo": "ei-arc-ammo", "native_family": 9, "color": [0.45, 0.65, 1.0], "dark_face": [0.015, 0.025, 0.13], "bright_face": [0.14, 0.30, 0.81], "signature": "Short blue-white forks confined to the contact", "target_spread_pixels": 32},
+    {"key": "neutron", "ammo": "ei-neutron-ammo", "native_family": 10, "color": [0.81, 0.95, 1.0], "dark_face": [0.018, 0.045, 0.075], "bright_face": [0.43, 0.66, 0.77], "signature": "Pale flash, dark central puncture and ionization needles", "target_spread_pixels": 32}
+  ],
+  "reused_pilot_families": ["firearm", "corrosive", "morphium"],
+  "pending_families": [],
+  "native_factorio_validation": false,
+  "shipping_promotion": false
+}

@@ -220,6 +220,7 @@ require("scripts/data-final-updates/death-explosions")
 require("prototypes/spider-vehicles").finalize()
 -- Ballistic payload conversion precedes immediate spider launch observations.
 require("scripts/data-final-updates/ballistic-divergence")
+require("scripts/data-final-updates/bullet-visuals")
 require("scripts/data-final-updates/spider-overkill")
 -- Storage sizing follows every ESIR compatibility and prototype creation pass.
 require("scripts/data-final-updates/container-capacities")

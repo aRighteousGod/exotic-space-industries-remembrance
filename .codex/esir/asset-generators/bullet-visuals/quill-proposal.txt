@@ -1,0 +1,7 @@
+Review the supplied ESIR arc-flight nxQuestion graph and propose one concrete improvement to electrical readability. Return a valid graph containing native GLSL, with concise critique and rationale in GLSL comments. This is an unapplied proposal.
+
+Target: rooted, irregular electrical forks readable at Factorio's actual game size, body scale 0.75 and effect scale 1.0. Avoid persistent K/A/letter shapes, rings, detached hooks, equal branches, and a smooth curve merely vibrating.
+
+Fixed source contract: 60 fps, 48-tick seamless loop; two discharge roots staggered by 4 ticks; each emits every 8 ticks. Each root has coincident parent/child sources. Parent life is 8 ticks, child life 6. Child trail width is 0.48 of parent; the second discharge is weaker. Native beta3 age is already 1 at the first retained update. Parent and child must share exactly the first three visible native history points; divergence begins at age 4. Native trails record every tick.
+
+Modify native velocity only, with timestep-aware integration. Never assign absolute particle positions, invent renderer motion, alter emission/lifetimes/widths, or assume particle ID resets each loop. Preserve spatial bounds and the true shared junction. Explain how your change improves silhouette and timing, and identify any assumption requiring native verification. Keep one primary trunk and one shorter subordinate fork.

@@ -1,0 +1,5 @@
+Critique and revise your preceding arc proposal once. Return a valid graph with concise findings and rationale in GLSL comments; it remains unapplied.
+
+Check these specific failure modes: (1) beta3 age starts at 1, so splitting before age 4 loses the three-point shared trunk; (2) overlapping parent/child history can exaggerate trunk brightness; (3) a fixed fork angle or repeated bend pattern can resemble K/A lettering; (4) deriving permanent source identity from a moving position can flip behavior; (5) particle-ID dependence or nonperiodic time can break the 48-tick wrap; (6) extending motion must not violate parent life 8, child life 6, or native trail expiry.
+
+Preserve the original source timing, shorter/thinner child, weaker second discharge, body/effect scales 0.75/1.0, and native velocity-only integration. Prefer a small coherent change over extra noise or particle density. State what your revision can improve in motion and what still requires an actual-size render review. Do not claim visual acceptance, compilation success, or loop correctness merely from the code.

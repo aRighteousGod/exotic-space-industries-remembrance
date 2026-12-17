@@ -1,3 +1,4 @@
+local salvo = require("__salvo-projectile-effects__.lib.graphics")
 local ei_lib = require("lib/lib")
 local ei_data = require("lib/data")
 
@@ -6,17 +7,11 @@ local exotic_magazine_effects = require("exotic-magazine-effects")
 local base_mag_icon = "__base__/graphics/icons/uranium-rounds-magazine.png"
 local base_mag_light_icon = "__base__/graphics/icons/uranium-rounds-magazine-light.png"
 local exotic_mag_picture_path = ei_graphics_item_4_path.."exotic-magazines/"
-local advanced_circuit_icon = "__base__/graphics/icons/advanced-circuit.png"
 local battery_icon = "__base__/graphics/icons/battery.png"
 local explosives_icon = "__base__/graphics/icons/explosives.png"
 local sulfur_icon = "__base__/graphics/icons/sulfur.png"
 
 local high_energy_crystal_icon = ei_graphics_item_path .. "high-energy-crystal.png"
-local copper_mech_icon = ei_graphics_item_path .. "copper-mechanical-parts.png"
-local steel_mech_icon = ei_graphics_item_path .. "steel-mechanical-parts.png"
-local ceramic_icon = ei_graphics_3_path .. "graphics/items/ceramic.png"
-local energy_crystal_icon = ei_graphics_3_path .. "graphics/items/energy-crystal.png"
-local insulated_wire_icon = ei_graphics_3_path .. "graphics/items/insulated-wire-1.png"
 local fluorite_icon = ei_graphics_item_path .. "fluorite.png"
 local lead_ingot_icon = ei_graphics_item_path .. "lead-ingot.png"
 local lithium_crystal_icon = ei_graphics_item_path .. "lithium-crystal.png"
@@ -67,36 +62,21 @@ local function make_icons(base_icon, primary_icon, primary_shift, primary_tint, 
 end
 
 local function make_mag_pictures(ammo_name)
-    local picture_name = ammo_name:gsub("^ei%-", "")
-
-    return {
-        layers = {
-        {
-            filename = exotic_mag_picture_path .. picture_name .. ".png",
-            size = 64,
-            mipmap_count = 4,
-            scale = 0.5,
-        },
-        },
-    }
+    local family = assert(ammo_name:match("^ei%-(.+)%-ammo$"))
+    return salvo.register(family, {components={"magazine_picture"}}).magazine_picture
 end
 
-local function make_item(name, icons, pictures, order)
-    local item = {
+local function make_item(name, order)
+    return {
         type = "item",
         name = name,
-        icons = icons,
-        icon_size = 64,
+        icon = exotic_mag_picture_path .. name:sub(4) .. ".png",
+        icon_size = 128,
+        icon_mipmaps = 3,
         subgroup = "intermediate-product",
         order = order,
         stack_size = 100,
     }
-
-    if pictures then
-        item.pictures = pictures
-    end
-
-    return item
 end
 
 local function make_recipe(name, category, energy_required, ingredients, results)
@@ -206,27 +186,9 @@ local function make_tech(name, icons, prerequisites, science_key, effects, age, 
     }
 end
 
-local body_icons = {
-    {icon = steel_mech_icon, icon_size = 64},
-    {icon = copper_mech_icon, icon_size = 64, scale = 0.28, shift = {8, -8}},
-    {icon = ceramic_icon, icon_size = 64, scale = 0.24, shift = {-8, 8}},
-}
-
-local driver_icons = {
-    {icon = advanced_circuit_icon, icon_size = 64},
-    {icon = battery_icon, icon_size = 64, scale = 0.28, shift = {8, -8}},
-    {icon = energy_crystal_icon, icon_size = 64, scale = 0.22, shift = {-8, 8}},
-}
-
-local core_icons = {
-    {icon = base_mag_icon, icon_size = 64},
-    {icon = explosives_icon, icon_size = 64, scale = 0.3, shift = {8, -8}},
-    {icon = high_energy_crystal_icon, icon_size = 64, scale = 0.22, shift = {-8, 8}},
-}
-
-local body_item = make_item("ei-exotic-magazine-body", body_icons, nil, "q[exotic-magazine]-a")
-local driver_item = make_item("ei-exotic-magazine-driver", driver_icons, nil, "q[exotic-magazine]-b")
-local core_item = make_item("ei-exotic-magazine-core", core_icons, nil, "q[exotic-magazine]-c")
+local body_item = make_item("ei-exotic-magazine-body", "q[exotic-magazine]-a")
+local driver_item = make_item("ei-exotic-magazine-driver", "q[exotic-magazine]-b")
+local core_item = make_item("ei-exotic-magazine-core", "q[exotic-magazine]-c")
 
 local ammo_defs = {
     {
@@ -250,10 +212,6 @@ local ammo_defs = {
         payload_ingredients = {
             {type = "item", name = "ei-energy-crystal", amount = 4},
             {type = "item", name = "explosives", amount = 4},
-        },
-        payload_icons = {
-            {icon = high_energy_crystal_icon, icon_size = 64},
-            {icon = explosives_icon, icon_size = 64, scale = 0.28, shift = {8, -8}},
         },
     },
     {
@@ -280,10 +238,6 @@ local ammo_defs = {
             {type = "fluid", name = "ei-bio-oil", amount = 20, fluidbox_multiplier = ei_lib.recipe_fluidbox_multiplier()},
             {type = "item", name = "ei-ceramic", amount = 1},
         },
-        payload_icons = {
-            {icon = nitric_acid_icon, icon_size = 64},
-            {icon = sulfur_icon, icon_size = 64, scale = 0.26, shift = {-8, 8}},
-        },
     },
     {
         key = "cryo",
@@ -306,10 +260,6 @@ local ammo_defs = {
         payload_ingredients = {
             {type = "item", name = "ei-cryodust", amount = 4},
             {type = "item", name = "ei-condensed-cryodust", amount = 1},
-        },
-        payload_icons = {
-            {icon = cryodust_icon, icon_size = 64},
-            {icon = condensed_cryodust_icon, icon_size = 64, scale = 0.28, shift = {-8, 8}},
         },
     },
     {
@@ -335,10 +285,6 @@ local ammo_defs = {
             {type = "item", name = "ei-fluorite", amount = 2},
             {type = "item", name = "ei-ceramic", amount = 1},
         },
-        payload_icons = {
-            {icon = oxygen_difluoride_icon, icon_size = 64},
-            {icon = fluorite_icon, icon_size = 64, scale = 0.28, shift = {-8, 8}},
-        },
     },
     {
         key = "morphium",
@@ -362,10 +308,6 @@ local ammo_defs = {
             {type = "fluid", name = "ei-concentrated-morphium", amount = 40, fluidbox_multiplier = ei_lib.recipe_fluidbox_multiplier()},
             {type = "item", name = "ei-fluorite", amount = 1},
             {type = "item", name = "ei-high-energy-crystal", amount = 1},
-        },
-        payload_icons = {
-            {icon = concentrated_morphium_icon, icon_size = 64},
-            {icon = fluorite_icon, icon_size = 64, scale = 0.28, shift = {-8, 8}},
         },
     },
     {
@@ -392,10 +334,6 @@ local ammo_defs = {
             {type = "item", name = "ei-lead-ingot", amount = 2},
             {type = "item", name = "ei-ceramic", amount = 1},
         },
-        payload_icons = {
-            {icon = uranium_hexafluorite_icon, icon_size = 64},
-            {icon = lead_ingot_icon, icon_size = 64, scale = 0.28, shift = {-8, 8}},
-        },
     },
     {
         key = "arc",
@@ -420,10 +358,6 @@ local ammo_defs = {
             {type = "item", name = "ei-fluorite", amount = 2},
             {type = "item", name = "battery", amount = 1},
         },
-        payload_icons = {
-            {icon = lithium_crystal_icon, icon_size = 64},
-            {icon = battery_icon, icon_size = 64, scale = 0.28, shift = {-8, 8}},
-        },
     },
     {
         key = "neutron",
@@ -447,10 +381,6 @@ local ammo_defs = {
             {type = "item", name = "ei-charged-neutron-container", amount = 1},
             {type = "item", name = "ei-lead-ingot", amount = 2},
             {type = "item", name = "ei-ceramic", amount = 1},
-        },
-        payload_icons = {
-            {icon = charged_neutron_container_icon, icon_size = 64},
-            {icon = lead_ingot_icon, icon_size = 64, scale = 0.28, shift = {-8, 8}},
         },
     },
 }
@@ -504,7 +434,7 @@ local compound_ammo
 local compound_recipe
 
 for _, def in ipairs(ammo_defs) do
-    items[#items + 1] = make_item(def.payload_name, def.payload_icons, nil, "q[exotic-magazine]-p-" .. def.key)
+    items[#items + 1] = make_item(def.payload_name, "q[exotic-magazine]-p-" .. def.key)
     recipes[#recipes + 1] = make_recipe(
         def.payload_name,
         def.payload_category,

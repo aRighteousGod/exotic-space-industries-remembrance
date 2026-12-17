@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESIR · Bullet impacts</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#12181e;color:#e9edf0}body{max-width:1280px;margin:36px auto;padding:0 24px}h1{font-size:32px;margin:0}p{max-width:1000px;color:#b6c1ca}small{color:#a3b4c1}.eyebrow{color:#e9bb78;font-size:12px;letter-spacing:.18em}nav{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0;padding:18px;background:#1b252d;border:1px solid #34434d;border-radius:8px}label{display:grid;gap:6px;font-size:13px;color:#bac8d0}select,button{font:inherit;background:#0c141a;color:#e9edf0;border:1px solid #52636e;border-radius:4px;padding:6px 10px}button{align-self:end;cursor:pointer}a{color:#ecc489}canvas{display:block;width:100%;height:auto;border:1px solid #44515b;border-radius:6px}.legend{display:flex;gap:24px;flex-wrap:wrap}.legend span{font-size:13px;color:#b6c4ce}article{margin-top:26px}article img{max-width:100%}details{margin:24px 0;padding:16px;border:1px solid #34434d}summary{cursor:pointer;color:#e9bb78}.note{border-left:3px solid #e9bb78;padding-left:16px}footer{margin:36px 0;color:#98aab6;font-size:14px}
+</style></head><body>
+<div class="eyebrow">ESIR / INDUSTRIAL + ANOMALOUS</div>
+<h1>Bullet impacts</h1>
+<p>Eleven families, from steel spall to ice plates and collapsing morphium facets. Compare both custom tiers and variants with the Original burst reference at actual sprite size.</p>
+<p class="note">Original below shows the existing burst texture; its native smoke, dynamic lighting and randomized placement are not emulated. All panels are offline illustrations, not game captures. The startup choice Original retains the full existing effect.</p>
+<nav aria-label="Comparison controls">
+<label>Bullet family<select id="family"><option value="all">All eleven</option></select></label>
+<label>Background<select id="background"><option value="0">Sand</option><option value="1">Concrete</option><option value="2" selected>Near-white</option><option value="3">Dark</option></select></label>
+<label>Playback<select id="speed"><option value="1" selected>Real time · 60 fps</option><option value="0.25">4× slower</option><option value="0.1">10× slower</option></select></label>
+<label>Variant<select id="variant"><option value="a">A</option><option value="b">B</option><option value="alternate" selected>Alternate A / B</option></select></label>
+<label>Custom impact scale<select id="scale"><option>.25</option><option>.5</option><option>.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+<label>Pattern<select id="pattern"><option value="single">Single hit</option><option value="sustained">10 hits/s</option><option value="rapid">20 hits/s</option></select></label>
+<button id="pause">Pause</button><button id="step">Next frame</button><button id="restart">Restart</button>
+</nav>
+<div class="legend"><span>Small: 1× sprite scale</span><span>Large: 3× inspection view</span><span>Lean: 12 frames / 0.2 s</span><span id="standard-length"></span></div>
+<canvas id="stage" width="1240" height="760" aria-label="Animated bullet impact comparison"></canvas>
+<p id="status" role="status">Loading retained atlases…</p>
+<details><summary>Still comparison on all four backgrounds</summary><img src="comparison.png" alt="Both variants on sand, concrete, near-white and dark surfaces"></details>
+<details><summary>Custom motion contact sheets</summary>__TIMELINES__</details>
+<details><summary>Portable animations · 4× slower</summary>__ANIMATIONS__</details>
+<details><summary>Source and review boundary</summary><p>Ultra rendering uses a 512 px internal canvas and 256 px output. Each custom family has two variants and separate base/glow atlases, packed losslessly at 16-bit depth. The source particle poses were verified against native NeXus witnesses in an independent Blender session.</p><p>This viewer composites the base and glow for inspection. It does not reproduce Factorio lighting, native smoke, target movement, impact offsets, or randomized burst placement. Sustained fire is a deterministic overlap illustration.</p><p>The startup choices are <strong>Original</strong>, <strong>Custom (Lean)</strong>, and <strong>Custom (Standard)</strong>, with Standard as default. A separate custom impact scale defaults to 1.0 and ranges from 0.25 to 2.0; it is inactive for Original. Bullet body and flight-effect scales remain independent.</p><p><a href="../packed/manifest.json">Atlas manifest</a> · <a href="../reference/original-prototypes.json">Original source records</a> · <a href="../source/independent-verification.json">Native witness verification</a></p></details>
+<footer>Eleven families · two custom tiers · two variations · independent impact scale.</footer>
+<script>
+// Build input for pack.py. Open viewer.html or the generated review/index.html.
+const data=__PILOT_DATA__;
+const canvas=document.querySelector('#stage'),ctx=canvas.getContext('2d');
+const controls=Object.fromEntries(['family','background','speed','variant','scale','pattern'].map(k=>[k,document.getElementById(k)]));
+for(const family of data.families){const option=document.createElement('option');option.value=family.key;option.textContent=family.key[0].toUpperCase()+family.key.slice(1);controls.family.append(option)}
+const images=new Map();
+function load(src){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images.set(src,image);resolve()};image.onerror=()=>reject(Error('Could not load '+src));image.src=src})}
+const sources=data.families.flatMap(f=>f.sheets.map(s=>'../packed/'+s.filename));
+for(const f of data.families)sources.push('../reference/'+f.key+'-original.png');
+let running=true,time=0,last=performance.now(),loaded=false;
+document.querySelector('#pause').onclick=()=>{running=!running;document.querySelector('#pause').textContent=running?'Pause':'Play'};
+document.querySelector('#step').onclick=()=>{running=false;time=Math.floor(time)+1;document.querySelector('#pause').textContent='Play'};
+document.querySelector('#restart').onclick=()=>{time=0};
+for(const control of Object.values(controls))control.onchange=()=>{time=0};
+function drawSprite(family,tier,variant,age,x,y,zoom){
+ if(age<0)return;
+ const index=Math.floor(age);
+ if(tier==='original'){
+  if(index>=data.original_counts[family.key])return;
+  const img=images.get('../reference/'+family.key+'-original.png');
+  const size=data.original_frame_size,columns=data.original_line_length;
+  ctx.drawImage(img,(index%columns)*size,Math.floor(index/columns)*size,size,size,x-size*zoom/2,y-size*zoom/2,size*zoom,size*zoom);return;
+ }
+ const scale=Number(controls.scale.value)*.5*zoom;
+ for(const role of ['base','glow']){
+  const sheet=family.sheets.find(s=>s.tier===tier&&s.variant===variant&&s.role===role);
+  if(index>=sheet.frames)continue;
+  const img=images.get('../packed/'+sheet.filename),w=sheet.width,h=sheet.height;
+  ctx.drawImage(img,(index%6)*w,Math.floor(index/6)*h,w,h,x-w*scale/2,y-h*scale/2,w*scale,h*scale);
+ }
+}
+function draw(){
+ const families=controls.family.value==='all'?data.families:data.families.filter(f=>f.key===controls.family.value);
+ const lengths=families.map(f=>f.sheets.find(s=>s.tier==='standard').frames);
+ document.getElementById('standard-length').textContent='Standard: '+[...new Set(lengths)].sort((a,b)=>a-b).join(' / ')+' ticks';
+ const height=62+232*families.length;if(canvas.height!==height)canvas.height=height;
+ ctx.fillStyle='#12181e';ctx.fillRect(0,0,1240,height);
+ const [bgname,bg]=data.backgrounds[Number(controls.background.value)];
+ const ink=Number(controls.background.value)===3?'#d9e1e6':'#343c43';
+ const styles=[['Original','original'],['Custom Lean','lean'],['Custom Standard','standard']];
+ ctx.font='600 20px system-ui';ctx.fillStyle='#e9edf0';
+ for(let c=0;c<3;c++)ctx.fillText(styles[c][0],22+c*412,32);
+ for(let r=0;r<families.length;r++){
+  const family=families[r],y=48+r*232;
+  for(let c=0;c<3;c++){
+   const x=12+c*412;
+   ctx.save();ctx.beginPath();ctx.rect(x,y,400,218);ctx.clip();
+   ctx.fillStyle=`rgb(${bg})`;ctx.fillRect(x,y,400,218);
+   // Deterministic texture avoids a misleading perfectly flat terrain test.
+   for(let n=0;n<600;n++){ctx.fillStyle=n%2?'#ffffff07':'#00000008';ctx.fillRect(x+(n*73)%400,y+(n*47)%218,2,2)}
+   ctx.fillStyle=ink;ctx.font='600 16px system-ui';ctx.fillText(family.key.toUpperCase(),x+14,y+27);
+   ctx.font='12px system-ui';ctx.fillText('1×',x+80,y+198);ctx.fillText('3× inspection',x+224,y+198);
+   const duration=Math.max(data.original_counts[family.key],...family.sheets.map(s=>s.frames));
+   const cycleLength=Math.max(90,duration+24);
+   const cycle=Math.floor(time/cycleLength),age=time%cycleLength;
+   const variant=controls.variant.value==='alternate'?(cycle%2?'b':'a'):controls.variant.value;
+   if(controls.pattern.value==='single'){
+    drawSprite(family,styles[c][1],variant,age,x+88,y+112,1);
+    drawSprite(family,styles[c][1],variant,age,x+272,y+112,3);
+   }else{
+    const interval=controls.pattern.value==='rapid'?3:6;
+    for(let shot=Math.max(0,Math.ceil((time-duration)/interval));shot<=Math.floor(time/interval);shot++){
+     const a=time-shot*interval,v=controls.variant.value==='alternate'?(shot%2?'b':'a'):variant;
+     const dx=Math.sin(shot*2.4)*8,dy=Math.cos(shot*1.7)*5;
+     drawSprite(family,styles[c][1],v,a,x+88+dx,y+112+dy,1);
+     drawSprite(family,styles[c][1],v,a,x+272+dx*3,y+112+dy*3,3);
+    }
+   }
+   ctx.restore();
+  }
+ }
+ document.querySelector('#status').textContent=`${bgname} · ${running?'Playing':'Paused'} · ${controls.pattern.value==='single'?'single hit':(controls.pattern.value==='rapid'?20:10)+' hits/s overlap illustration'} · custom scale ${controls.scale.value} · Original scale unchanged`;
+}
+function animate(now){if(loaded&&running)time+=Math.min((now-last)/1000,.1)*60*Number(controls.speed.value);last=now;if(loaded)draw();requestAnimationFrame(animate)}
+Promise.all(sources.map(load)).then(()=>{loaded=true;time=0}).catch(error=>{document.querySelector('#status').textContent=error.message});
+requestAnimationFrame(animate);
+</script></body></html>

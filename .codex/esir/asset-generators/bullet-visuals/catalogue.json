@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "seed": 271828,
+  "quality": "ultra",
+  "sprite_scale": 1.0,
+  "presentation_revision": "contrast-r1",
+  "fps": 60,
+  "flight_frames": 8,
+  "residue_frames": 12,
+  "tracer_frames": 6,
+  "families": [
+    {"key":"firearm","ammo":"firearm-magazine","color":[1.0,0.55,0.12],"width":0.020,"length":0.85,"motion":0,"residue":false},
+    {"key":"piercing","ammo":"piercing-rounds-magazine","color":[1.0,0.17,0.045],"width":0.015,"length":1.35,"motion":0,"residue":false},
+    {"key":"uranium","ammo":"uranium-rounds-magazine","color":[0.35,1.0,0.12],"width":0.029,"length":1.05,"motion":1,"residue":true},
+    {"key":"compound","ammo":"ei-compound-ammo","color":[0.34,0.92,1.0],"width":0.022,"length":1.15,"motion":2,"residue":true},
+    {"key":"corrosive","ammo":"ei-corrosive-ammo","color":[0.70,1.0,0.20],"width":0.031,"length":1.00,"motion":3,"residue":true},
+    {"key":"cryo","ammo":"ei-cryo-ammo","color":[0.68,0.90,1.0],"width":0.023,"length":1.10,"motion":4,"residue":true},
+    {"key":"oxyfluoride","ammo":"ei-oxyfluoride-ammo","color":[1.0,0.86,0.40],"width":0.028,"length":0.90,"motion":5,"residue":true},
+    {"key":"morphium","ammo":"ei-morphium-ammo","color":[0.52,0.10,0.80],"width":0.030,"length":1.25,"motion":6,"residue":true},
+    {"key":"hexafluoride","ammo":"ei-hexafluoride-ammo","color":[0.25,0.90,0.65],"width":0.020,"length":1.15,"motion":7,"residue":true},
+    {"key":"arc","ammo":"ei-arc-ammo","color":[0.35,0.40,1.0],"width":0.020,"length":1.20,"motion":8,"residue":true},
+    {"key":"neutron","ammo":"ei-neutron-ammo","color":[0.76,0.90,1.0],"width":0.017,"length":1.35,"motion":9,"residue":true}
+  ]
+}

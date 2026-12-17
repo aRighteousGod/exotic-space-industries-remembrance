@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESIR · Flight to contact</title>
+<style>
+:root{color-scheme:dark;background:#131b20;color:#eceadf;font:16px/1.45 system-ui,sans-serif}
+body{max-width:1440px;margin:30px auto;padding:0 20px}h1{font:500 2.7rem Georgia,serif;margin:0}
+p{max-width:85ch;color:#b4c4c5}nav{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:22px 0}
+label{display:grid;gap:4px;color:#b3c2c1;font-size:.8rem}select,button{color:#f3efe3;background:#233035;border:1px solid #53676b;border-radius:3px;font:inherit;padding:7px}
+button{cursor:pointer}.panes{overflow:auto;border-top:2px solid #cba77a}canvas{display:block}
+</style></head><body>
+<h1>Flight to contact</h1>
+<p>Each column uses the same incoming round and illustrative travel distance. Original shows the burst texture. Factorio adds its smoke, lighting and placement in game.</p>
+<nav>
+<label>Round<select id="family"><option value="all">All families</option></select></label>
+<label>Ground<select id="ground"><option value="0">Sand</option><option value="1">Concrete</option><option value="2" selected>Near-white</option><option value="3">Dark</option></select></label>
+<label>Custom tier<select id="tier"><option value="lean">Lean</option><option value="standard" selected>Standard</option></select></label>
+<label>Variation<select id="variant"><option value="alternate">Alternate A / B</option><option value="a">A</option><option value="b">B</option></select></label>
+<label>Inspection<select id="zoom"><option value="1">Game size · 1×</option><option value="4">Enlarged · 4×</option></select></label>
+<label>Impact size<select id="scale"><option>.25</option><option>.5</option><option>.75</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
+<label>Fire rate<select id="pattern"><option value="single">Single hit</option><option value="10">10 hits/s</option><option value="20">20 hits/s</option></select></label>
+<label>Approach<select id="travel"><option value="12">12 ticks</option><option value="48">48 ticks</option><option value="0">Impact only</option></select></label>
+<label>Playback<select id="speed"><option value="1">Real time</option><option value=".25">4× slower</option><option value=".1">10× slower</option></select></label>
+<button id="pause">Pause</button><button id="step">Next tick</button><button id="restart">Restart</button></nav>
+<p id="status" role="status">Loading embedded sprites…</p><div class="panes"><canvas id="stage" aria-label="Original, previous and candidate impact animations"></canvas></div>
+<script id="atlas" type="application/json">__IMPACT_DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('atlas').textContent);
+const designs=['original','previous','candidate'];
+function impact(family,design,tier,variant){
+  return design==='original'?family.original:family[design][tier+'-'+variant];
+}
+function schedule(family,time,options){
+  const {tier,travel,pattern,variant}=options;
+  const durations=designs.flatMap(d=>['a','b'].map(v=>impact(family,d,tier,v)?.count||0));
+  const duration=Math.max(...durations),interval=pattern==='single'?travel+duration+20:60/Number(pattern);
+  const last=Math.floor(time/interval);
+  const first=pattern==='single'?last:Math.max(0,Math.floor((time-travel-duration)/interval)+1);
+  const events=[];
+  for(let shot=first;shot<=last;shot++){
+    const age=Math.floor(time-shot*interval),v=variant==='alternate'?(shot%2?'b':'a'):variant;
+    const x=pattern==='single'?0:Math.sin(shot*2.4)*5,y=pattern==='single'?0:Math.cos(shot*1.7)*3;
+    events.push({age,variant:v,x,y});
+  }
+  return events;
+}
+function commands(family,design,time,options){
+  const output=[];
+  for(const event of schedule(family,time,options)){
+    const flying=event.age<options.travel;
+    const group=flying?family.flight:impact(family,design,options.tier,event.variant);
+    if(!group)continue;
+    const index=flying?event.age%group.count:event.age-options.travel;
+    if(index<0||index>=group.count)continue;
+    const x=flying?event.x-46*(1-event.age/options.travel):event.x;
+    const scale=flying||design==='original'?1:options.scale;
+    for(const layer of group.layers)output.push({kind:flying?'flight':'impact',layer,index,x,y:event.y,scale});
+  }
+  return output;
+}
+// UI starts here.
+const byId=id=>document.getElementById(id),ctx=byId('stage').getContext('2d'),images=new Map();
+const controls=Object.fromEntries(['family','ground','tier','variant','zoom','scale','pattern','travel','speed'].map(k=>[k,byId(k)]));
+for(const key of Object.keys(data.families)){
+  const opt=document.createElement('option');opt.value=key;opt.textContent=key[0].toUpperCase()+key.slice(1);controls.family.append(opt);
+}
+const firstCandidate=Object.keys(data.families).find(k=>'standard-a' in data.families[k].candidate);
+controls.family.value=data.families.neutron?.candidate['standard-a']?'neutron':firstCandidate||'all';
+let tick=0,running=true,loaded=false,last=null;
+function draw(){
+  if(!loaded)return;
+  const canvas=byId('stage'),zoom=Number(controls.zoom.value),scale=Number(controls.scale.value);
+  const names=controls.family.value==='all'?Object.keys(data.families):[controls.family.value];
+  const cell=zoom===1?310:Math.max(380,Math.ceil(128*zoom*scale));
+  const row=zoom===1?142:Math.max(260,Math.ceil(92*zoom*scale));
+  if(canvas.width!==cell*3)canvas.width=cell*3;
+  if(canvas.height!==row*names.length+40)canvas.height=row*names.length+40;
+  ctx.fillStyle='#131b20';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const options={tier:controls.tier.value,variant:controls.variant.value,pattern:controls.pattern.value,travel:Number(controls.travel.value),scale};
+  const [background,ground]=data.backgrounds[Number(controls.ground.value)];
+  designs.forEach((design,column)=>{
+    const x=cell*column;
+    ctx.fillStyle='#dbe4e2';ctx.font='16px system-ui';
+    ctx.fillText(['Original','Previous custom','Candidate custom'][column],x+10,27);
+    names.forEach((key,r)=>{
+      const family=data.families[key],y=40+r*row;
+      ctx.save();ctx.beginPath();ctx.rect(x+1,y+1,cell-2,row-2);ctx.clip();
+      ctx.fillStyle='rgb('+ground.join(',')+')';ctx.fillRect(x,y,cell,row);
+      const ink=controls.ground.value==='3'?'#dfe7e4':'#324046';
+      ctx.fillStyle=ink;ctx.font='13px system-ui';ctx.fillText(key.toUpperCase(),x+10,y+22);
+      const variant=options.variant==='b'?'b':'a';
+      const group=impact(family,design,options.tier,variant);
+      ctx.fillText(group?group.count+' ticks':'Awaiting render',x+10,y+row-12);
+      for(const item of commands(family,design,tick,options)){
+        const {layer,index}=item,s=zoom*layer.scale*item.scale;
+        ctx.drawImage(images.get(layer.image),index%layer.columns*layer.w,Math.floor(index/layer.columns)*layer.h,layer.w,layer.h,
+          x+cell*.52+item.x*zoom+layer.x*s,y+row*.5+item.y*zoom+layer.y*s,layer.w*s,layer.h*s);
+      }
+      ctx.restore();
+    });
+  });
+  byId('status').textContent=background+' · '+(running?'Playing':'Paused')+' · tick '+Math.floor(tick)+' · body 0.75 / flight effect 1.0';
+}
+byId('pause').onclick=()=>{running=!running;byId('pause').textContent=running?'Pause':'Play';draw()};
+byId('step').onclick=()=>{running=false;tick=Math.floor(tick)+1;byId('pause').textContent='Play';draw()};
+byId('restart').onclick=()=>{tick=0;last=null;draw()};
+Object.values(controls).forEach(el=>{el.onchange=()=>{last=null;tick=0;draw()}});
+function animate(now){
+  if(last!==null&&running)tick+=Math.min(now-last,100)*.06*Number(controls.speed.value);
+  last=now;if(running)draw();requestAnimationFrame(animate);
+}
+Promise.all(Object.entries(data.images).map(([hash,src])=>new Promise((resolve,reject)=>{
+  const im=new Image();im.onload=()=>{images.set(hash,im);resolve()};im.onerror=()=>reject(Error('Could not decode '+hash));im.src=src;
+}))).then(()=>{loaded=true;draw();requestAnimationFrame(animate)}).catch(e=>{byId('status').textContent=e.message});
+</script></body></html>

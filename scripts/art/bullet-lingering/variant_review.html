@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exotic sticker review · ESIR</title>
+<style>
+:root{color-scheme:dark;--bg:#101415;--panel:#1b2021;--border:#3c4343;--text:#eff0e8;--muted:#bac2bd;--accent:#a2ddc8;font:16px/1.45 "Barlow","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+main{max-width:1320px;margin:auto;padding:40px clamp(16px,4vw,60px) 32px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Barlow Condensed","Bahnschrift","Segoe UI",sans-serif;font-weight:600;line-height:1.06}
+h1{font-size:clamp(34px,5.1vw,70px);letter-spacing:-.045em}
+h2{font-size:clamp(29px,3.2vw,48px);letter-spacing:-.035em}
+h3{font-size:clamp(22px,2vw,31px);letter-spacing:-.025em}
+button,select,input{font:inherit;accent-color:var(--accent)}
+button,select{border:1px solid var(--border);background:#242a2a;color:var(--text);border-radius:4px;padding:6px 10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--muted)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--accent);color:#14201b;border-color:var(--accent)}
+header p,.lede,.facts,footer,.control-label{color:var(--muted)}
+header p{margin-top:8px}
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:22px 0 20px}
+nav button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600;padding:11px 14px;color:var(--muted)}
+nav button[aria-current=true]{border-color:var(--accent);color:var(--text)}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.facts,.tick,.letter{font-family:"IBM Plex Mono",Consolas,monospace}
+.facts,.tick{font-size:13px;font-variant-numeric:tabular-nums}
+.lede{margin:5px 0 16px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.card-head{display:flex;gap:12px;align-items:center;padding:14px 16px}
+.letter{color:var(--accent);font-size:18px;font-weight:600;line-height:1.5;border:1px solid var(--border);padding:0 7px}
+canvas{display:block;width:100%;height:clamp(160px,18vw,240px);background:#292d25}
+.details{padding:13px 16px 18px;display:grid;gap:9px}
+.timing{font:13px/1.4 "IBM Plex Mono",Consolas,monospace;color:var(--accent)}
+.watch{color:var(--muted);font-size:14px}
+.watch strong{color:var(--text);font-weight:600}
+.transport{display:flex;align-items:center;gap:7px;margin:15px 0 9px;flex-wrap:wrap}
+.play{min-width:74px}
+.timeline{flex:1;min-width:105px}
+.tick{min-width:98px;text-align:right}
+.settings{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:10px 0 16px;border-bottom:1px solid var(--border)}
+.settings label{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.choices{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:15px 0}
+.choices strong{margin-right:6px;font-size:15px}
+.choices output{color:var(--muted);font-size:13px;margin-left:6px}
+footer{font-size:13px;padding-top:10px}
+.error{color:#ffc69f}
+@media(max-width:690px){main{padding-top:22px}.pair{gap:10px}.card-head{padding:10px;gap:6px}h3{font-size:19px}.details{padding:10px;font-size:14px}.watch{font-size:13px}canvas{height:145px}nav{gap:0}nav button{padding:8px 9px}.tick{min-width:85px}}
+@media(max-width:500px){.pair{grid-template-columns:1fr}canvas{height:145px}.settings{gap:10px}.transport .jump{order:4}.letter{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Exotic sticker review</h1><p>Compare how each material clings to a moving shell and what happens when part of it breaks free.</p></header>
+<nav id="families" aria-label="Sticker families"></nav>
+<section aria-labelledby="family-title">
+<div class="heading"><h2 id="family-title"></h2><span class="facts" id="facts"></span></div><p class="lede" id="summary"></p>
+<div class="pair" id="pair"></div>
+<div class="transport" aria-label="Playback">
+<button class="play" id="play">Pause</button><button id="prev" aria-label="Previous tick" title="Previous tick">−1</button><button id="next" aria-label="Next tick" title="Next tick">+1</button>
+<input class="timeline" type="range" min="0" value="0" id="scrub" aria-label="Simulation tick"><output class="tick" id="time"></output>
+<button class="jump" id="handoff">Jump to release</button><button id="restart">Restart</button>
+</div>
+<div class="settings">
+<label><span class="control-label">Terrain</span><select id="terrain"><option value="sand">Sand</option><option value="grass">Grass</option></select></label>
+<label><span class="control-label">Target</span><select id="motion"><option value="move">Turn and stop</option><option value="hold">Stationary</option><option value="isolated">Effects only</option></select></label>
+<label><span class="control-label">View</span><select id="view"><option value="render">1,024-particle render</option><option value="previous">Previous 256-particle render</option><option value="points">Particle centers</option></select></label>
+<label><span class="control-label">Zoom</span><select id="zoom"><option value="1">1× game scale</option><option selected value="2">2×</option><option value="3">3×</option></select></label>
+<label><span class="control-label">Speed</span><select id="rate"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option selected value="1">Full speed</option></select></label>
+<label><input type="checkbox" id="repeat"> Three hits</label>
+</div>
+<div class="choices"><strong>Your pick</strong><button id="pick-a" aria-pressed="false">A</button><button id="pick-b" aria-pressed="false">B</button><button id="copy">Copy picks</button><output id="picks" aria-live="polite"></output></div>
+<p id="point-key" hidden>Particle centers show the recorded positions. Cyan follows the shell. Amber marks the group that breaks free.</p>
+</section>
+<footer>Each NeXus emitter has 640 particles for the attached material and 384 available for a release. Each visible grain, wisp or glint follows an individual recorded particle. These offline composites play over Factorio art at one frame per game tick. Three hits applies the effect at ticks 0, 36 and 72.</footer>
+<p class="error" id="error" role="alert"></p><noscript>Enable JavaScript to play and compare the embedded sprite sheets.</noscript>
+</main>
+<script type="application/json" id="study-data">__STUDY_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("study-data").textContent);
+const get=id=>document.getElementById(id);
+const families=Object.keys(data.families), versions=["a","b"];
+const images=new Map(), cards={}, navbuttons={};
+const pointBuffers=new Map();
+let key=families.includes(location.hash.slice(1))?location.hash.slice(1):families[0];
+let tick=0, elapsed=0, lastTime=0, playing=!matchMedia("(prefers-reduced-motion: reduce)").matches, ready=false, generation=0;
+let picks={};
+try{picks=JSON.parse(localStorage.getItem("esir-sticker-dense-particle-picks")||"{}")||{}}catch{}
+const label=k=>k.charAt(0).toUpperCase()+k.slice(1);
+function imageFor(name){
+    if(!images.has(name)){
+        const image=new Image();
+        const loaded=new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("Could not decode "+name));});
+        image.src=data.textures[name]||data.sheets[name];
+        images.set(name,{image,loaded});
+    }
+    return images.get(name);
+}
+function setup(){
+    if(!data.hasBaseline)get("view").querySelector("option[value=previous]").remove();
+    for(const family of families){
+        const b=document.createElement("button");b.textContent=label(family);
+        b.onclick=()=>{if(key!==family){location.hash=family}};
+        get("families").append(b);navbuttons[family]=b;
+    }
+    for(const v of versions){
+        const article=document.createElement("article");
+        article.innerHTML='<div class="card-head"><span class="letter"></span><h3></h3></div><canvas width="640" height="240"></canvas><div class="details"><p class="timing"></p><output class="visible-count" hidden></output><p class="description"></p><p class="watch"><span></span></p></div>';
+        article.querySelector(".letter").textContent=v.toUpperCase();
+        get("pair").append(article);
+        cards[v]={el:article,canvas:article.querySelector("canvas")};
+    }
+}
+function releaseInfo(event){
+    if(!event)return "Attached throughout";
+    const [h,life,period]=event;
+    return "Release at tick "+h+" · "+life+" ticks free · "+(period?"every "+period+" ticks":"once per hit");
+}
+function hits(){return get("repeat").checked?[0,36,72]:[0]}
+function emissions(variant){
+    if(!variant.event)return [];
+    const [handoff,life,period]=variant.event, result=[];
+    for(const applied of hits()){
+        for(let local=handoff;local<data.families[key].duration;local+=period){
+            result.push({birth:applied+local,launch:applied+local-handoff});
+            if(!period)break;
+        }
+    }
+    result.sort((a,b)=>a.launch-b.launch);
+    if(key!=="hexafluoride")return result;
+    // Only one fold occupies this vent, including during closely spaced hits.
+    let end=-1;
+    return result.filter(e=>{if(e.launch<end)return false;end=e.birth+life;return true;});
+}
+function endTick(){
+    const family=data.families[key];
+    let end=hits().at(-1)+family.duration;
+    for(const v of Object.values(family.variants)){
+        if(v.event)for(const e of emissions(v))end=Math.max(end,e.birth+v.event[1]);
+    }
+    return end+12;
+}
+function choose(){
+    const v=picks[key];
+    for(const letter of versions)get("pick-"+letter).setAttribute("aria-pressed",String(v===letter));
+    const n=families.filter(f=>versions.includes(picks[f])).length;
+    get("picks").textContent=n+" of 6 chosen";
+}
+async function selectFamily(k){
+    const run=++generation;key=k;ready=false;tick=0;elapsed=0;lastTime=0;
+    const family=data.families[key];
+    document.documentElement.style.setProperty("--accent",family.color);
+    get("family-title").textContent=label(key);get("summary").textContent=family.summary;
+    get("facts").textContent=family.duration+" ticks on target · "+family.period+"-tick loop";
+    Object.entries(navbuttons).forEach(([f,b])=>b.setAttribute("aria-current",String(f===k)));
+    if(!playing)tick=Object.values(family.variants).find(v=>v.event).event[0];
+    const assets=new Set(["sand","grass","biter"]);
+    for(const v of versions){
+        const row=family.variants[v],c=cards[v];
+        c.el.querySelector("h3").textContent=row.title;c.el.querySelector(".description").textContent=row.description;
+        c.el.querySelector(".watch span").textContent=row.watch;c.el.querySelector(".timing").textContent=releaseInfo(row.event);
+        c.canvas.setAttribute("aria-label",label(key)+" "+row.title+" animation");
+        Object.values(row.roles).forEach(r=>{assets.add(r.sheet);if(data.hasBaseline)assets.add("baseline-"+r.sheet)});
+    }
+    get("scrub").max=endTick();get("error").textContent="";choose();updateClock();
+    try{
+        await Promise.all([...assets].map(name=>imageFor(name).loaded));
+        if(run===generation){ready=true;lastTime=0;draw();}
+    }catch(err){if(run===generation)get("error").textContent=err.message;}
+}
+function position(t,limit){
+    if(get("motion").value!=="move")return {x:0,y:7,dir:0,gait:0};
+    // Walk to the right, turn left, coast to a stop, then resume.
+    let n=t%180, f, dir, walk;
+    if(n<66){f=-1+2*n/66;dir=1;walk=n;}
+    else if(n<125){f=1-2*(n-66)/59;dir=3;walk=n;}
+    else{f=-1;dir=3;walk=124;}
+    return {x:f*limit,y:6+3*Math.sin((f+1)*Math.PI*.5),dir,gait:Math.floor(walk/3)%16};
+}
+function tile(ctx,variant,letter,part,n,x,y){
+    const role=variant.roles[part];
+    if(get("view").value==="points"){
+        if(part==="free"&&n===role.frames-1)return 0;
+        const bank=key+letter;
+        if(!pointBuffers.has(bank))pointBuffers.set(bank,Uint8Array.from(atob(data.points[key][letter]),c=>c.charCodeAt(0)));
+        const track=pointBuffers.get(bank);
+        const frame=n+(part==="free"?variant.event[0]:0);
+        const first=part==="attached"?0:data.surfaceCount,last=part==="attached"?data.surfaceCount:data.particleCount;
+        ctx.fillStyle=part==="attached"?"#8cffff":"#ffb23e";
+        let visible=0;
+        for(let id=first;id<last;id++){
+            const i=(frame*data.particleCount+id)*3;
+            if(!track[i+2])continue;
+            visible++;
+            ctx.globalAlpha=.25+.75*track[i+2]/255;
+            ctx.fillRect(x+80*(track[i]/255-.5)-.55,y-5.76-80*(track[i+1]/255-.5)-.55,1.1,1.1);
+        }
+        ctx.globalAlpha=1;
+        return visible;
+    }
+    const previous=get("view").value==="previous";
+    const name=(previous?"baseline-":"")+role.sheet;
+    const image=imageFor(name).image;
+    const [dx,dy]=previous?[0,0]:role.draw_offset_game_pixels;
+    ctx.drawImage(image,(n%12)*128,Math.floor(n/12)*128,128,128,x+dx-40,y+dy-40-5.76,80,80);
+    return 0;
+}
+function scene(v){
+    const canvas=cards[v].canvas, ctx=canvas.getContext("2d"), rect=canvas.getBoundingClientRect();
+    const w=rect.width,h=rect.height,dpr=Math.min(devicePixelRatio||1,2);
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;
+    const zoom=Number(get("zoom").value),limit=Math.min(54,Math.max(8,(w/zoom-94)/2));
+    const family=data.families[key],variant=family.variants[v],host=position(tick,limit);
+    ctx.translate(w/2,h/2);ctx.scale(zoom,zoom);
+    const ground=imageFor(get("terrain").value).image;
+    ctx.fillStyle=ctx.createPattern(ground,"repeat");ctx.fillRect(-w/zoom/2-1,-h/zoom/2-1,w/zoom+2,h/zoom+2);
+    if(get("motion").value!=="isolated")
+        ctx.drawImage(imageFor("biter").image,host.gait*116,host.dir*94,116,94,host.x-58,host.y-47,116,94);
+    let surface=0,release=0;
+    for(const applied of hits()){
+        const age=tick-applied;
+        if(age>=0&&age<family.duration)surface+=tile(ctx,variant,v,"attached",age%family.period,host.x,host.y);
+    }
+    for(const e of emissions(variant)){
+        if(variant.roles.launch && tick>=e.launch && tick<e.birth && tick<e.launch+variant.roles.launch.frames)
+            release+=tile(ctx,variant,v,"launch",tick-e.launch,host.x,host.y);
+        if(tick>=e.birth && tick<e.birth+variant.event[1]){
+            const origin=position(e.birth,limit);
+            release+=tile(ctx,variant,v,"free",tick-e.birth,origin.x,origin.y);
+        }
+    }
+    const counter=cards[v].el.querySelector(".visible-count");
+    counter.hidden=get("view").value!=="points";
+    if(!counter.hidden)counter.textContent=surface+" surface particles · "+release+" release particles visible";
+}
+function updateClock(){
+    get("scrub").value=tick;get("time").textContent=tick+" / "+get("scrub").max+" ticks";
+    get("play").textContent=playing?"Pause":"Play";
+}
+function draw(){if(ready)versions.forEach(scene);updateClock();}
+function seek(value){playing=false;elapsed=0;tick=Math.max(0,Math.min(Number(get("scrub").max),value));draw();}
+function loop(now){
+    if(ready&&playing&&lastTime){
+        elapsed+=Math.min(now-lastTime,150)*.06*Number(get("rate").value);
+        const steps=Math.floor(elapsed);
+        if(steps){elapsed-=steps;tick=(tick+steps)%(Number(get("scrub").max)+1);draw();}
+    }
+    lastTime=now;requestAnimationFrame(loop);
+}
+setup();
+get("play").onclick=()=>{playing=!playing;lastTime=0;updateClock();};
+get("prev").onclick=()=>seek(tick-1);get("next").onclick=()=>seek(tick+1);
+get("restart").onclick=()=>{tick=0;elapsed=0;lastTime=0;playing=true;draw()};
+get("handoff").onclick=()=>seek(Object.values(data.families[key].variants).find(v=>v.event).event[0]);
+get("scrub").oninput=e=>seek(Number(e.target.value));
+for(const id of ["zoom","rate","terrain","motion"])get(id).onchange=draw;
+get("view").onchange=()=>{get("point-key").hidden=get("view").value!=="points";draw();};
+get("repeat").onchange=()=>{get("scrub").max=endTick();tick=Math.min(tick,endTick());draw();};
+for(const v of versions)get("pick-"+v).onclick=()=>{
+    if(picks[key]===v)delete picks[key];else picks[key]=v;
+    try{localStorage.setItem("esir-sticker-dense-particle-picks",JSON.stringify(picks))}catch{}
+    choose();
+};
+get("copy").onclick=async()=>{
+    const chosen=families.filter(f=>versions.includes(picks[f]));
+    if(!chosen.length){get("picks").textContent="Choose A or B for a family first.";return;}
+    const text=chosen.map(f=>label(f)+" "+picks[f].toUpperCase()+" — "+data.families[f].variants[picks[f]].title).join("\n");
+    try{await navigator.clipboard.writeText(text);get("picks").textContent="Picks copied.";}
+    catch{get("picks").textContent=text.replaceAll("\n"," · ");}
+};
+window.addEventListener("hashchange",()=>selectFamily(families.includes(location.hash.slice(1))?location.hash.slice(1):families[0]));
+window.addEventListener("resize",draw);
+document.addEventListener("visibilitychange",()=>{lastTime=0});
+selectFamily(key);requestAnimationFrame(loop);
+</script>
+</body>
+</html>

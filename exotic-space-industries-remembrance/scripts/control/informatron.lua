@@ -433,6 +433,8 @@ end
 
 function model.ballistic_divergence(player_index, element)
     add_combat_doctrine_page(element, "ballistic-divergence", ballistic_divergence_config)
+    add_wrapped_label(element, {"bullet-visuals.guide",
+        {"string-mod-setting.ei-bullet-visual-fidelity-"..settings.startup["ei-bullet-visual-fidelity"].value}}, 920)
 end
 
 function model.ages_and_tech(player_index, element)

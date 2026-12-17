@@ -569,3 +569,13 @@ data:extend({{
     order = "d-scrap-recycling",
 }})
 
+data:extend{require("lib/bullet-visual-config").startup_setting_definition()}
+data:extend{require("lib/bullet-visual-config").body_scale_startup_setting_definition()}
+data:extend{require("lib/bullet-visual-config").effect_scale_startup_setting_definition()}
+data:extend{require("lib/bullet-impact-config").startup_setting_definition()}
+data:extend{require("lib/bullet-impact-config").scale_startup_setting_definition()}
+data:extend{{
+    type="string-setting", name="ei-bullet-lingering-style", setting_type="startup",
+    default_value="custom-standard", allowed_values={"original","custom-lean","custom-standard"},
+    order="b5q-h",
+}}

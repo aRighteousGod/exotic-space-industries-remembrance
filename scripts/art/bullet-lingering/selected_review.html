@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exotic ammunition · Lingering effects</title>
+<style>
+:root{color-scheme:dark;font:16px/1.45 "Barlow","Segoe UI",sans-serif;background:#121919;color:#eaf0ea}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:30px clamp(14px,4vw,46px) 42px}
+h1,h2{font-family:"Barlow Condensed","Bahnschrift",sans-serif;line-height:1.04;margin:0}h1{font-size:clamp(36px,5vw,60px)}
+h2{font-size:26px}p{margin:.55em 0}.controls,nav{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
+.controls{margin:20px 0 16px;padding:12px 0;border-block:1px solid #43524f}.controls label{display:flex;gap:6px;align-items:center}
+button,select{font:inherit;background:#263331;color:inherit;border:1px solid #586863;border-radius:4px;padding:4px 8px}
+button{cursor:pointer}input{accent-color:#a2e1c7}input[type=range]{width:130px}a{color:#aae8d1;text-underline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{border:1px solid #394743;background:#1a2221;overflow:hidden;border-radius:5px}
+article header{padding:12px 14px 10px}article header span{font-size:14px;color:#b5c7bc}
+article p,article label{display:block;margin:10px 14px 14px}article p{color:#d1dbd5}
+canvas{display:block;width:100%;height:auto}output{font-family:"IBM Plex Mono",Consolas,monospace;font-size:13px}
+.screens{display:grid;grid-template-columns:minmax(0,1fr)}.screens figure{margin:0;min-width:0}
+.screens figcaption{margin:4px 14px;color:#cbddd0}.comparing{grid-column:1/-1}
+.comparing .screens{grid-template-columns:repeat(2,minmax(0,1fr))}
+footer{font-size:14px;margin-top:20px;color:#afbeb7}footer nav{margin:9px 0}
+@media(max-width:680px){main{padding-top:20px}.cards{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Lingering effects</h1>
+<p>Watch the reactions on a turning biter. Pause to compare the current and previous artwork at the same tick.</p>
+<div class="controls" aria-label="Playback and scene controls">
+<button id="play">Pause</button><button id="prev" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button>
+<input id="scrub" aria-label="Simulation tick" type="range" min="0" value="0"><output id="clock"></output>
+<button id="restart">Replay hit</button>
+<label>Interval <select id="interval"><option value="study">Motion study</option><option value="full">Through expiry</option></select></label>
+<label>Speed <select id="rate"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select></label>
+<label>Terrain <select id="terrain"><option value="sand">Sand</option><option value="grass">Grass</option></select></label>
+<label>Zoom <select id="zoom"><option value="1">1× game scale</option><option value="2" selected>2×</option><option value="3">3×</option></select></label>
+<label>Target <select id="host"><option value="move">Turn and stop</option><option value="hold">Stationary</option><option value="none">Effects only</option></select></label>
+</div>
+<div id="cards" class="cards"></div>
+<footer><p>One rendered frame per game tick. Released effects keep their launch position. Arc includes a plasma-globe trace study over the selected game sprite. The scenes are offline composites of game artwork.</p>
+<nav><a href="../../november-arc-1024/review/Arc-November-density.webp">November Arc comparison</a>
+<a href="../../november-arc-1024/review/Oxyfluoride-Original-studies.webp">Original Oxyfluoride studies</a>
+<a href="../../variant-review/index.html">Earlier A/B studies</a><a href="../../review/Cryo-and-corrosive-release.webp">Cryo and Corrosive in Factorio</a>
+<a href="https://bp-pub.pppl.gov/pub_report/2010/PPPL-4485.pdf#page=9">Plasma-globe reference</a></nav></footer>
+<script type="application/json" id="model">__SELECTED_MOTION__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("model").textContent);
+const get=id=>document.getElementById(id), imgs={}, panels={};
+let tick=0, playing=!matchMedia("(prefers-reduced-motion: reduce)").matches, last=0, elapsed=0;
+const packets=f=>f.releases??(f.release?[f.release]:[]);
+const lifetime=Math.max(...Object.values(data.families).flatMap(f=>f.previous?[f,f.previous]:[f]).map(f=>{
+    return Math.max(f.duration,...packets(f).map(([first,life,every])=>
+        first+Math.floor((f.duration-1-first)/every)*every+life))
+}))+10;
+const studyTicks=data.studyTicks??144;
+const interval=get("interval");
+const compound=data.families.compound;
+const hasFullCompound=compound && compound.period===compound.duration;
+if(hasFullCompound){
+    interval.add(new Option("Compound loop · "+compound.period+" ticks","compound"));
+    interval.value="compound";
+}
+let period=hasFullCompound?compound.period:studyTicks;
+get("scrub").max=period-1;
+function pos(t,span){
+    if(get("host").value!=="move") return [0,0,3];
+    const p=((t%120)+120)%120, distance=span*.26;
+    if(p<36) return [distance*(p/18-1),.6*Math.sin(p*.32),1];
+    if(p<48) return [distance,0,3];
+    if(p<92) return [distance*(1-(p-48)/22),.6*Math.sin(p*.32),3];
+    return [-distance,0,1];
+}
+function tile(ctx,img,t,x,y){
+    const size=img.naturalWidth/12, world=size*.625;
+    ctx.drawImage(img,(t%12)*size,Math.floor(t/12)*size,size,size,x-world/2,y-world/2-5.76,world,world);
+}
+function draw(key,alongside=false){
+    const panel=panels[key],{element}=panel,row=data.families[key];
+    const c=alongside?panel.previousContext:panel.context;
+    const previous=alongside||element.querySelector("select")?.value==="previous";
+    const family=previous?row.previous:row, prefix=previous?"previous-"+key:key;
+    const W=c.canvas.width,H=c.canvas.height,z=Number(get("zoom").value),w=W/z,h=H/z;
+    c.setTransform(z,0,0,z,0,0);
+    const ground=imgs[get("terrain").value];
+    for(let y=0;y<h;y+=ground.height)for(let x=0;x<w;x+=ground.width)c.drawImage(ground,x,y);
+    const at=t=>{const [dx,dy,d]=pos(t,w);return [w*.5+dx,h*.59+dy,d]};
+    const [x,y,d]=at(tick), gait=get("host").value==="move"?Math.floor(tick/3)%16:0;
+    if(get("host").value!=="none")c.drawImage(imgs.biter,gait*116,d*94,116,94,x-58,y-47,116,94);
+    function releases(){
+        packets(family).forEach(([first,life,every],i)=>{
+            for(let birth=first;birth<=tick&&birth<family.duration;birth+=every){
+                const age=tick-birth;
+                if(age>=life)continue;
+                const [bx,by]=at(birth);
+                tile(c,imgs[prefix+"-free"+(i?i+1:"")],age,bx,by);
+            }
+        });
+    }
+    if(key==="oxyfluoride")releases();
+    const useDense=key==="arc"&&!element.querySelector("input").checked;
+    if(tick<family.duration)tile(c,imgs[useDense?"approved":prefix+"-primary"],tick%family.period,x,y);
+    if(tick<family.accent)tile(c,imgs[prefix+"-accent"],tick,x,y);
+    if(key!=="oxyfluoride")releases();
+}
+function paint(){for(const [key,panel] of Object.entries(panels)){draw(key);if(panel.previousContext)draw(key,true)}get("clock").value="Tick "+tick;get("scrub").value=tick;get("play").textContent=playing?"Pause":"Play"}
+function seek(t){playing=false;elapsed=0;tick=(t+period)%period;paint()}
+function animate(now){
+    if(playing&&last){elapsed+=Math.min(now-last,100)*.06*Number(get("rate").value);let steps=Math.floor(elapsed);if(steps){elapsed-=steps;tick=(tick+steps)%period;paint()}}
+    last=now;requestAnimationFrame(animate)
+}
+async function setup(){
+    for(const [key,row] of Object.entries(data.families)){
+        const el=document.createElement("article");el.id=key;
+        const head=document.createElement("header"),title=document.createElement("h2"),sub=document.createElement("span");
+        title.textContent=key[0].toUpperCase()+key.slice(1);sub.textContent=row.title;head.append(title,sub);el.append(head);
+        const screens=document.createElement("div"),current=document.createElement("figure");
+        screens.className="screens";screens.append(current);el.append(screens);
+        const canvas=document.createElement("canvas");canvas.width=460;canvas.height=212;canvas.setAttribute("aria-label",row.title+" on a moving target");current.append(canvas);
+        const p=document.createElement("p");p.textContent=row.description;el.append(p);
+        if(key==="arc"){const l=document.createElement("label"),b=document.createElement("input");b.type="checkbox";b.checked=true;b.onchange=paint;l.append(b," Show plasma-globe traces");el.append(l)}
+        const cue=document.createElement("button"),cueRow=document.createElement("p");
+        function describe(f){
+            sub.textContent=f.title;p.textContent=f.description;
+            canvas.setAttribute("aria-label",f.title+" on a moving target");
+            cueRow.replaceChildren();
+            cueRow.style.display=f.release||f.cues?"":"none";
+            if(f.cues){
+                for(const [label,t] of f.cues){
+                    const jump=document.createElement("button");jump.textContent=label+" · "+t;
+                    jump.onclick=()=>seek(t);cueRow.append(jump," ");
+                }
+            }else if(f.release){cue.textContent="First release · tick "+f.release[0];cue.onclick=()=>seek(f.release[0]);cueRow.append(cue)}
+        }
+        if(row.previous){
+            const label=document.createElement("label"),select=document.createElement("select");
+            select.add(new Option("Current · "+row.title,"current"));
+            select.add(new Option("Previous · "+row.previous.title,"previous"));
+            if(row.compareAlongside)select.add(new Option("Side by side","both"));
+            select.onchange=()=>{
+                const both=select.value==="both";
+                el.classList.toggle("comparing",both);
+                current.querySelector("figcaption")?.remove();screens.children[1]?.remove();
+                panels[key].previousContext=null;
+                if(both){
+                    const before=document.createElement("figure"),old=canvas.cloneNode(false);
+                    const a=document.createElement("figcaption"),b=document.createElement("figcaption");
+                    a.textContent="Current · "+row.title;b.textContent="Previous · "+row.previous.title;
+                    old.setAttribute("aria-label",row.previous.title+" on the same target");
+                    current.prepend(a);before.append(b,old);screens.append(before);
+                    panels[key].previousContext=old.getContext("2d");
+                }
+                describe(select.value==="previous"?row.previous:row);paint();
+            };
+            label.append("Artwork ",select);el.append(label);
+        }
+        el.append(cueRow);describe(row);
+        panels[key]={context:canvas.getContext("2d"),element:el};get("cards").append(el);
+    }
+    await Promise.all(Object.entries(data.images).map(([name,url])=>new Promise((ok,no)=>{
+        const i=new Image();i.onload=()=>{imgs[name]=i;ok()};i.onerror=()=>no(Error("Image failed to decode: "+name));i.src=url;
+    })));
+    if(data.hasArchive){const link=document.createElement("a");link.href="../../selected-motion/review/material-reactions.html";link.textContent="Previous four-family comparison";document.querySelector("footer nav").prepend(link)}
+    get("play").onclick=()=>{playing=!playing;elapsed=0;paint()};
+    get("restart").onclick=()=>{tick=0;elapsed=0;playing=true;paint()};
+    get("prev").onclick=()=>seek(tick-1);get("next").onclick=()=>seek(tick+1);
+    get("scrub").oninput=()=>seek(Number(get("scrub").value));
+    interval.onchange=()=>{period=interval.value==="full"?lifetime:interval.value==="compound"?compound.period:studyTicks;get("scrub").max=period-1;tick%=period;elapsed=0;paint()};
+    for(const id of ["rate","terrain","zoom","host"])get(id).onchange=paint;
+    paint();requestAnimationFrame(animate)
+}
+setup().catch(e=>{get("clock").textContent=e.message;console.error(e)});
+</script></main></body></html>
