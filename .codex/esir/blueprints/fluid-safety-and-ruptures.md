@@ -13,6 +13,7 @@ The rupture scheduler's `repair_runtime_state` recomputes active/pending/due met
 - [fluid-rupture-effects.lua](../../../exotic-space-industries-remembrance/scripts/control/fluid-rupture-effects.lua)
 - [flammable-rupture-scheduler.lua](../../../exotic-space-industries-remembrance/scripts/control/flammable-rupture-scheduler.lua)
 - [fluid-safety-config.lua](../../../exotic-space-industries-remembrance/lib/fluid-safety-config.lua)
+- [flammable-fluids.lua (prototypes)](../../../exotic-space-industries-remembrance/scripts/data-updates/flammable-fluids.lua)
 
 ## Ownership and behavior
 
@@ -43,6 +44,30 @@ The entity effects builder forwards the tick to `begin_rupture`, which executes 
 Explicit admin ruptures accept only 20/100/500 MJ and generated terrain. One admin job may be active at a time. Admission queries at most 513 nearby entities and refuses above 512 before world mutation. It preserves configured lean fidelity and otherwise uses the standard ceiling. Native damage and fires use the neutral force, with no fabricated carrier, pipe-network expansion, child jobs, or invented fluid pollution. All rings enter the existing scheduler beginning at the supplied tick +1; ordinary entity ruptures retain their immediate first ring.
 
 Observed tick debt: fluid service currently replaces a normalized tick <=0 with `game.tick`, and `queue_rupture` clamps due time through `now_tick()` even when the caller supplies a deadline. These are existing contracts to evaluate with tick-zero/boundary tests, not behavior changed by this reference.
+
+<a id="pollution-attribution"></a>
+## Pollution attribution
+
+Entity rupture admission emits its existing pollution budget immediately, before
+the first ring, with `ei-fluid-rupture-pollution` as the statistics identity. This
+hidden, never-instantiated prototype uses the existing fluid-rupture alert artwork
+and the localized name **Fluid ruptures**. It covers flammable deaths and the
+thermal/lava fluid-safety breaches already using the shared effect builder.
+
+The attribution does not change the fuel-based amount, ignition gate, timing or
+surface policy: any surface with a pollutant remains eligible, including spores.
+Ground fires retain their separate native emissions; platform fires retain zero
+emissions. Visual rings, underground follow-through and admin demonstration jobs
+do not add another scripted charge. A separately ignited entity death still owns
+its own budget. Attribution begins with future emissions; old unattributed totals
+cannot be reconstructed. No new runtime state or migration is required.
+
+Focused native coverage: test-suite: fluid-rupture-pollution;
+test-case: fluid-rupture-pollution/candidate and
+test-case: fluid-rupture-pollution/reload. The fixture separates immediate physical
+pollution from next-tick statistics, tests pollutant/empty surfaces and all four
+fidelity modes, and checks that paid emissions are not replayed after reload.
+This does not qualify the historical general rupture helper or whole-factory UPS.
 
 <a id="lifecycle"></a>
 ## Lifecycle and invariants

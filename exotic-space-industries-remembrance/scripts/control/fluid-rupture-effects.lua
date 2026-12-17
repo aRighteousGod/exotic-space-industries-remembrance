@@ -16,6 +16,7 @@ local rupture_scheduler = require("scripts/control/flammable-rupture-scheduler")
 
 local model = {}
 
+local RUPTURE_POLLUTION_SOURCE = "ei-fluid-rupture-pollution"
 local ENERGY_THRESHOLD_MJ = 10
 local RADIUS_MULT = 0.5
 local RADIUS_POWER = 1 / 3
@@ -1397,6 +1398,10 @@ local function build_effect_rupture(spec)
     }
 end
 
+-- blueprint-ref: .codex/esir/blueprints/fluid-safety-and-ruptures.md#pollution-attribution
+---@param surface LuaSurface
+---@param position MapPosition
+---@param amount number|nil
 local function apply_rupture_pollution(surface, position, amount)
     if not (surface and surface.valid and amount and amount > 0) then
         return
@@ -1406,7 +1411,7 @@ local function apply_rupture_pollution(surface, position, amount)
         return
     end
 
-    surface.pollute(position, amount)
+    surface.pollute(position, amount, RUPTURE_POLLUTION_SOURCE)
 end
 
 local function build_effect_job(entity, rupture, style, class_bias, spec)

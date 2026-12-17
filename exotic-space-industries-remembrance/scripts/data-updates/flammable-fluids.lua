@@ -1,4 +1,33 @@
+--==============================================================================
+-- ESIR FILE MAP
+-- owns: fluid rupture fire, smoke, ground overlay and pollution statistics prototypes
+-- loaded_by: exotic-space-industries-remembrance\data-updates.lua
+-- cadence: data-updates load
+-- forwarded_events: none
+-- storage_roots: none
+-- gui_ids: none
+-- remote_interfaces: none
+-- rebuild_on: data stage reload
+--==============================================================================
+-- blueprint: .codex/esir/blueprints/fluid-safety-and-ruptures.md#contract
+
 local util = require("util")
+
+-- Statistics identity only: never instantiated, placed, or shown in Factoriopedia.
+-- Death effects, interaction sounds and preview scenes intentionally do not apply.
+data:extend({{
+    type = "simple-entity",
+    name = "ei-fluid-rupture-pollution",
+    localised_name = {"entity-name.ei-fluid-rupture-pollution"},
+    icon = ei_graphics_6_path.."graphics/gui/alerts/fluid-rupture.png",
+    icon_size = 128,
+    hidden = true,
+    hidden_in_factoriopedia = true,
+    flags = {"not-on-map"},
+    selectable_in_game = false,
+    collision_mask = {layers = {}},
+    picture = {filename = "__core__/graphics/empty.png", width = 1, height = 1},
+}})
 
 local function deepcopy_light(light, color, size_multiplier)
     if not light then
