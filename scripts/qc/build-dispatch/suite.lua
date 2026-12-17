@@ -13,7 +13,7 @@ script.on_event(defines.events.on_tick, function(tick_event)
     local owners = {
         {ei_terrain_evolution,"on_entity_built","event","terrain"},
         {ei_admin_tools,"on_built_entity","event","admin"},
-        {ei_sweeping_radar,"on_built_entity","event","radar"},
+
         {ei_flamethrower_fuels,"on_built_entity","event","flame"},
         {ei_water_turret,"on_built_entity","event","water"},
         {ei_anisetron,"on_built_entity","event","anisetron"},
@@ -201,7 +201,13 @@ script.on_event(defines.events.on_tick, function(tick_event)
         local radar_name
         for name in pairs(prototypes.entity) do if name:match("^ei%-.-radar%-placement$") then radar_name=name;break end end
         check("radar-prototype",radar_name~=nil)
-        if radar_name then accepted("radar-replacement",build(spawn(radar_name)),radar_name:gsub("%-placement$","")) end
+        if radar_name then
+            local proxy=spawn(radar_name)
+            local position=proxy.position
+            script.raise_script_built{entity=proxy}
+            local radar=surface.find_entity(radar_name:gsub("%-placement$",""),position)
+            check("radar-replacement",not proxy.valid and valid(radar) and remote.call("parallax-radar","get_settings",script.mod_name,radar))
+        end
         local flame=spawn("entity-ghost",{inner_name="ei-flamethrower-turret-heavy-oil",tags={qc="ghost"}})
         local flame_event=build(flame)
         accepted("flamethrower-ghost",flame_event,"entity-ghost")

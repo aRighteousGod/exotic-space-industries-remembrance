@@ -65,7 +65,7 @@ local ei_water_turret = require("scripts/control/water-turret")
 local ei_planet_enemies = require("scripts/control/planet-enemies")
 local ei_map_settings = require("scripts/control/map-settings")
 local ei_sweeping_radar = require("scripts/control/sweeping-radar")
-local ei_sweeping_radar_gui = require("scripts/control/sweeping-radar-gui")
+
 
 
 ei_victory = require("scripts/control/victory-disabler")
@@ -598,7 +598,7 @@ local function flush_scripted_research_burst_entry(state, entry, current_tick, f
     ei_flamethrower_fuels.sync_force(force)
     ei_singularity_lance.on_scripted_research_burst(force, current_tick)
     ei_anisetron.on_scripted_research_burst(force, current_tick)
-    ei_sweeping_radar.on_scripted_research_burst(force, current_tick)
+
     ei_informatron_messager.on_scripted_research_burst(force)
     local em_train_buffs_changed = em_trains.on_scripted_research_burst(force,current_tick) == true
     if em_train_buffs_changed
@@ -864,7 +864,7 @@ end)
 script.on_event(defines.events.on_forces_merged, function(e)
     ei_alerts.on_forces_merged(e)
     ei_admin_tools.on_forces_merged(e)
-    ei_sweeping_radar.on_forces_merged(e)
+
     ei_water_turret.on_forces_merged(e)
     ei_singularity_lance.on_forces_merged(e)
     ei_anisetron.on_forces_merged(e)
@@ -872,7 +872,7 @@ script.on_event(defines.events.on_forces_merged, function(e)
     ei_spider_vehicles.on_forces_merged(e)
 end)
 script.on_event(defines.events.on_research_reversed, function(e)
-    ei_sweeping_radar.on_research_finished(e)
+
     ei_singularity_lance.on_research_finished(e)
     ei_anisetron.on_research_finished(e)
     ei_flamethrower_fuels.sync_force(e.research.force)
@@ -882,7 +882,7 @@ end)
 script.on_event(defines.events.on_player_setup_blueprint, function(e)
     ei_combustion_turbine.on_blueprint(e)
     orbital_logistics.on_blueprint(e)
-    ei_sweeping_radar.on_blueprint(e)
+
     ei_induction_matrix.on_blueprint(e)
     -- Read the engine mapping before another subsystem rewrites blueprint entities.
     ei_water_turret.on_blueprint(e)
@@ -890,7 +890,7 @@ script.on_event(defines.events.on_player_setup_blueprint, function(e)
 end)
 script.on_event(defines.events.on_force_created, function(e)
     gate_estimator.on_force_created(e)
-    ei_sweeping_radar.on_force_changed(e)
+
     ei_singularity_lance.on_force_reset(e)
     ei_anisetron.on_force_reset(e)
     ei_flamethrower_fuels.sync_force(e.force)
@@ -899,7 +899,7 @@ end)
 script.on_event(defines.events.script_raised_teleported, function(e)
     ei_factory_passage.on_teleported(e)
     ei_terrain_evolution.on_teleported(e)
-    ei_sweeping_radar.on_teleported(e)
+
     ei_water_turret.on_teleported(e)
     ei_anisetron.on_teleported(e)
     ei_beacon_overload.on_script_raised_teleported(e)
@@ -985,22 +985,15 @@ end
 script.on_event({defines.events.on_force_reset, defines.events.on_technology_effects_reset}, function(event)
     ei_singularity_lance.on_force_reset(event)
     ei_anisetron.on_force_reset(event)
-    ei_sweeping_radar.on_force_changed(event)
+
 end)
 script.on_event({defines.events.on_force_friends_changed, defines.events.on_force_cease_fire_changed}, function(event)
     ei_singularity_lance.on_diplomacy_changed(event)
     ei_anisetron.on_diplomacy_changed(event)
-    ei_sweeping_radar.on_force_changed(event)
+
 end)
-script.on_event(defines.events.on_pre_build, ei_sweeping_radar.on_pre_build)
-script.on_event(defines.events.on_marked_for_upgrade,function(event)
-    if ei_admin_tools.on_area_order(event) then return end
-    ei_sweeping_radar.on_marked_for_upgrade(event)
-end)
-script.on_event(defines.events.on_cancelled_upgrade,function(event)
-    if ei_admin_tools.on_area_order(event) then return end
-    ei_sweeping_radar.on_cancelled_upgrade(event)
-end)
+
+script.on_event({defines.events.on_marked_for_upgrade,defines.events.on_cancelled_upgrade},ei_admin_tools.on_area_order)
 script.on_event({defines.events.on_marked_for_deconstruction,defines.events.on_cancelled_deconstruction},ei_admin_tools.on_area_order)
 script.on_event(defines.events.on_player_flipped_entity,function(e)
     ei_admin_tools.on_entity_interaction(e)
@@ -1010,7 +1003,7 @@ script.on_event(defines.events.on_blueprint_settings_pasted,function(event)
     ei_factory_passage.on_changed(event)
     orbital_logistics.on_blueprint_settings_pasted(event)
 end)
-script.on_event("ei-sweeping-radar-open", ei_sweeping_radar_gui.on_open_input)
+
 
 script.on_event(defines.events.on_entity_damaged, function(event)
     -- Engine filters exclude unrelated hits before Lua dispatch. Electric hits
@@ -1162,7 +1155,7 @@ script.on_event(defines.events.on_entity_settings_pasted, function(e)
     ei_factory_passage.on_changed(e)
     ei_admin_tools.on_entity_interaction(e)
     ei_induction_matrix.on_entity_settings_pasted(e)
-    ei_sweeping_radar.on_settings_pasted(e)
+
     ei_water_turret.on_settings_pasted(e)
     -- Scanner cache invalidation also needs to notice settings pastes onto platform hubs.
     ei_fusion_reactor.on_entity_settings_pasted(e)
@@ -1205,7 +1198,7 @@ script.on_event(defines.events.on_object_destroyed, function(e)
     ei_terrain_evolution.on_object_destroyed(e)
     ei_admin_tools.on_object_destroyed(e)
     ei_lib.camera_window.on_object_destroyed(e)
-    ei_sweeping_radar.on_object_destroyed(e)
+
     ei_singularity_lance.on_object_destroyed(e)
     ei_anisetron.on_object_destroyed(e)
     ei_flamethrower_fuels.on_object_destroyed(e)
@@ -1245,7 +1238,7 @@ script.on_event(defines.events.on_research_finished, function(e)
     end
 
     ei_tech_scaling.on_research_finished(e)
-    ei_sweeping_radar.on_research_finished(e)
+
     ei_flamethrower_fuels.sync_force(e.research.force)
     ei_spider_vehicles.on_research_finished(e)
     ei_teslas_legacy.on_research_finished(e)
@@ -1328,13 +1321,7 @@ script.on_event(defines.events.on_gui_opened, function(event)
     local entity = get_valid_gui_entity(event, player, true)
     local name = entity and entity.name or nil
 
-    -- Existing sessions still receive unrelated opens to clear stale panels and
-    -- cancel delayed radar opens before they can take focus back.
-    if name == "ei-sweeping-radar" or name == "ei-phased-array-radar"
-        or ei_sweeping_radar_gui.has_open_gui_session(event.player_index)
-    then
-        ei_sweeping_radar_gui.on_gui_opened(event)
-    end
+
     if name == "ei-water-turret" or ei_water_turret.has_open_gui_session(event.player_index) then
         ei_water_turret.on_gui_opened(event)
     end
@@ -1397,9 +1384,7 @@ script.on_event(defines.events.on_gui_closed, function(event)
     local name = entity and entity.name or nil
     local element_name = element and element.name or nil
 
-    if element_name == "ei_sweeping_radar_gui" then
-        ei_sweeping_radar_gui.on_gui_closed(event)
-    end
+
     if name == "ei-water-turret" or element_name == "ei-water-turret-console"
         or ei_water_turret.has_open_gui_session(event.player_index)
     then
@@ -1469,9 +1454,7 @@ script.on_event(defines.events.on_gui_click, function(event)
     local parent_gui = element.tags and element.tags.parent_gui
     if not parent_gui then return end
 
-    if parent_gui == "ei_sweeping_radar_gui" then
-        ei_sweeping_radar_gui.on_event(event)
-    elseif parent_gui == "ei-neutron-collector-console" then
+    if parent_gui == "ei-neutron-collector-console" then
         ei_neutron_collector.on_gui_click(event)
     elseif parent_gui == "ei-fusion-reactor-console" then
         ei_fusion_reactor.on_gui_click(event)
@@ -1577,9 +1560,7 @@ script.on_event(defines.events.on_gui_selection_state_changed, function(event)
     local parent_gui = element.tags and element.tags.parent_gui
     if not parent_gui then return end
 
-    if parent_gui == "ei_sweeping_radar_gui" then
-        ei_sweeping_radar_gui.on_event(event)
-    elseif parent_gui == "ei-water-turret-console" then
+    if parent_gui == "ei-water-turret-console" then
         ei_water_turret.on_gui_changed(event)
     elseif parent_gui == "ei-spider-weapon-console" then
         ei_spider_vehicles.on_gui_changed(event)
@@ -2163,10 +2144,7 @@ function updater(event)
     if ei_lib.camera_window.has_tick_work(event.tick) then ei_lib.camera_window.updater(event.tick) end
     if gate_estimator.has_tick_work() then gate_estimator.updater(event) end
     if ei_sweeping_radar.has_tick_work() then
-        ei_sweeping_radar.updater(event)
-    end
-    if ei_sweeping_radar_gui.has_tick_work() then
-        ei_sweeping_radar_gui.updater(event)
+        ei_sweeping_radar.updater(event,ei_maxEntityUpdates)
     end
     if ei_water_turret.has_tick_work(event) then
         ei_water_turret.updater(event)
@@ -2295,7 +2273,7 @@ function on_cloned_entity(event)
     ei_terrain_evolution.on_entity_built(event)
 
     -- Helper clones must be removed even during spider replacement transactions.
-    ei_sweeping_radar.on_built_entity(event)
+
     ei_flamethrower_fuels.on_built_entity(event)
     ei_water_turret.on_built_entity(event)
     ei_anisetron.on_built_entity(event)
@@ -2387,7 +2365,7 @@ function on_built_entity(event)
     ei_terrain_evolution.on_entity_built(event)
     ei_admin_tools.on_built_entity(event)
 
-    ei_sweeping_radar.on_built_entity(event)
+
     ei_flamethrower_fuels.on_built_entity(event)
     ei_water_turret.on_built_entity(event)
     ei_anisetron.on_built_entity(event)
@@ -2474,7 +2452,7 @@ function on_destroyed_entity(e)
 
     ei_factory_passage.on_removed(e.entity,e)
     ei_terrain_evolution.on_entity_removed(e)
-    ei_sweeping_radar.on_destroyed_entity(e)
+
     ei_flamethrower_fuels.on_destroyed_entity(e)
     ei_water_turret.on_destroyed_entity(e)
 

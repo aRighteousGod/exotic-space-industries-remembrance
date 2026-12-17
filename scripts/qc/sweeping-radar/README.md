@@ -1,5 +1,7 @@
 # Sweeping radar implementation and verification
 
+The following fixture and receipts describe the historical ESIR 2.0 implementation. Current integration uses `qc-targeted -Suite parallax-radar`. The companion repository owns packaged standalone, mixed-consumer and populated-save tests.
+
 Target: Factorio 2.0.77, ESIR 1.3.40. This helper is an isolated QC mod. Its remote
 bridge and optional LuaProfiler probes are appended only to staged copies; they
 are never registered by the shipping mod.

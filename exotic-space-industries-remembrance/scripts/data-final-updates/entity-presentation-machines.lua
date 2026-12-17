@@ -12,7 +12,7 @@
 
 -- blueprint: .codex/esir/blueprints/entity-presentation.md#contract
 
-local radar_config = require("lib/sweeping-radar-config")
+local radar_config = require("__parallax-radar__.lib.fleet").resolve(data.raw["mod-data"]["parallax-fleet-exotic-space-industries-remembrance"].data,false)
 
 local NORTH = 0
 local EAST = 4
@@ -1014,8 +1014,7 @@ supply.electric_buffer_size=1000000000
     end
 
     -- blueprint-ref: .codex/esir/blueprints/entity-presentation.md#scenes
-    -- Radar bodies are deliberately empty: the native visual helper supplies
-    -- their authored body/shadow/glow without loading gameplay scripts.
+    -- Script-managed chassis use their frame helper in the simulation.
     for _, name in ipairs(radar_config.names) do
         local art = radar_config.art[name]
         local page = math.floor(art.north / radar_config.art_page_frames) + 1
@@ -1026,7 +1025,7 @@ supply.electric_buffer_size=1000000000
             camera_zoom = 1.15,
             direction = NORTH,
             init_update_count = 30,
-            post_init = string.format([[
+            post_init = radar_config.by_name[name].runtime and string.format([[
                 local visual = surface.create_entity{name = %q, position = main_entity.position, force = "player"}
                 visual.graphics_variation = %d
                 visual.destructible = false

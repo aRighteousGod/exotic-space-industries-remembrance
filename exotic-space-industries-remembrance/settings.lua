@@ -1,3 +1,5 @@
+require("__parallax-radar__.lib.settings").disable_standalone()
+
 -- settings for Exotic Industries
 -- Settings does not preload the native prototype-copy helper.
 require("__core__/lualib/util")

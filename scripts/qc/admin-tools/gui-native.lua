@@ -1,6 +1,6 @@
 -- Ignored staging bridge: one real saved connected player; native GUI identities.
 do
-    local geometry=require("lib/sweeping-radar-geometry")
+
     local checks, player, started, q = {}, nil, false, nil
     local previous=script.get_event_handler(defines.events.on_tick)
     local function check(name,ok,detail) checks[#checks+1]={name=name,ok=not not ok,detail=detail} end
@@ -142,20 +142,12 @@ do
             if not q then write();return end
             run_tests()
         elseif q and event.tick==q.start+2 then
-            test("radar screen survives due refresh and coverage handles",function()
-                local frame=assert(root("ei_sweeping_radar_gui"));local record=assert(ei_sweeping_radar.get_record(q.entities.radar))
-                local viewer=storage.ei.sweeping_radar.gui.viewers[player.index]
-                record.geometry=geometry.new({mode=1,radius=2,near=0,start=0,stop=0,bearing=0},record.entity.position)
-                record.pass_observations=1;record.heading=90
-                ei_sweeping_radar_gui._qc_overlay(player,viewer,record)
-                local coverage=viewer.renders[1];local beam=viewer.beam_renders[1]
-                ei_sweeping_radar_gui._qc_overlay(player,viewer,record)
-                assert(coverage.valid and viewer.renders[1]==coverage and viewer.beam_renders[1]==beam,"unchanged overlays replaced")
-                record.heading=180;ei_sweeping_radar_gui._qc_overlay(player,viewer,record)
-                return frame.valid and coverage.valid and viewer.renders[1]==coverage and not beam.valid
+            test("radar native screen survives due refresh",function()
+                local frame=assert(root("ei_sweeping_radar_gui"))
+                return frame.valid and remote.call("parallax-radar","get_settings",script.mod_name,q.entities.radar)~=nil
             end)
             player.opened=nil
-            test("radar closed has no tick work",function() return not ei_sweeping_radar_gui.has_tick_work() end)
+            test("radar native screen closed",function() return root("ei_sweeping_radar_gui")==nil end)
             test("closed black-hole GUI does no snapshot queries",function()
                 ei_black_hole.close_gui(player)
                 local original=ei_black_hole.get_data;local calls=0

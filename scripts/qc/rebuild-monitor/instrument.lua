@@ -88,7 +88,7 @@ local function rebuild_qc_native_finish(tick)
     local gaia=game.planets.gaia.surface
     rebuild_qc_check("Gaia native reforge completed",gaia and gaia.valid and gaia.index~=fixture.gaia_index and storage.ei.reforge_gaia==nil)
 end
-local rq_radar_config=require("lib/sweeping-radar-config")
+local rq_radar_config=require("__parallax-radar__.lib.config")
 local rq_spiders=require("lib/spider-vehicles")
 local rq_restrictions=require("scripts/control/admin/restrictions")
 local function rq_active(owner,operation,tick)
@@ -140,8 +140,8 @@ local function populated_start(tick)
     f.radar_powered=create("ei-sweeping-radar",40,-70);f.radar_dry=create("ei-sweeping-radar",80,-70)
     local preferences=rq_radar_config.defaults()
     for _,mode in pairs(preferences.modes) do mode.radius=16;mode.near=0 end
-    ei_sweeping_radar.set_settings(assert(ei_sweeping_radar.get_record(f.radar_powered)),preferences,tick)
-    ei_sweeping_radar.set_settings(assert(ei_sweeping_radar.get_record(f.radar_dry)),preferences,tick)
+    remote.call("parallax-radar","set_settings",script.mod_name,f.radar_powered,preferences)
+    remote.call("parallax-radar","set_settings",script.mod_name,f.radar_dry,preferences)
     ei_sweeping_radar.repair_runtime_state("rebuild-qc",tick)
     local radar=rq_active("sweeping-radar","reconstruction",tick)
     rebuild_qc_check("native radar cohort admitted",radar and radar.total==2)
@@ -150,13 +150,13 @@ local function populated_start(tick)
     f.ready=true
 end
 local rq_radar_updater=ei_sweeping_radar.updater
-ei_sweeping_radar.updater=function(event)
+ei_sweeping_radar.updater=function(event,allowance)
     local f=storage.rebuild_qc_populated
     if f and f.ready and f.radar_powered and f.radar_powered.valid then
-        local record=ei_sweeping_radar.get_record(f.radar_powered)
-        if record and record.power and record.power.valid then record.power.energy=record.power.electric_buffer_size end
+        local power=f.radar_powered.surface.find_entity(f.radar_powered.name.."-power",f.radar_powered.position)
+        if power then power.energy=power.electric_buffer_size end
     end
-    rq_radar_updater(event)
+    rq_radar_updater(event,allowance)
     if f and f.ready then
         local row=rq_active("sweeping-radar","reconstruction",event.tick)
         if row and row.state=="running" and row.eta_blocked then f.radar_mixed_seen=true;if row.eta_ticks~=nil then f.radar_bad_eta=true end end
@@ -198,6 +198,7 @@ local function populated_finish(tick)
     local radar=rq_active("sweeping-radar","reconstruction",tick)
     rebuild_qc_check("radar completed member and dormant remainder",f.radar_waiting_seen and radar and radar.state=="waiting" and radar.completed==1 and radar.total==2)
     f.radar_dry.destroy{raise_destroy=true}
+    ei_sweeping_radar.updater({tick=tick},ei_maxEntityUpdates)
     rebuild_qc_check("last blocked radar removal retires cohort",rq_active("sweeping-radar","reconstruction",tick)==nil)
     local done=rq_finished("sweeping-radar","reconstruction",tick)
     rebuild_qc_check("radar ordinary late build never extends completed cohort",done and done.total==2 and done.completed==2 and f.radar_late.valid)

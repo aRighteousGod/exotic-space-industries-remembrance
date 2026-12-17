@@ -62,7 +62,7 @@ do
     end
     for _, entry in ipairs({
         {ei_tech_scaling, "tech"}, {ei_teslas_legacy, "tesla", 3}, {ei_spider_vehicles, "spider"},
-        {ei_singularity_lance, "lance", 2}, {ei_sweeping_radar, "radar", 2},
+        {ei_singularity_lance, "lance", 2},
         {ei_informatron_messager, "informatron"}, {em_trains, "em"},
         {ei_nauvis_pressure_grace, "pressure", 2}, {ei_emerald_apocalypse_hover_tank, "emerald", 2},
     }) do
@@ -112,8 +112,8 @@ do
         return result, count, index
     end
     local scripted_order = {"tech-scripted", "tesla-scripted", "spider-scripted", "flamethrower",
-        "lance-scripted", "radar-scripted", "informatron-scripted", "em-scripted", "pressure-scripted", "emerald-scripted"}
-    local normal_order = {"tech-normal", "radar-normal", "flamethrower", "spider-normal",
+        "lance-scripted", "informatron-scripted", "em-scripted", "pressure-scripted", "emerald-scripted"}
+    local normal_order = {"tech-normal", "flamethrower", "spider-normal",
         "tesla-normal", "lance-normal", "informatron-normal", "em-normal", "pressure-normal", "emerald-normal"}
     local function validate(rows, is_scripted, label)
         local core = {}
