@@ -46,9 +46,11 @@
 
 ## Assets, Locale, And Content
 - For generated or imported assets, prefer the repo-local asset pipeline skills and Factorio preset conventions before inventing ad hoc render/export steps.
+- Use Regular Final for renders by default. Use Ultra when the user explicitly requests it. This standing choice covers new batches and retries.
 - Treat `exotic-space-industries-remembrance*/graphics/` as the shipping surface for approved assets, not scratch staging.
   The main gameplay pack's former `graphics/` contents live in Graphics 6; keep its root `thumbnail.png` for Mod Portal metadata and use `ei_graphics_6_path` for relocated assets.
   Its former `sounds/` contents also live in Graphics 6; use `ei_sounds_6_path`, derived from `ei_graphics_6_path`, for those sounds.
+  Arrival ritual atlases and positional cues belong in Graphics 8. Use `ei_graphics_8_path` and `ei_sounds_8_path`.
 - For runtime-tinted force/player color overlays, keep tint masks as separate neutral layers and wire them with Factorio-supported mask/tint fields. Route official tint questions through `factorio-lua-docs`.
 - For recipe icon readability, subgroup/order drift, Factoriopedia visibility, player-crafting visibility, or recipe signal cleanup, use `esir-recipe-icon-style`.
 - English locale anchors keys and gameplay meaning. For wording, terminology, names, register, and sentence structure, prefer accepted native-speaker edits in the target locale over fresh translations or mechanical English calques.

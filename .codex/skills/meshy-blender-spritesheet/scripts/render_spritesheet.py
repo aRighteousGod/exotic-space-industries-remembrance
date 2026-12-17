@@ -12,7 +12,12 @@ import json
 import math
 import os
 import sys
+import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_resources import add_resource_arguments, configure_render_resources
+from render_quality import add_quality_arguments, resolve_quality, configure_quality, pack_display_frames, render_still
 
 import bpy
 from mathutils import Vector
@@ -41,7 +46,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ortho-scale", type=float, help="Override orthographic camera scale.")
     parser.add_argument("--resolution-scale", type=int, default=100, help="Blender render resolution percentage.")
     parser.add_argument("--engine", choices=["eevee", "cycles"], default="eevee")
-    parser.add_argument("--samples", type=int, default=64)
+    add_quality_arguments(parser)
+    add_resource_arguments(parser)
     parser.add_argument("--exposure", type=float, default=0.0, help="Render exposure adjustment for dark imported materials.")
     parser.add_argument("--gamma", type=float, default=1.0, help="Render gamma adjustment.")
     parser.add_argument("--world-strength", type=float, default=0.025, help="Neutral world color strength used as ambient lift.")
@@ -72,8 +78,6 @@ def parse_args() -> argparse.Namespace:
             args.columns = 8
         if not seen("--engine"):
             args.engine = "cycles"
-        if not seen("--samples"):
-            args.samples = 256
         if not seen("--elevation"):
             args.elevation = 45.0
         if not seen("--yaw-offset"):
@@ -89,6 +93,14 @@ def parse_args() -> argparse.Namespace:
         parser.error("--auto-ortho-step must be greater than 1.")
     if args.auto_ortho_max <= 0:
         parser.error("--auto-ortho-max must be greater than 0.")
+    try:
+        options = vars(args).copy()
+        if args.quality and not any(p == "--engine" or p.startswith("--engine=") for p in argv):
+            args.engine = options["engine"] = "cycles"
+        args.quality_settings = resolve_quality(options, legacy_samples=256 if args.factorio_preset_defaults else 64)
+        args.samples = args.quality_settings["settings"]["samples"]
+    except ValueError as exc:
+        parser.error(str(exc))
     return args
 
 
@@ -182,8 +194,14 @@ def setup_render(args: argparse.Namespace) -> None:
         scene.cycles.samples = args.samples
         scene.cycles.use_denoising = True
     else:
-        scene.render.engine = "BLENDER_EEVEE_NEXT"
+        try:
+            scene.render.engine = "BLENDER_EEVEE"
+        except TypeError:
+            scene.render.engine = "BLENDER_EEVEE_NEXT"
         scene.eevee.taa_render_samples = args.samples
+    args.render_resources = configure_render_resources(args, scene)
+    size = max(1, args.frame_size * args.resolution_scale // 100)
+    args.render_quality = configure_quality(args, scene, size, size)
 
 
 def setup_lighting(args: argparse.Namespace) -> None:
@@ -242,41 +260,13 @@ def render_frames(args: argparse.Namespace, camera: bpy.types.Object, center: Ve
         bpy.context.view_layer.update()
         frame_path = frames_dir / f"frame_{idx:03d}.png"
         bpy.context.scene.render.filepath = str(frame_path)
-        bpy.ops.render.render(write_still=True)
+        render_still(args, frame_path)
         paths.append(frame_path)
     return paths
 
 
 def pack_sheet(frame_paths: list[Path], output_sheet: Path, columns: int, padding: int) -> tuple[int, int]:
-    first = bpy.data.images.load(str(frame_paths[0]), check_existing=False)
-    tile_w, tile_h = first.size
-    bpy.data.images.remove(first)
-
-    rows = math.ceil(len(frame_paths) / columns)
-    sheet_w = columns * tile_w + max(columns - 1, 0) * padding
-    sheet_h = rows * tile_h + max(rows - 1, 0) * padding
-    pixels = [0.0] * (sheet_w * sheet_h * 4)
-
-    for idx, frame_path in enumerate(frame_paths):
-        image = bpy.data.images.load(str(frame_path), check_existing=False)
-        rgba = list(image.pixels)
-        col = idx % columns
-        row = rows - 1 - (idx // columns)
-        x0 = col * (tile_w + padding)
-        y0 = row * (tile_h + padding)
-        for y in range(tile_h):
-            for x in range(tile_w):
-                src = (y * tile_w + x) * 4
-                dst = ((y0 + y) * sheet_w + (x0 + x)) * 4
-                pixels[dst : dst + 4] = rgba[src : src + 4]
-        bpy.data.images.remove(image)
-
-    sheet = bpy.data.images.new("spritesheet", width=sheet_w, height=sheet_h, alpha=True)
-    sheet.pixels = pixels
-    output_sheet.parent.mkdir(parents=True, exist_ok=True)
-    sheet.save_render(str(output_sheet))
-    bpy.data.images.remove(sheet)
-    return sheet_w, sheet_h
+    return pack_display_frames(frame_paths, output_sheet, columns, math.ceil(len(frame_paths) / columns), padding)
 
 
 def alpha_bounds_for_frame(frame_path: Path, alpha_threshold: float = 0.03) -> dict[str, object]:
@@ -381,6 +371,9 @@ def write_manifest(
         "ortho_scale": ortho_scale,
         "engine": args.engine,
         "samples": args.samples,
+        "render_resources": args.render_resources,
+        "render_quality": args.render_quality,
+        "render_seconds": args.render_seconds,
         "exposure": args.exposure,
         "gamma": args.gamma,
         "world_strength": args.world_strength,
@@ -453,6 +446,7 @@ def main() -> None:
     setup_render(args)
     setup_lighting(args)
     camera = setup_camera(center, radius, args)
+    render_started = time.perf_counter()
     frame_paths, alpha_bounds, warnings, auto_ortho_attempts, final_ortho_scale = render_with_optional_auto_ortho(
         args,
         camera,
@@ -460,6 +454,7 @@ def main() -> None:
         radius,
         frames_dir,
     )
+    args.render_seconds = time.perf_counter() - render_started
     sheet_size = pack_sheet(frame_paths, output_sheet, columns, args.padding)
     write_manifest(manifest, args, frame_paths, sheet_size, alpha_bounds, warnings, final_ortho_scale, auto_ortho_attempts)
     if warnings and args.fail_alpha_margin:

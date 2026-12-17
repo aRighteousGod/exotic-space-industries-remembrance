@@ -31,6 +31,7 @@ Keep the child model in the template's local orientation. For the GLBs used in t
 
 - Normal frame `0` and frame `64` should match Susanne's green-front convention from `susanne_0.0.1.zip`.
 - Inspect quick contact sheets for frame `0`, `64`, and slope bank boundaries before committing to a full 416-frame render.
+- For a turntable or captured train-motion review, open the ordered turntable frames or gameplay clip in [Open RV](../esir-asset-pipeline/references/native-motion-review.md#open-the-review-in-open-rv). Keep slope-bank and atlas orientation checks on the contact sheets.
 
 ## Spritter Packing
 

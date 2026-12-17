@@ -14,8 +14,14 @@ import math
 import os
 import re
 import sys
+import time
+import shutil
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_resources import add_resource_arguments, configure_render_resources
+from render_quality import add_quality_arguments, resolve_quality, configure_quality, pack_display_frames
 
 try:
     import bpy
@@ -90,21 +96,20 @@ def parse_args() -> argparse.Namespace:
 
     parser = argparse.ArgumentParser(description="Render through factorioRenderingPreset_v4.blend.")
     parser.add_argument("--preset-blend", required=True, help="Path to factorioRenderingPreset_v4.blend.")
-    parser.add_argument("--input", help="GLB, GLTF, OBJ, or FBX model path.")
+    parser.add_argument("--input", help="GLB, GLTF, OBJ, FBX, or verified frozen BLEND model path.")
     parser.add_argument("--test-cube", action="store_true", help="Create a simple cube instead of importing a model.")
     parser.add_argument("--base-dir", help="Resolve relative paths from this directory.")
     parser.add_argument("--asset-name", required=True, help="Asset/render name used in manifests; main-pack graphics should omit leading ei-.")
     parser.add_argument("--output-dir", required=True, help="Render output root, usually output/meshy/<asset>/Render.")
     parser.add_argument("--manifest", help="Manifest path. Defaults to <output-dir>/factorio-preset-render-manifest.json.")
     parser.add_argument("--passes", default=DEFAULT_PASSES, help="Comma-separated preset passes to render.")
-    parser.add_argument("--quality", choices=["smoke", "final"], default="smoke", help="Smoke is low-sample; final uses preset-style samples.")
-    parser.add_argument("--samples", type=int, help="Override Cycles samples.")
-    parser.add_argument("--cycles-compute-device", choices=["auto", "cpu", "cuda", "optix", "hip", "oneapi"], default="auto", help="Cycles compute device. Auto prefers GPU devices when available.")
-    parser.add_argument("--cycles-include-cpu", action="store_true", help="Allow the CPU to render alongside the selected GPU device.")
+    add_quality_arguments(parser, default="smoke")
+    parser.add_argument("--fps", type=int, help="Optional source FPS override; otherwise retain the preset value.")
+    parser.add_argument("--fps-base", type=float, help="Optional source FPS base override.")
+    parser.add_argument("--unit-scale", type=float, help="Optional source scene unit scale override.")
+    add_resource_arguments(parser)
     parser.add_argument("--persistent-data", dest="persistent_data", action="store_true", default=True, help="Keep render data resident between frames. Uses more RAM but speeds animation renders.")
     parser.add_argument("--no-persistent-data", dest="persistent_data", action="store_false", help="Disable persistent render data.")
-    parser.add_argument("--denoise", dest="use_denoising", action="store_true", default=True, help="Enable Cycles denoising.")
-    parser.add_argument("--no-denoise", dest="use_denoising", action="store_false", help="Disable Cycles denoising to reduce CPU post-processing.")
     parser.add_argument("--frames", type=int, default=64, help="Total Blender frame range end.")
     parser.add_argument("--directions", type=int, default=4, help="Preset direction count.")
     parser.add_argument("--animation-frames", type=int, default=16, help="Animation frames per direction.")
@@ -168,6 +173,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--fail-alpha-risk", action="store_true", help="Exit non-zero if material alpha risks are found.")
     parser.add_argument("--save-blend", help="Optional .blend output after configuration.")
     args = parser.parse_args(argv)
+    try:
+        args.quality_settings = resolve_quality(args)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     if not SAFE_NAME.match(args.asset_name):
         parser.error("--asset-name must contain only letters, numbers, underscores, or dashes.")
@@ -193,6 +202,8 @@ def parse_args() -> argparse.Namespace:
             parser.error("--rolling-stock-sloped requires --frames to equal --directions * --slope-samples.")
     if args.frames < 1 or args.directions < 1 or args.animation_frames < 1:
         parser.error("--frames, --directions, and --animation-frames must be positive.")
+    if any(value is not None and (not math.isfinite(value) or value <= 0) for value in (args.fps,args.fps_base,args.unit_scale)):
+        parser.error("--fps, --fps-base and --unit-scale must be positive finite values.")
     if args.rotation_denominator is not None and args.rotation_denominator <= 0:
         parser.error("--rotation-denominator must be positive.")
     if args.rolling_stock_ramp_yaw_pairs and not args.rolling_stock_sloped:
@@ -320,13 +331,17 @@ def set_file_output_path(node: Any, folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     if hasattr(node, "base_path"):
         node.base_path = str(folder)
-    elif hasattr(node, "file_name"):
-        legacy_base = Path.cwd() / "Render" / folder.name
-        node.file_name = os.path.relpath(folder, legacy_base) + os.sep
+    elif hasattr(node, "directory"):
+        # Blender 5 separates the directory from the filename. A relative
+        # filename cannot redirect a C: preset to managed scratch on D:.
+        node.directory = str(folder)
+        node.file_name = ""
+    else:
+        raise ValueError("Unsupported compositor file-output directory API")
 
 
 def file_output_path(node: Any) -> str:
-    return str(getattr(node, "base_path", getattr(node, "file_name", "")))
+    return str(getattr(node, "base_path", getattr(node, "directory", "")))
 
 
 def file_output_slots(node: Any) -> list[str]:
@@ -339,70 +354,6 @@ def file_output_slots(node: Any) -> list[str]:
     return []
 
 
-def configure_cycles_device(args: argparse.Namespace, scn: bpy.types.Scene) -> dict[str, Any]:
-    report: dict[str, Any] = {
-        "requested": args.cycles_compute_device,
-        "include_cpu": bool(args.cycles_include_cpu),
-        "selected": "CPU",
-        "scene_device": "CPU",
-        "devices": [],
-        "warnings": [],
-    }
-
-    if args.cycles_compute_device == "cpu":
-        scn.cycles.device = "CPU"
-        return report
-
-    prefs = bpy.context.preferences.addons.get("cycles")
-    if not prefs:
-        report["warnings"].append("Cycles preferences were not available; using CPU.")
-        scn.cycles.device = "CPU"
-        return report
-
-    cycles_prefs = prefs.preferences
-    try:
-        cycles_prefs.refresh_devices()
-        device_types = [row[0] for row in cycles_prefs.get_device_types(bpy.context)]
-    except Exception as exc:
-        report["warnings"].append(f"Could not refresh Cycles devices: {exc}")
-        device_types = []
-
-    available = [(dev.name, dev.type) for dev in cycles_prefs.devices]
-    report["available_types"] = device_types
-    report["available_devices"] = [{"name": name, "type": dev_type} for name, dev_type in available]
-
-    if args.cycles_compute_device == "auto":
-        candidates = ["OPTIX", "CUDA", "HIP", "ONEAPI"]
-    else:
-        candidates = [args.cycles_compute_device.upper()]
-
-    selected = None
-    for candidate in candidates:
-        if candidate in device_types and any(dev_type == candidate for _, dev_type in available):
-            selected = candidate
-            break
-
-    if not selected:
-        report["warnings"].append("No requested GPU Cycles device was available; using CPU.")
-        scn.cycles.device = "CPU"
-        return report
-
-    try:
-        cycles_prefs.compute_device_type = selected
-        cycles_prefs.refresh_devices()
-    except Exception as exc:
-        report["warnings"].append(f"Could not select Cycles {selected}: {exc}")
-        scn.cycles.device = "CPU"
-        return report
-
-    for dev in cycles_prefs.devices:
-        dev.use = dev.type == selected or (args.cycles_include_cpu and dev.type == "CPU")
-
-    scn.cycles.device = "GPU"
-    report["selected"] = selected
-    report["scene_device"] = scn.cycles.device
-    report["devices"] = [{"name": dev.name, "type": dev.type, "use": bool(dev.use)} for dev in cycles_prefs.devices]
-    return report
 
 
 def ensure_factorio_props() -> None:
@@ -465,6 +416,14 @@ def import_model(path: Path) -> list[bpy.types.Object]:
         bpy.ops.wm.obj_import(filepath=str(path))
     elif suffix == ".fbx":
         bpy.ops.import_scene.fbx(filepath=str(path))
+    elif suffix == ".blend":
+        # Append objects and their animation/material dependencies into the
+        # preset scene. Frozen FLIP sources are verified separately without FLIP.
+        with bpy.data.libraries.load(str(path), link=False) as (available, requested):
+            requested.objects = available.objects
+        for obj in requested.objects:
+            if obj is not None:
+                scene().collection.objects.link(obj)
     else:
         raise SystemExit(f"Unsupported input extension: {suffix}")
     return [obj for obj in bpy.data.objects if obj not in before]
@@ -489,12 +448,30 @@ def mesh_objects(objects: list[bpy.types.Object]) -> list[bpy.types.Object]:
     return [obj for obj in objects if obj.type == "MESH"]
 
 
+def render_geometry(objects: list[bpy.types.Object]) -> list[bpy.types.Object]:
+    """Include native NeXus transfer primitives without converting their appearance."""
+    return [obj for obj in objects if obj.type in {"MESH", "POINTCLOUD", "CURVE", "CURVES", "VOLUME"}]
+
+
+def world_bound_points(obj: bpy.types.Object) -> list[Vector]:
+    if obj.type == "POINTCLOUD":
+        if not obj.data.points:
+            return []
+        low = [min(p.co[i] - p.radius for p in obj.data.points) for i in range(3)]
+        high = [max(p.co[i] + p.radius for p in obj.data.points) for i in range(3)]
+        return [obj.matrix_world @ Vector((x, y, z))
+                for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])]
+    if obj.type == "MESH" and not obj.data.vertices and not obj.modifiers:
+        return []  # Declared empty pose; never use Blender's unavailable-bounds sentinel.
+    return [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+
+
 def bounds_for(objects: list[bpy.types.Object]) -> tuple[Vector, Vector]:
     points = []
     for obj in objects:
-        points.extend(obj.matrix_world @ Vector(corner) for corner in obj.bound_box)
+        points.extend(world_bound_points(obj))
     if not points:
-        raise SystemExit("No mesh objects found for preset render.")
+        raise SystemExit("No nonempty render geometry found for preset framing.")
     mins = Vector((min(p.x for p in points), min(p.y for p in points), min(p.z for p in points)))
     maxs = Vector((max(p.x for p in points), max(p.y for p in points), max(p.z for p in points)))
     return mins, maxs
@@ -506,8 +483,7 @@ def camera_plane_bounds(objects: list[bpy.types.Object], camera: bpy.types.Objec
     points = []
     camera_inverse = camera.matrix_world.inverted()
     for obj in objects:
-        for corner in obj.bound_box:
-            points.append(camera_inverse @ (obj.matrix_world @ Vector(corner)))
+        points.extend(camera_inverse @ corner for corner in world_bound_points(obj))
     if not points:
         return None
     min_x = min(p.x for p in points)
@@ -532,7 +508,7 @@ def vector_list(value: Vector) -> list[float]:
 
 
 def normalize_objects(objects: list[bpy.types.Object], *, target_size: float = 2.0, origin_mode: str = "center") -> dict[str, Any]:
-    meshes = mesh_objects(objects)
+    meshes = render_geometry(objects)
     if not meshes:
         return {"enabled": False, "reason": "no mesh objects"}
     mins, maxs = bounds_for(meshes)
@@ -794,8 +770,7 @@ def place_imported_objects(
         unlink_from_all(obj)
         if obj.type == "LIGHT" and args.lights == "auto":
             link_to_collection(obj, "Lights on")
-            if hasattr(obj.data, "lightgroup"):
-                obj.data.lightgroup = "Lights"
+            obj.lightgroup = "Lights"
         elif obj.type == "LIGHT":
             link_to_collection(obj, "Object")
         else:
@@ -960,6 +935,12 @@ def setup_scene(args: argparse.Namespace, selected_passes: list[str], output_dir
     ensure_factorio_props()
     scn = scene()
     bpy.context.window.scene = scn
+    if args.fps is not None:
+        scn.render.fps = args.fps
+    if args.fps_base is not None:
+        scn.render.fps_base = args.fps_base
+    if args.unit_scale is not None:
+        scn.unit_settings.scale_length = args.unit_scale
     scn["factorio_animationFrames"] = args.animation_frames
     scn["factorio_directions"] = args.directions
     scn["factorio_oScale"] = args.ortho_scale
@@ -976,9 +957,7 @@ def setup_scene(args: argparse.Namespace, selected_passes: list[str], output_dir
     scn.frame_start = 1
     scn.frame_end = args.frames
     scn.render.engine = "CYCLES"
-    scn.cycles.samples = args.samples if args.samples is not None else (256 if args.quality == "final" else 16)
-    scn.cycles.use_denoising = bool(args.use_denoising)
-    cycles_device_report = configure_cycles_device(args, scn)
+    resource_report = configure_render_resources(args, scn)
     if hasattr(scn.render, "use_persistent_data"):
         scn.render.use_persistent_data = bool(args.persistent_data)
     scn.render.film_transparent = True
@@ -1025,11 +1004,17 @@ def setup_scene(args: argparse.Namespace, selected_passes: list[str], output_dir
                     "slots": file_output_slots(node),
                 }
             )
+    quality_report = configure_quality(args, scn, resolution, resolution)
     return {
         "scene": scn.name,
+        "render_quality": quality_report,
+        "fps": scn.render.fps,
+        "fps_base": scn.render.fps_base,
+        "unit_scale": scn.unit_settings.scale_length,
         "resolution": [resolution, resolution],
         "samples": scn.cycles.samples,
-        "cycles_device": cycles_device_report,
+        "cycles_device": resource_report["cycles_device"],
+        "render_resources": resource_report,
         "persistent_data": bool(getattr(scn.render, "use_persistent_data", False)),
         "denoising": bool(scn.cycles.use_denoising),
         "view_settings_adjustments": apply_view_settings_adjustments(args, scn),
@@ -1127,11 +1112,11 @@ def preflight_report(
         if obj.type != "LIGHT" or obj.data.type == "SUN":
             continue
         in_lights_on = any(coll.name == "Lights on" for coll in obj.users_collection)
-        lightgroup = getattr(obj.data, "lightgroup", "")
+        lightgroup = obj.lightgroup
         if in_lights_on and args.require_light_group and lightgroup != args.require_light_group:
             light_issues.append({"name": obj.name, "lightgroup": lightgroup, "required": args.require_light_group})
 
-    meshes = mesh_objects(imported)
+    meshes = render_geometry(imported)
     mins, maxs = bounds_for(meshes)
     size = maxs - mins
     camera_bounds = camera_plane_bounds(meshes, scene().camera)
@@ -1240,29 +1225,8 @@ def pack_frame_paths(frame_paths: list[Path], output_sheet: Path, columns: int, 
 
     for sheet_index in range(math.ceil(len(frame_paths) / frames_per_sheet)):
         current = frame_paths[sheet_index * frames_per_sheet : (sheet_index + 1) * frames_per_sheet]
-        sheet_w = columns * tile_w
-        sheet_h = rows * tile_h
-        pixels = [0.0] * (sheet_w * sheet_h * 4)
-        for idx, frame_path in enumerate(current):
-            image = bpy.data.images.load(str(frame_path), check_existing=False)
-            if tuple(image.size) != (tile_w, tile_h):
-                raise ValueError(f"Frame size mismatch: {frame_path} is {image.size}, expected {(tile_w, tile_h)}")
-            rgba = list(image.pixels)
-            col = idx % columns
-            row = rows - 1 - (idx // columns)
-            x0 = col * tile_w
-            y0 = row * tile_h
-            for y in range(tile_h):
-                for x in range(tile_w):
-                    src = (y * tile_w + x) * 4
-                    dst = ((y0 + y) * sheet_w + (x0 + x)) * 4
-                    pixels[dst : dst + 4] = rgba[src : src + 4]
-            bpy.data.images.remove(image)
         target = output_sheet if sheet_index == 0 else output_sheet.with_name(f"{output_sheet.stem}_{sheet_index}{output_sheet.suffix}")
-        sheet = bpy.data.images.new(target.stem, width=sheet_w, height=sheet_h, alpha=True)
-        sheet.pixels = pixels
-        sheet.save_render(str(target))
-        bpy.data.images.remove(sheet)
+        pack_display_frames(current, target, columns, rows)
         sheet_records.append(str(target))
     return {"tile_size": [tile_w, tile_h], "sheets": sheet_records}
 
@@ -1272,7 +1236,7 @@ def copy_first_frame(frame_paths: list[Path], output_sheet: Path) -> dict[str, A
         raise FileNotFoundError(f"No PNG frames to copy for {output_sheet}")
     image = bpy.data.images.load(str(frame_paths[0]), check_existing=False)
     output_sheet.parent.mkdir(parents=True, exist_ok=True)
-    image.save_render(str(output_sheet))
+    shutil.copyfile(frame_paths[0], output_sheet)
     size = list(image.size)
     bpy.data.images.remove(image)
     return {"tile_size": size, "sheets": [str(output_sheet)]}
@@ -1373,8 +1337,10 @@ def main() -> None:
             }
         )
     scene_record["lighting_adjustments"] = apply_preset_lighting_adjustments(args)
+    render_started = time.perf_counter()
     if not args.dry_run and not args.preflight_only:
         render_animation(output_dir)
+    scene_record["render_seconds"] = time.perf_counter() - render_started if not args.dry_run and not args.preflight_only else None
     packed = pack_sheets(output_dir, selected_passes, grid) if args.pack_sheets and not args.dry_run and not args.preflight_only else {}
 
     if args.save_blend:

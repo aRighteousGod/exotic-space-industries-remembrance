@@ -2,6 +2,7 @@
 param(
     [string]$ModelPath = 'C:\Users\Theorun\Documents\Development\sniper-turret-prototype-4.glb',
     [string]$OutputRoot = 'D:\ESIR\output\meshy\sniper-turret-prototype-4\preview-20261019',
+    [string]$BlenderExe = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe',
     [ValidateSet('preset-default', 'rail-fill', 'gamma-rescue')]
     [string]$Profile = 'preset-default',
     [int]$Resolution = 768,
@@ -12,7 +13,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$blenderExe = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
+$blenderExe = (Resolve-Path -LiteralPath $BlenderExe).Path
 $renderer = Join-Path $repoRoot '.codex\skills\meshy-blender-spritesheet\scripts\render_factorio_preset.py'
 $sourcePreset = Join-Path $repoRoot 'factorioRenderingPreset_v4.blend'
 $ModelPath = (Resolve-Path -LiteralPath $ModelPath).Path
@@ -20,7 +21,7 @@ $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
 New-Item -ItemType Directory -Path $OutputRoot -Force | Out-Null
 $previewPreset = Join-Path $OutputRoot 'factorio-preview.blend'
 
-# The preset's Blender 5.1 compositor paths are relative to its .blend directory.
+# The preset's compositor paths are relative to its .blend directory.
 # A local copy plus matching cwd keeps the existing renderer usable across drives.
 if (-not (Test-Path -LiteralPath $previewPreset)) {
     Copy-Item -LiteralPath $sourcePreset -Destination $previewPreset

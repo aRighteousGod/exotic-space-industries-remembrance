@@ -40,6 +40,7 @@ python -B .codex/skills/esir-png-quantize/scripts/compare_pngs.py --spec output/
 - Review contact sheets and assembled animations on both backgrounds. Check shared
   layer boundaries, antialiased edges, thin details and changes between frames.
   Preview alpha-over is not evidence of native Factorio shadow blending.
+- For animated palette comparisons, open the original and indexed previews together in [Open RV](../esir-asset-pipeline/references/native-motion-review.md#open-the-review-in-open-rv) with matching frame order and timing to inspect flicker.
 - Report actual output bytes and visual limitations. Indexed PNG savings do not
   establish a reduction in Factorio texture memory.
 - Use `--resume` only with the same spec, source, tools and frozen palettes. A mismatch

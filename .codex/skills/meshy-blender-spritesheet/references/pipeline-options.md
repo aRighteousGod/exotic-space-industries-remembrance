@@ -16,7 +16,7 @@ Use when the user wants a new asset from text or image:
 Use when the user already has a model:
 
 ```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background `
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background `
   --python .codex/skills/meshy-blender-spritesheet/scripts/render_factorio_preset.py -- `
   --preset-blend factorioRenderingPreset_v4.blend `
   --input path\to\model.glb `
@@ -49,7 +49,7 @@ Use the `.blend` for manual composition and pass layout study by default. Use `$
 Use `render_factorio_preset.py` when Codex should drive the `.blend` automatically:
 
 ```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background `
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background `
   --python .codex/skills/meshy-blender-spritesheet/scripts/render_factorio_preset.py -- `
   --preset-blend factorioRenderingPreset_v4.blend `
   --input output/meshy/example/model.glb `
@@ -73,7 +73,7 @@ Preset renderer behavior:
 - It replaces the `Rotation by Frames & Directions` driver with the documented direction formula before rendering.
 - `--auto-prep` performs conservative imported-model cleanup before placement: removes imported cameras and empty meshes, can apply mesh scale, can normalize to a grounded origin, and records the result in the manifest. It avoids decimation, mesh joining, rebaking, and broad material rewrites.
 - It unmutes only the selected compositor file-output passes. Defaults are `object,shadow,light-alpha-reduced,light-alpha,mask`; extra passes such as `light`, `light-glared`, `light-glared-alpha`, and `water-reflection` are additions to the preset pass set, not replacements for base/shadow/light/mask.
-- `--quality smoke` uses low Cycles samples for quick validation while still using the preset's camera, lighting, shadows, compositor passes, and sheet layout; `--quality final` uses higher preset-style samples.
+- `--quality smoke` keeps low-sample quick validation with preset composition; `--quality final` and `--quality ultra` use the [shared final profiles and timed choice](render-quality.md). Ultra supersamples internally while preserving delivered frame dimensions. Explicit sample overrides remain effective and recorded.
 - `--unit-directions 16|32` switches the rotation empty to the documented unit formula: `radians(-initial_angle - ((frame - 1) // animation_frames) * 360 / unit_directions)`.
 - `--pack-sheets` writes preset-compatible `Render/.Sheets` PNGs for direct export staging.
 - `--preflight-only` writes a manifest and skips render. Use it to validate required collections, selected compositor nodes, light groups, framing margins, footprint estimates, and material alpha/emission risks before spending a full Cycles render.
@@ -116,8 +116,8 @@ Known `.blend` caveats:
 Use when the model needs manual-looking composition fixes:
 
 1. Open Blender normally.
-2. In the viewport sidebar, open `BlenderMCP`.
-3. Click `Connect to MCP server`.
+2. The enabled MCP add-on starts its listener automatically on localhost port 9876.
+3. Check `get_addon_status` and `get_scene_info`; use the sidebar's Start Server control if manually stopped.
 4. Use the `blender` MCP server for scene inspection, import checks, material adjustment, camera experiments, or screenshots.
 5. Save a `.blend` under `output/meshy/`.
 6. Use deterministic preset background rendering for the final spritesheet.
@@ -126,8 +126,10 @@ Use when the model needs manual-looking composition fixes:
 
 - Meshy MCP server: global Codex MCP server `meshy`.
 - Blender MCP server: global Codex MCP server `blender`.
-- Blender MCP add-on: installed in Blender 5.1 user add-ons as `blender-mcp-addon`.
-- Meshy Blender add-on: installed in Blender 5.1 user extensions as `bl_ext.user_default.meshy`.
+- Blender MCP server pin: `uvx mcp-for-blender==2.2.7`, telemetry disabled, localhost port 9876.
+- Matching Blender MCP add-on: installed in Blender 5.3 user add-ons as `blender-mcp-addon` (add-on version 1.8, protocol 15). Its native startup callback replaces the legacy custom autostart script in this profile.
+- Meshy Blender add-on: retained in Blender 5.3 user extensions as `bl_ext.user_default.meshy`; local GLB import and bridge status tested without generation credits. The custom Meshy MCP configuration is unchanged.
+- Blender 5.1 and its original profile remain rollback options; historical receipts retain their original versions.
 - Meshy Blender ZIP cache: `%USERPROFILE%\.codex\tools\meshy-blender-plugin-v0.6.0.zip`.
 
 ## Safety Notes

@@ -9,13 +9,25 @@ Use this skill when an asset should move without relying on humanoid auto-riggin
 
 ## Options
 
+- **NeXus simulations**: use `$blender-nexus` and the [ESIR handoff](../esir-asset-pipeline/references/nexus.md) for particles, smoke/fire, MPM, fracture and cached effects. Ordinary mechanical motion stays on this skill's existing path.
+
+- **Simulated liquids and foam**: use the asset pipeline's [FLIP workflow](../esir-asset-pipeline/references/flip-fluids.md)
+  for real liquid/spray motion and cache transfer. Keep ordinary mechanical animation
+  on this skill's existing procedural path; FLIP is optional.
+
 - **Import and animate**: load a `.glb`, `.gltf`, `.obj`, or `.fbx`, apply a procedural motion preset, then render transparent animation frames.
 - **Generated test asset**: create a Blender-only test rig for machine, crystal, gate, or orbiting-part motion.
 - **MCP-assisted tuning**: use the configured Blender MCP server for scene inspection, material edits, object naming, and motion experiments, then use the deterministic renderer for final output.
 - **Factorio handoff**: send the rendered sheet and manifest to `$esir-factorio-asset-export`.
+- **Motion review**: open the rendered ESIR loop in [Open RV](../esir-asset-pipeline/references/native-motion-review.md#open-the-review-in-open-rv) at its intended playback rate to inspect pose transitions and the last-to-first seam.
 - **Local Factorio preset**: default ESIR animation-export contract, including quick verification. Use `factorioRenderingPreset_v4.blend` conventions for manual work and pass `--factorio-preset-defaults` for scripted exports unless the user explicitly requests a non-preset experiment or the task is debugging the renderer itself.
 
 ## Hard Rules
+
+- For a new final job/batch, follow [final quality and the timed choice](../meshy-blender-spritesheet/references/render-quality.md): ask regular final or ultra asynchronously; default to regular final after 60 seconds without a reply. An explicit choice or a choice for the same batch satisfies the question; smoke/preview work does not ask. Pass `--quality final` or `--quality ultra` explicitly.
+- Both final tiers use the shared Cycles profile, while ultra returns 2x internal renders to the requested frame size. The offset silhouette shadow generator remains a **draft shadow**, not a ray-traced shadow; use the Factorio preset for final shadow passes.
+
+- Apply the shared [render resource policy](../meshy-blender-spritesheet/references/render-resources.md). The procedural renderer selects a Cycles GPU by default, keeps CPU co-rendering off, and reserves 10% of logical CPUs (14 workers on this 16-thread workstation). Windows process affinity and Below Normal priority cover CPU work outside Cycles too. Use `--cpu-threads` for a lower limit; inspect manifest `render_resources` before starting long batches.
 
 - Follow [housekeeping](../esir-dev/references/housekeeping.md) for new render output. Preserve procedural sources, authored scenes, specifications and QA/final outputs; register only reproducible intermediates. Reconcile superseded sheets and partial promotion copies during authorized replacements, keeping backups and previews outside mod folders. Leave root `models/` outside housekeeping.
 
@@ -50,12 +62,13 @@ Read `references/procedural-patterns.md` when choosing motion design, object nam
 Run from the repo root with Blender:
 
 ```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background `
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background `
   --python .codex/skills/blender-procedural-animation/scripts/procedural_animation_sheet.py -- `
   --base-dir . `
   --input output/meshy/MODEL.glb `
   --preset machine `
   --output-sheet output/meshy/MODEL/MODEL-animation.png `
+  --quality final `
   --frames 16 `
   --frame-size 256 `
   --columns 4 `
@@ -71,7 +84,7 @@ Keep `--factorio-preset-defaults` for ESIR Factorio-bound animation sheets, incl
 No-credit preset-default verification:
 
 ```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background `
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background `
   --python .codex/skills/blender-procedural-animation/scripts/procedural_animation_sheet.py -- `
   --base-dir . `
   --test-asset machine `

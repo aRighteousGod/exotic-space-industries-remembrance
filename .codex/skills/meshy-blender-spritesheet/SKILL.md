@@ -5,14 +5,18 @@ description: "Use when Codex should turn Meshy-generated models or existing Blen
 
 # Meshy Blender Spritesheet
 
-Use this skill for the Meshy -> Blender -> Factorio-preset spritesheet path. It assumes Meshy MCP is configured as `meshy`, Blender MCP is configured as `blender`, and Blender 5.1 is installed at `C:\Program Files\Blender Foundation\Blender 5.1\blender.exe`.
+Use this skill for the Meshy -> Blender -> Factorio-preset spritesheet path. It assumes Meshy MCP is configured as `meshy`, Blender MCP is configured as `blender`, and tested Blender 5.3.0 is installed at `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`.
 
 ## Options
 
+- **NeXus effects**: use `$blender-nexus` and the [NeXus adapter](../esir-asset-pipeline/references/nexus.md) to freeze and verify particles, curves, meshes or volumes before preset rendering.
+
 - **Full pipeline**: use `$meshy-api` or Meshy MCP to create/download a GLB under `output/meshy/`, then render it with this skill.
 - **Blender-only**: start from an existing `.glb`, `.gltf`, `.obj`, or `.fbx` and render through the local Factorio preset.
-- **MCP-assisted**: open Blender, use the `BlenderMCP` sidebar button to connect, inspect or tune the model through Blender MCP, then use the deterministic renderer for final output.
+- **MCP-assisted**: open Blender 5.3; the matching MCP 2.2.7 add-on starts its localhost listener automatically. Inspect or tune through Blender MCP, then use the deterministic renderer for final output.
 - **Local Factorio preset**: default ESIR render path, including quick verification. Use `render_factorio_preset.py` to drive `factorioRenderingPreset_v4.blend`; use `render_spritesheet.py` only for explicit non-preset requests or renderer-tool debugging.
+
+For an ESIR turntable or animated render review, open the clip or ordered frame sequence in [Open RV](../esir-asset-pipeline/references/native-motion-review.md#open-the-review-in-open-rv). Keep directional atlas coverage and playback timing as separate checks.
 
 ## Hard Rules
 
@@ -32,16 +36,17 @@ Use this skill for the Meshy -> Blender -> Factorio-preset spritesheet path. It 
 ## Workflow
 
 1. Generate or locate a GLB. Prefer GLB because Meshy embeds textures and Blender imports it cleanly.
-2. If Blender inspection is needed, open Blender, press `N`, open the `BlenderMCP` tab, and click `Connect to MCP server`; then use the Codex `blender` MCP tools after restart/reload.
+2. If Blender inspection is needed, open Blender 5.3 and check MCP `get_addon_status` and `get_scene_info`. Its enabled add-on starts localhost port 9876; do not add a second custom autostart script. Use the sidebar's Start Server control if it was stopped manually.
 3. Render the preset sheet from the repo root:
 
 ```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background `
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background `
   --python .codex/skills/meshy-blender-spritesheet/scripts/render_factorio_preset.py -- `
   --preset-blend factorioRenderingPreset_v4.blend `
   --input output/meshy/MODEL.glb `
   --asset-name MODEL `
   --output-dir output/meshy/MODEL/Render `
+  --quality final `
   --auto-prep `
   --prep-origin-mode ground `
   --frames 64 `
@@ -65,7 +70,7 @@ Use `--lighting-profile rail-fill` as the normal dark vehicle starting point. Re
 5. Use the lower-level scripted renderer only when the user asks for a non-preset experiment or the task is debugging/import-isolating that renderer. This is not the ESIR smoke-test path:
 
 ```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background `
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background `
   --python .codex/skills/meshy-blender-spritesheet/scripts/render_spritesheet.py -- `
   --base-dir . `
   --input output/meshy/MODEL.glb `
@@ -80,9 +85,15 @@ Use `--lighting-profile rail-fill` as the normal dark vehicle starting point. Re
 
 ## Render Defaults
 
+- Before a new final job/batch, follow [final quality and the timed choice](references/render-quality.md): ask regular final or ultra asynchronously, default to regular final after 60 seconds without a reply, and honor an explicit/already-made batch choice. Smoke/preview checks do not ask. Pass the selected `--quality final` or `--quality ultra` explicitly.
+- The shared quality helper owns sampling, light bounces, denoising and ultra's 2x internal render with native-size output. Preserve Factorio lighting and color treatment. Inspect `render_quality` and timing receipts; `--no-denoise` bypasses compositor denoising too.
+
+- Use the shared [render resource policy](references/render-resources.md): GPU rendering by default, CPU co-rendering off, and a 10% CPU reserve (14 of 16 logical CPUs here). The maintained scripts apply fixed threads plus Windows process affinity and Below Normal priority, and record the actual settings in each manifest. Keep long render jobs sequential.
+
 - `factorioRenderingPreset_v4.blend` uses transparent Cycles output, 384px frames, 64-frame/8x8 sample sheets, upper-left lighting, lower-right shadows, and object/shadow/light/mask passes.
 - The preset's embedded `Factorio` script provides a `Set Resolution` operator: it sets render resolution to `camera.data.ortho_scale * factorio_tilesize`. It does not auto-fit object bounds by itself; scripted preset renders now auto-raise ortho from preflight unless `--no-auto-ortho-scale` is passed.
 - `render_factorio_preset.py` opens the preset, imports GLB/GLTF/OBJ/FBX, links meshes into `Object > Normal`, sets the preset props, replaces the rotator driver with the documented direction formula, unmutes selected compositor file-output passes, renders into `output/meshy/<asset>/Render/`, and can pack `.Sheets`.
+- Compositor outputs use legacy `base_path` or Blender 5's `directory`, with `file_name` empty and pass item names retained. Never encode the output directory in `file_name`: a C: preset must also support managed D: scratch. The manifest records the actual output directory. `test_file_output_paths.py` covers both APIs and cross-drive routing; the first real output still needs its inventory checked.
 - The preset `mask` pass produces `object_mask_0.png`/ColorMask-style output. Treat it as evidence until export review classifies it as a runtime-tint mask, manual post-processing source, or unused mask sheet.
 - Use `--preflight-only` before expensive renders to check preset collections, selected compositor outputs, light groups, framing margins, footprint estimates, and material alpha/emission risks. Add `--fail-framing-risk`, `--fail-missing-light-group`, or `--fail-alpha-risk` when the gate should be strict.
 - Use `--lighting-profile rail-fill` for the rail-car-inspired dark vehicle profile: moderate sun scale, strong world fill, rough non-metallic material lift, and no exposure/gamma shift. Use `gamma-rescue` only as a reviewed exception for assets that remain too dark; it can wash out black shells, glass, or high-emission surfaces.
@@ -96,7 +107,7 @@ Use `--lighting-profile rail-fill` as the normal dark vehicle starting point. Re
 Use the preset test cube to verify Blender rendering without Meshy credits:
 
 ```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background `
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background `
   --python .codex/skills/meshy-blender-spritesheet/scripts/render_factorio_preset.py -- `
   --preset-blend factorioRenderingPreset_v4.blend `
   --test-cube `

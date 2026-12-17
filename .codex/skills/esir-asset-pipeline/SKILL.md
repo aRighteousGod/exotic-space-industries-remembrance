@@ -1,19 +1,40 @@
 ---
 name: esir-asset-pipeline
-description: "Use when Codex should orchestrate a full ESIR asset pipeline from Meshy prompts or existing models through Blender static/procedural rendering, Factorio-style shadows, staged Factorio export, previews, QA, manifests, and reproducible asset dossiers."
+description: "Orchestrate reproducible ESIR assets from Meshy, existing models or FLIP fluid simulations through Blender rendering, Factorio export, visual review and evidence-bound integration."
 ---
 
 # ESIR Asset Pipeline
 
+For NeXus particles, fluids, volumes, MPM or fracture, use the global
+`$blender-nexus` skill and [NeXus adapter](references/nexus.md). Keep FLIP and
+mechanical animation on their existing paths.
+
 ## Native test integration
 
 At authorized shipping integration, plan `qc-quick -ChangedPath <task files> -PlanOnly`, iterate with quick checks, then run `qc-targeted` on the same shipping scope for asset checks and mapped fixtures. Follow [native testing](../esir-dev/references/native-testing.md) and entity presentation; full QC is explicit/release-only. Draft-only art, Meshy and Blender work retain staged-art validation. Native functionality does not establish rendered quality.
+
+For animated asset reviews, [open the clip or timed frame sequence in Open RV](references/native-motion-review.md#open-the-review-in-open-rv). For defects in native motion, inspect the original PNGs at recorded simulation ticks. The shared [media-review workflow](../../../scripts/media-review/README.md) also supports crops, comparisons, persistent findings and the lightweight HTML viewer.
 
 Use this skill when an asset needs a reproducible end-to-end dossier instead of isolated commands. It coordinates `$meshy-api`, `$meshy-blender-spritesheet`, `$blender-procedural-animation`, and `$esir-factorio-asset-export`.
 
 For requested indexed PNGs or 256-color derivatives, use [esir-png-quantize](../esir-png-quantize/SKILL.md) as an optional staged conversion and comparison step. Keep related layers/frames in shared palette groups and special layers unchanged by default; PNG compression alone does not imply permission for lossy conversion.
 
 ## Hard Rules
+
+- Before a new final-render job/batch, follow [final quality and the timed choice](../meshy-blender-spritesheet/references/render-quality.md). Ask regular final or ultra using the asynchronous question tool; after 60 seconds without a reply, announce and use regular final. An explicit or already-made batch choice satisfies the question. Smoke/preview checks and requested quality comparisons do not ask. Set the selected render section's `quality` explicitly; the CLI never blocks for input.
+- Final/ultra settings, overrides, internal/output dimensions, denoising paths and actual resource/timing receipts flow into render manifests and the pipeline dossier. Use `estimate` as a workload comparison, not a duration promise. Keep existing lighting profiles separate from quality selection.
+
+- Keep GPU rendering enabled and CPU co-rendering off. All maintained render helpers enforce the [shared render resource policy](../meshy-blender-spritesheet/references/render-resources.md): 10% CPU reserve, fixed worker limit, and Windows process affinity/Below Normal priority. Render sections accept `cycles_compute_device`, `cpu_reserve_percent` and `cpu_threads`; do not run heavy renders concurrently.
+
+For simulated liquid, foam, splash or spray motion, read [FLIP Fluids](references/flip-fluids.md).
+The shared launcher, cache freezer and clean-Blender verifier live in `scripts/flip/`.
+New work uses the tested Blender 5.3.0 workflow and the separately identified
+`flip-1.8.9-blender-5.3.0` source backend. Keep the legacy backend/profile for
+historical reproduction. Licensed material/preset libraries remain private and
+outside public add-on ZIPs and shipping mod folders.
+They preserve authored simulations; asset-specific emitters, materials and timing
+remain with the asset generator. FLIP is optional, not a dependency for ordinary
+mechanical animation. Successful transfer is not visual or native-game acceptance.
 
 - Follow [housekeeping](../esir-dev/references/housekeeping.md): protect source downloads, specs, dossiers and review state; register only new reproducible intermediates with retained QA/final-output evidence. Keep intermediate frames until their final render and QA consumers finish, then retain compact receipts and selected evidence without duplicate output trees. During authorized replacement, reconcile the touched shipping asset family and retire proven-superseded files, including partial promotion copies after failure. Automatic retention never prunes actual mod folders; leave `models/` alone.
 

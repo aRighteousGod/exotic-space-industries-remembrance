@@ -1,5 +1,11 @@
 # Pipeline Spec
 
+Render sections (`render_preset`, `render_procedural`, `render_static`) share
+optional `cycles_compute_device` (default `auto`, GPU preferred),
+`cpu_reserve_percent` (default `10`) and `cpu_threads` (optional lower limit).
+CPU co-rendering is disabled. See the [render resource policy](../../meshy-blender-spritesheet/references/render-resources.md)
+for Windows process limits and manifest evidence.
+
 The orchestrator accepts JSON by default and YAML when PyYAML is installed. JSON is the most portable choice.
 
 ## Top Level
@@ -14,7 +20,7 @@ The orchestrator accepts JSON by default and YAML when PyYAML is installed. JSON
   "model_path": "output/meshy/threshold-array/model.glb",
   "model_glob": "output/meshy/threshold-array/*.glb",
   "blender": {
-    "exe": "C:/Program Files/Blender Foundation/Blender 5.1/blender.exe"
+    "exe": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
   },
   "factorio_render_preset": {
     "blend": "factorioRenderingPreset_v4.blend",
@@ -185,7 +191,7 @@ Set `"factorio_preset_defaults": true` for scripted animation drafts and quick c
 
 Uses `$meshy-blender-spritesheet` `render_factorio_preset.py`. It opens `factorioRenderingPreset_v4.blend`, imports the model, links meshes into `Object > Normal`, configures the preset driver properties, unmutes selected compositor outputs, and renders into `output/meshy/<asset>/Render/`.
 
-Set `"quality": "final"` for higher Cycles samples. Use `"unit_directions": 16` or `32` plus `"animation_frames"` for direction-major unit layouts. Optional passes include `light`, `light-glared`, `light-glared-alpha`, and `water-reflection`.
+Set `"quality": "final"` for the regular final profile or `"quality": "ultra"` for tighter convergence and 2x internal dimensions with native-size output. Follow the [timed choice and shared quality controls](../../meshy-blender-spritesheet/references/render-quality.md) before a new final job/batch: ask once, then default to final after 60 seconds without a reply. The same quality/override keys work in `render_static` and `render_procedural`; they do not make synthetic procedural shadows into preset shadow passes. Explicit `samples` wins over the profile, so remove preview sample limits from final specs unless intentional. Use `"unit_directions": 16` or `32` plus `"animation_frames"` for direction-major unit layouts. Optional passes include `light`, `light-glared`, `light-glared-alpha`, and `water-reflection`.
 
 Preflight options let the preset act as a material/framing gate before rendering: `"preflight_only": true`, `"preflight_margin"`, `"auto_ortho_scale"`, `"auto_ortho_max"`, `"fail_framing_risk"`, `"require_light_group"`, `"fail_missing_light_group"`, `"material_report"`, `"warn_alpha_materials"`, and `"fail_alpha_risk"`. Scripted preset renders auto-fit from camera-plane bounds by default and record `auto_ortho_attempts`; set `"auto_ortho_scale": false` only for manual preset parity tests.
 
@@ -414,4 +420,4 @@ Regression checks run inside QA. They compare current staged PNG metrics against
 
 Run variants sequentially with `run_asset_pipeline.py batch --spec ... --steps ...`. Child specs and dossiers are written under `<output_root>/batch/<variant>/`.
 
-Use `run_asset_pipeline.py estimate --spec ...` before long render batches. The estimator reports frames, passes, resolution, samples, and total megapixel-samples for static, procedural, and preset renders.
+Use `run_asset_pipeline.py estimate --spec ...` before long render batches. The estimator uses the shared quality resolver and reports delivered/internal resolution, overrides, samples and pass-weighted megapixel-samples. Ultra's 2x width and height contribute four times the pixels. This is a maximum-sample workload proxy, not a duration or actual ray count; adaptive stopping and shared view layers change actual work. Synthetic procedural shadows do not add a render pass. Successful render records embed actual quality/resource settings and elapsed render time from the fresh manifest in `render_evidence`.

@@ -30,12 +30,14 @@ except ImportError:  # pragma: no cover - reported at runtime.
 SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parents[4]
 SKILLS_ROOT = REPO_ROOT / ".codex" / "skills"
+sys.path.insert(0, str(SKILLS_ROOT / "meshy-blender-spritesheet" / "scripts"))
+from render_quality import append_quality_flags, resolve_quality
 MESHY_SCRIPT = SKILLS_ROOT / "meshy-api" / "scripts" / "meshy_rest.py"
 STATIC_RENDER_SCRIPT = SKILLS_ROOT / "meshy-blender-spritesheet" / "scripts" / "render_spritesheet.py"
 PRESET_RENDER_SCRIPT = SKILLS_ROOT / "meshy-blender-spritesheet" / "scripts" / "render_factorio_preset.py"
 PROCEDURAL_RENDER_SCRIPT = SKILLS_ROOT / "blender-procedural-animation" / "scripts" / "procedural_animation_sheet.py"
 EXPORT_SCRIPT = SKILLS_ROOT / "esir-factorio-asset-export" / "scripts" / "export_factorio_asset.py"
-DEFAULT_BLENDER = Path(r"C:\Program Files\Blender Foundation\Blender 5.1\blender.exe")
+DEFAULT_BLENDER = Path(r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe")
 ALL_STEPS = ["meshy", "render_static", "render_procedural", "render_preset", "export", "promotion", "qa"]
 DEFAULT_ALL_STEPS = ["meshy", "render_static", "render_procedural", "render_preset", "export", "qa"]
 
@@ -525,7 +527,7 @@ def python_cmd(script: Path) -> list[str]:
 
 def blender_cmd(spec: dict[str, Any], script: Path) -> list[str]:
     blender_exe = Path(str(spec.get("blender", {}).get("exe", DEFAULT_BLENDER)))
-    return [str(blender_exe), "--background", "--python", str(script), "--"]
+    return [str(blender_exe), "--background", "--factory-startup", "--python-exit-code", "1", "--python", str(script), "--"]
 
 
 def existing_or_glob(path: str, pattern: str | None) -> str:
@@ -585,11 +587,20 @@ def build_meshy_command(spec: dict[str, Any]) -> list[str] | None:
     return command
 
 
+def append_render_resources(command: list[str], section: dict[str, Any]) -> None:
+    append_quality_flags(command, section)
+    for key in ("cycles_compute_device", "cpu_reserve_percent", "cpu_threads"):
+        append_flag(command, "--" + key.replace("_", "-"), section.get(key))
+    if as_bool(section.get("cycles_include_cpu", False)):
+        raise ValueError("CPU co-rendering is disabled by the workstation render policy")
+
+
 def build_static_command(spec: dict[str, Any]) -> list[str] | None:
     section = spec.get("render_static", {})
     if not as_bool(section.get("enabled")):
         return None
     command = blender_cmd(spec, STATIC_RENDER_SCRIPT)
+    append_render_resources(command, section)
     append_flag(command, "--base-dir", ".")
     if section.get("test_cube"):
         command.append("--test-cube")
@@ -609,7 +620,6 @@ def build_static_command(spec: dict[str, Any]) -> list[str] | None:
         ("ortho_scale", "--ortho-scale"),
         ("resolution_scale", "--resolution-scale"),
         ("engine", "--engine"),
-        ("samples", "--samples"),
         ("exposure", "--exposure"),
         ("gamma", "--gamma"),
         ("world_strength", "--world-strength"),
@@ -636,6 +646,7 @@ def build_procedural_command(spec: dict[str, Any]) -> list[str] | None:
     if not as_bool(section.get("enabled")):
         return None
     command = blender_cmd(spec, PROCEDURAL_RENDER_SCRIPT)
+    append_render_resources(command, section)
     append_flag(command, "--base-dir", ".")
     if section.get("test_asset"):
         append_flag(command, "--test-asset", section.get("test_asset"))
@@ -662,7 +673,6 @@ def build_procedural_command(spec: dict[str, Any]) -> list[str] | None:
         ("auto_ortho_max", "--auto-ortho-max"),
         ("resolution_scale", "--resolution-scale"),
         ("engine", "--engine"),
-        ("samples", "--samples"),
         ("factorio_preset_defaults", "--factorio-preset-defaults"),
         ("seed", "--seed"),
         ("amplitude", "--amplitude"),
@@ -697,6 +707,7 @@ def build_preset_command(spec: dict[str, Any]) -> list[str] | None:
     if not as_bool(section.get("enabled")):
         return None
     command = blender_cmd(spec, PRESET_RENDER_SCRIPT)
+    append_render_resources(command, section)
     append_flag(command, "--base-dir", ".")
     if section.get("test_cube"):
         command.append("--test-cube")
@@ -707,8 +718,6 @@ def build_preset_command(spec: dict[str, Any]) -> list[str] | None:
         ("preset_blend", "--preset-blend"),
         ("output_dir", "--output-dir"),
         ("manifest", "--manifest"),
-        ("quality", "--quality"),
-        ("samples", "--samples"),
         ("frames", "--frames"),
         ("directions", "--directions"),
         ("animation_frames", "--animation-frames"),
@@ -979,59 +988,33 @@ def count_csv(value: Any, default: int = 1) -> int:
 
 def render_cost_estimate(spec: dict[str, Any]) -> dict[str, Any]:
     estimates: list[dict[str, Any]] = []
-
-    static = spec.get("render_static", {})
-    if isinstance(static, dict) and as_bool(static.get("enabled")):
-        frame_size = int(static.get("frame_size") or 256)
-        directions = int(static.get("directions") or 1)
-        samples = int(static.get("samples") or (256 if static.get("engine") == "cycles" else 64))
-        estimates.append(
-            {
-                "step": "render_static",
-                "frames": directions,
-                "passes": 1,
-                "resolution": [frame_size, frame_size],
-                "samples": samples,
-                "megapixel_samples": round(directions * frame_size * frame_size * samples / 1_000_000, 2),
-            }
-        )
-
-    procedural = spec.get("render_procedural", {})
-    if isinstance(procedural, dict) and as_bool(procedural.get("enabled")):
-        frame_size = int(procedural.get("frame_size") or 256)
-        frames = int(procedural.get("frames") or 1) * int(procedural.get("directions") or 1)
-        samples = int(procedural.get("samples") or (256 if procedural.get("engine") == "cycles" else 64))
-        passes = 2 if procedural.get("shadow_sheet") else 1
-        estimates.append(
-            {
-                "step": "render_procedural",
-                "frames": frames,
-                "passes": passes,
-                "resolution": [frame_size, frame_size],
-                "samples": samples,
-                "megapixel_samples": round(frames * passes * frame_size * frame_size * samples / 1_000_000, 2),
-            }
-        )
-
-    preset = spec.get("render_preset", {})
-    if isinstance(preset, dict) and as_bool(preset.get("enabled")):
-        frames = int(preset.get("frames") or 64)
-        pass_count = count_csv(preset.get("passes"), default=5)
-        tile_size = int(preset.get("tile_size") or 64)
-        resolution = int(preset.get("resolution") or round(float(preset.get("ortho_scale") or 6) * tile_size))
-        samples = int(preset.get("samples") or (256 if preset.get("quality") == "final" else 16))
-        estimates.append(
-            {
-                "step": "render_preset",
-                "frames": frames,
-                "passes": pass_count,
-                "resolution": [resolution, resolution],
-                "samples": samples,
-                "quality": preset.get("quality", "smoke"),
-                "preflight_only": as_bool(preset.get("preflight_only")),
-                "megapixel_samples": round(frames * pass_count * resolution * resolution * samples / 1_000_000, 2),
-            }
-        )
+    for step in ("render_static", "render_procedural", "render_preset"):
+        section = spec.get(step, {})
+        if not isinstance(section, dict) or not as_bool(section.get("enabled")):
+            continue
+        preset = step == "render_preset"
+        defaults = as_bool(section.get("factorio_preset_defaults"))
+        quality = resolve_quality(section, legacy_samples=256 if defaults else 64,
+                                  default_quality="smoke" if preset else None)
+        if preset:
+            size = int(section.get("resolution") or round(float(section.get("ortho_scale") or 6) * int(section.get("tile_size") or 64)))
+            frames = int(section.get("frames") or (int(section["unit_directions"]) * int(section.get("animation_frames") or 16) if section.get("unit_directions") else 64))
+            passes = count_csv(section.get("passes"), default=5)
+        else:
+            size = int(section.get("frame_size") or (384 if defaults else 256))
+            size = max(1, size * int(section.get("resolution_scale") or 100) // 100)
+            default_directions = (64 if defaults else 8) if step == "render_static" else 1
+            frames = int(section.get("directions") or default_directions)
+            if step == "render_procedural":
+                frames *= int(section.get("frames") or (64 if defaults else 16))
+            passes = 1  # Procedural draft shadows are derived, not another render.
+        samples = quality["settings"]["samples"]
+        internal = size * quality["settings"]["supersampling"]
+        estimates.append({"step": step, "frames": frames, "passes": passes,
+                          "resolution": [size, size], "internal_resolution": [internal, internal],
+                          "samples": samples, "quality": quality["profile"], "render_quality": quality,
+                          "preflight_only": as_bool(section.get("preflight_only")),
+                          "megapixel_samples": round(frames * passes * internal * internal * samples / 1_000_000, 2)})
 
     total = round(sum(float(item["megapixel_samples"]) for item in estimates), 2)
     band = "low"
@@ -1039,7 +1022,8 @@ def render_cost_estimate(spec: dict[str, Any]) -> dict[str, Any]:
         band = "high"
     elif total > 450:
         band = "medium"
-    return {"items": estimates, "total_megapixel_samples": total, "cost_band": band}
+    return {"items": estimates, "total_megapixel_samples": total, "cost_band": band,
+            "basis": "Maximum-sample, output-pass-weighted workload proxy; not a duration or actual ray count. Adaptive stopping, shared view layers, fitting, materials and hardware change runtime."}
 
 
 def alpha_report(path: Path) -> dict[str, Any]:
@@ -2270,6 +2254,14 @@ def execute(spec_path: Path, steps: list[str], *, dry_run: bool, continue_on_err
             assert command is not None
             record = run_command(command, dry_run=dry_run)
             record["step"] = step
+            if step in {"render_static", "render_procedural", "render_preset"} and not dry_run and record.get("returncode") == 0:
+                section = spec[step]
+                manifest_path = section.get("manifest")
+                if not manifest_path:
+                    manifest_path = str(Path(section["output_dir"]) / "factorio-preset-render-manifest.json") if step == "render_preset" else str(Path(section["output_sheet"]).with_suffix(".manifest.json"))
+                render_manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+                details = render_manifest.get("scene", render_manifest)
+                record["render_evidence"] = {"manifest": manifest_path, **{k: details.get(k) for k in ("render_quality", "render_resources", "render_seconds")}}
             records.append(record)
             if record.get("returncode") not in {0, None}:
                 failed = True
