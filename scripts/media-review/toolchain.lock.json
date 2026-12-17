@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "openrv": {
+    "identity": "IRONIC3D-CY2025-Release-d3c69baeefe7",
+    "repository": "IRONIC3D/OpenRV",
+    "workflow_run": 35164345621,
+    "artifact_id": 10477707813,
+    "source_commit": "d3c69baeefe7f6fa34aff7e6f89d1ebc6fb4c066",
+    "archive_name": "openrv-windows-CY2025-Release.zip",
+    "sha256": "a8606366e36dcea9df24bbcfa684a9d919e1ba4fc961ff0923e3fcfad3e9cd2d",
+    "archive_bytes": 1672852574,
+    "download_page": "https://github.com/IRONIC3D/OpenRV/actions/runs/35164345621/artifacts/10477707813",
+    "expires_at": "2026-12-15T23:55:01Z",
+    "note": "Community source snapshot; not asserted to be byte-identical to upstream v4.0.2."
+  },
+  "ffmpeg": {
+    "identity": "gyan-9.0.2-essentials",
+    "archive_name": "ffmpeg-9.0.2-essentials_build.zip",
+    "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-essentials_build.zip",
+    "sha256": "60f467265b1e312373dbcd92200c2618a74850f98d3d078e94296bb3fa2047ba"
+  }
+}

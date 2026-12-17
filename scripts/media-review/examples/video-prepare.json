@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "action": "prepare",
+  "name": "MP4 inspection",
+  "sources": [{"kind": "video", "path": "C:/path/to/movie.mp4"}]
+}
