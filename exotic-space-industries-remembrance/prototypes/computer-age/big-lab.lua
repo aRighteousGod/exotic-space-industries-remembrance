@@ -62,6 +62,7 @@ data:extend({
     {
         name = "ei-big-lab",
         type = "lab",
+        tall = true,
         icon = ei_graphics_item_path.."big-lab.png",
         icon_size = 64,
         flags = {"player-creation","placeable-neutral"},

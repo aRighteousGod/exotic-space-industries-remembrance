@@ -224,6 +224,7 @@ data:extend({
     {
         name = "ei-tank-1",
         type = "storage-tank",
+        tall = true,
         icon = ei_tanks_item_path.."tank-1.png",
         icon_size = 64,
         flags = {"placeable-neutral", "player-creation"},
@@ -294,6 +295,7 @@ data:extend({
     {
         name = "ei-tank-2",
         type = "storage-tank",
+        tall = true,
         icon = ei_tanks_item_path.."tank-2.png",
         icon_size = 64,
         flags = {"placeable-neutral", "player-creation"},
@@ -372,6 +374,7 @@ data:extend({
     {
         name = "ei-tank-3",
         type = "storage-tank",
+        tall = true,
         icon = ei_tanks_item_path.."tank-3.png",
         icon_size = 64,
         flags = {"placeable-neutral", "player-creation"},

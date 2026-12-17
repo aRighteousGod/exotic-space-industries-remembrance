@@ -34,6 +34,7 @@ data:extend({
     {
         name = "ei-advanced-destill-tower",
         type = "assembling-machine",
+        tall = true,
         use_mirroring = true,
         icon = ei_graphics_item_path.."advanced-destill-tower.png",
         icon_size = 64,

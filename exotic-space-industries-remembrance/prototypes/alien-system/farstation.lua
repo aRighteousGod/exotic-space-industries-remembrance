@@ -33,6 +33,7 @@ data:extend({
     {
         name = "ei-farstation",
         type = "electric-pole",
+        tall = true,
         icon = ei_graphics_item_2_path.."farstation.png",
         icon_size = 64,
         flags = {"placeable-neutral", "placeable-player", "player-creation"},
@@ -144,6 +145,7 @@ data:extend({
     {
         name = "ei-farstation_off-1",
         type = "container",
+        tall = true,
         icon = ei_graphics_item_2_path.."farstation.png",
         icon_size = 64,
         flags = {"placeable-neutral", "player-creation", "not-deconstructable", "not-blueprintable"},
@@ -167,6 +169,7 @@ data:extend({
     {
         name = "ei-farstation_off-2",
         type = "container",
+        tall = true,
         icon = ei_graphics_item_2_path.."farstation.png",
         icon_size = 64,
         flags = {"placeable-neutral", "player-creation", "not-deconstructable", "not-blueprintable"},
@@ -190,6 +193,7 @@ data:extend({
     {
         name = "ei-farstation_off-3",
         type = "container",
+        tall = true,
         icon = ei_graphics_item_2_path.."farstation.png",
         icon_size = 64,
         flags = {"placeable-neutral", "player-creation", "not-deconstructable", "not-blueprintable"},
