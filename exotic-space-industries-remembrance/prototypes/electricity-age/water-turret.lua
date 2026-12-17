@@ -92,6 +92,10 @@ for _,key in ipairs{"folded_animation","preparing_animation","prepared_animation
 end
 turret.muzzle_animation = nil
 turret.muzzle_light = nil
+turret.not_enough_fuel_indicator_picture = nil
+turret.not_enough_fuel_indicator_light = nil
+turret.enough_fuel_indicator_picture = nil
+turret.enough_fuel_indicator_light = nil
 for _,key in ipairs{"folded","preparing","prepared","attacking","ending_attack","folding"} do
     turret[key.."_muzzle_animation_shift"] = nil
 end
@@ -132,6 +136,8 @@ data:extend({
         unit={count=100,time=20,ingredients=ei_data.science["electricity-age"]},
         effects={{type="unlock-recipe",recipe=config.turret}},age="electricity-age",order="e-c-c"},
     {type="electric-energy-interface",name=config.power,
+        localised_name={"entity-name."..config.turret},
+        icon=turret.icon,icon_size=turret.icon_size,icon_mipmaps=turret.icon_mipmaps,icons=table.deepcopy(turret.icons),
         flags={"not-on-map","placeable-off-grid","not-blueprintable","not-deconstructable","not-flammable"},
         hidden=true,hidden_in_factoriopedia=true,selectable_in_game=false,
         collision_mask={layers={}},collision_box={{-1.2,-1.2},{1.2,1.2}},
