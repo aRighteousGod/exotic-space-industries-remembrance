@@ -11,7 +11,10 @@ Native fixtures obey ordinary initialization, `on_load`, storage serialization a
 
 Use this skill when a Lua coding decision might be influenced by habits from normal Lua, LuaJIT, Lua 5.1, or Lua 5.4. It is a guardrail, not a tutorial or linter.
 
-Main development uses the exact Factorio 2.1.24 documentation and executable profile. Check its official Libraries and functions page for the Lua baseline and Factorio-specific deterministic changes. The earlier 2.1.23 survey documented Lua 5.2.1; retain that survey's provenance and select historical versions explicitly for migration comparisons.
+Main development uses the exact Factorio 2.1.25 documentation and executable profile.
+The 2026-11-23 survey of build 88022's Libraries and functions page confirms Lua
+5.2.1 plus Factorio-specific deterministic changes. The earlier 2.1.23 survey
+remains historical evidence; select historical versions explicitly for migrations.
 
 ## Workflow
 

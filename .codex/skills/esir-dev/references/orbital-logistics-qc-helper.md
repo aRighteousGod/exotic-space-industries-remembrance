@@ -1,6 +1,6 @@
 # Orbital Logistics QC Helper
 
-For current 2.1.24 work, use the registered `orbital-logistics` suite through `invoke-esir-dev.ps1 -Task qc-test -Suite orbital-logistics`. Its checked-in fixture is `scripts/qc/orbital-logistics`, with Quality enabled/disabled and candidate/reload/configuration cases. A graphical checkpoint exercises programmatic native GUI callbacks; rendered, physical-input, multiplayer and performance evidence remain separate. Fresh matching receipts are required.
+For current 2.1.25 work, use the registered `orbital-logistics` suite through `invoke-esir-dev.ps1 -Task qc-test -Suite orbital-logistics`. Its checked-in fixture is `scripts/qc/orbital-logistics`, with Quality enabled/disabled and candidate/reload/configuration cases. A graphical checkpoint exercises programmatic native GUI callbacks; rendered, physical-input, multiplayer and performance evidence remain separate. Fresh matching receipts are required.
 
 The helper described below is historical reference material. Its configuration handler recreates the world and must not be used to establish persistence acceptance for the current implementation.
 
@@ -52,7 +52,7 @@ The helper described below is historical reference material. Its configuration h
 
 ## Managed staging
 
-The save catalogue's required helpers now stage automatically for `qc-runtime`, `qc-preview`, `qc-full` and `runtime-benchmark`. Missing or incompatible helpers fail before engine launch. This helper still carries historical 2.0 metadata; port its metadata and APIs together before claiming current 2.1.24 acceptance. Use the explicit catalogue family and preserve historical receipts. Do not copy into shared `fmqc/mods-live` directories. See [native testing](native-testing.md).
+The save catalogue's required helpers now stage automatically for `qc-runtime`, `qc-preview`, `qc-full` and `runtime-benchmark`. Missing or incompatible helpers fail before engine launch. This helper still carries historical 2.0 metadata; port its metadata and APIs together before claiming current 2.1.25 acceptance. Use the explicit catalogue family and preserve historical receipts. Do not copy into shared `fmqc/mods-live` directories. See [native testing](native-testing.md).
 
 For an already compatible catalogued save, select its `SaveId` through the wrapper. Keep the scenario's full tick budget and required reports; short runtime smoke remains separate from complete functional acceptance.
 

@@ -48,11 +48,13 @@ Use the style that best matches nearby code. Be explicit with `__mod-name__` whe
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\invoke-esir-dev.ps1 -Task doctor
 
-$factorio = Join-Path $PWD '.factorio-qc/f21'
-& "$factorio\bin\x64\factorio.exe" --version
+$profile = Get-Content .codex/esir/factorio-development.json -Raw | ConvertFrom-Json
+$engine = Join-Path $PWD $profile.engine_path
+& $engine --version
+$factorio = Split-Path (Split-Path (Split-Path $engine))
 Get-ChildItem "$factorio\data" -Directory | Select-Object -ExpandProperty Name
 Get-ChildItem "$factorio\data" -Directory -Recurse -Filter lualib | Select-Object -ExpandProperty FullName
 
-rg --no-heading --line-number 'require\("__(base|space-age|quality|elevated-rails)__[./]' exotic-space-industries-remembrance -g '*.lua'
-rg --no-heading --line-number '^local [A-Za-z0-9_]+ = \{\}|^return [A-Za-z0-9_]+|^[A-Za-z0-9_]+\.[A-Za-z0-9_]+\s*=\s*function|^function [A-Za-z0-9_]+\.' "$factorio\data\base\prototypes" "$factorio\data\space-age\prototypes" "$factorio\data\quality\prototypes" "$factorio\data\elevated-rails\prototypes" -g '*.lua'
+rg --no-heading --line-number 'require\("__(base|space-age|quality|recycler|elevated-rails)__[./]' exotic-space-industries-remembrance -g '*.lua'
+rg --no-heading --line-number '^local [A-Za-z0-9_]+ = \{\}|^return [A-Za-z0-9_]+|^[A-Za-z0-9_]+\.[A-Za-z0-9_]+\s*=\s*function|^function [A-Za-z0-9_]+\.' "$factorio\data\base\prototypes" "$factorio\data\space-age\prototypes" "$factorio\data\quality\prototypes" "$factorio\data\recycler" "$factorio\data\elevated-rails\prototypes" -g '*.lua'
 ```

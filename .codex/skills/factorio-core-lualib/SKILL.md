@@ -13,11 +13,11 @@ Use this skill to reuse Factorio's bundled Lua helpers intentionally instead of 
 
 For importable vanilla prototype modules under `data/base`, `data/space-age`, `data/quality`, or `data/elevated-rails`, use [`factorio-vanilla-prototype-libs`](../factorio-vanilla-prototype-libs/SKILL.md) instead.
 
-Main development uses Factorio 2.1.24 from `.codex/esir/factorio-development.json`.
+Main development uses Factorio 2.1.25 from `.codex/esir/factorio-development.json`.
 Recheck changed helper semantics against that executable's adjacent data files.
-The historical survey below uses the verified full Factorio 2.1.23 build 87750 under
-`.factorio-qc/f21`. Keep its 2.0.77 comparison labeled as historical; the current
-Steam installation is 2.1.24.
+The current helper map was resurveyed on 2026-11-23 against build 88022's adjacent
+data files. The earlier full 2.1.23 build 87750 survey and its 2.0.77 comparison
+remain historical; their former `.factorio-qc/f21` directory is no longer present.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\invoke-esir-dev.ps1 -Task doctor
@@ -28,7 +28,9 @@ $factorio = Split-Path (Split-Path (Split-Path $engine))
 Get-ChildItem (Join-Path $factorio 'data/core/lualib') -File
 ```
 
-This survey follows the installed game files, not the hosted `lua-api.factorio.com/latest` docs. Re-run `factorio.exe --version` and resurvey `data\core\lualib` before bumping the recorded version.
+This survey follows the selected executable's adjacent game files. A hosted API
+refresh does not update the helper survey. Re-run `factorio.exe --version` and
+resurvey `data\core\lualib` before changing its recorded version.
 
 ## Workflow
 
@@ -56,8 +58,7 @@ local mod_gui = require("mod-gui")
 
 ## Stage Guidance
 
-- The settings stage does not preload `table.deepcopy` in the exact 2.1.24
-  development engine. Require `__core__/lualib/util` explicitly before cloning
+- The historical 2.1.24 settings-stage probe did not preload `table.deepcopy`. Require `__core__/lualib/util` explicitly before cloning
   setting definitions; do not rely on an unrelated mod to load it first.
 
 - Data/prototype helpers are the safest core lualib imports for ESIR prototype work: `util`, `meld`, `resource-autoplace`, `autoplace_utils`, `collision-mask-util`, `circuit-connector-sprites`, `sound-util`, `math2d`, and `math3d`.

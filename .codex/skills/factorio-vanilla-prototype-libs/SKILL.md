@@ -1,6 +1,6 @@
 ---
 name: factorio-vanilla-prototype-libs
-description: "Use when Codex needs to import, audit, replace, or choose Factorio vanilla prototype helper modules from `data/base`, `data/space-age`, `data/quality`, `data/recycler`, or `data/elevated-rails` in ESIR or other Factorio mod Lua. Covers `__base__.prototypes.*`, `__space-age__.prototypes.*`, `__recycler__/prototypes/recycling`, `__elevated-rails__` prototype helpers, canonical sounds, hit effects, item effects, asteroid spawn definitions, planet map-gen, recycling generation, tile helpers, graphics table precedent, require forms, and when to prefer vanilla helpers, core lualib, ESIR `ei_lib`, or direct prototype mutation."
+description: "Use when Codex needs to import, audit, replace, or choose Factorio vanilla prototype helper modules from `data/base`, `data/space-age`, `data/quality`, `data/recycler`, or `data/elevated-rails` in ESIR or other Factorio mod Lua. Covers `__base__.prototypes.*`, `__space-age__.prototypes.*`, `__recycler__/recycling`, `__elevated-rails__` prototype helpers, canonical sounds, hit effects, item effects, asteroid spawn definitions, planet map-gen, recycling generation, tile helpers, graphics table precedent, require forms, and when to prefer vanilla helpers, core lualib, ESIR `ei_lib`, or direct prototype mutation."
 ---
 
 # Factorio Vanilla Prototype Libs
@@ -11,10 +11,11 @@ For changed ESIR consumers, plan `qc-quick -ChangedPath <task files> -PlanOnly`,
 
 Use this skill when a task touches importable vanilla helper modules outside Factorio's `data/core/lualib` tree.
 
-Main development uses Factorio 2.1.24 from `.codex/esir/factorio-development.json`;
+Main development uses Factorio 2.1.25 from `.codex/esir/factorio-development.json`;
 recheck relevant helpers against that executable's adjacent data files before use.
-The historical survey uses verified full Factorio 2.1.23 build 87750. Keep its
-2.0.77 comparison labeled as historical; the current Steam installation is 2.1.24.
+The current helper maps were resurveyed on 2026-11-23 against build 88022's adjacent
+data files. The earlier full 2.1.23 build 87750 survey and its 2.0.77 comparison
+remain historical; do not relabel their receipts as current acceptance.
 
 ```powershell
 $profile = Get-Content .codex/esir/factorio-development.json -Raw | ConvertFrom-Json

@@ -2,12 +2,13 @@
 
 Survey sources:
 
-- `.factorio-qc/f21/data/quality/prototypes`
-- `.factorio-qc/f21/data/recycler`
-- `.factorio-qc/f21/data/elevated-rails/prototypes`
+- `.factorio-qc/engine-2.1.25/data/quality/prototypes` (9 Lua files)
+- `.factorio-qc/engine-2.1.25/data/recycler` (36 Lua files, including scenarios)
+- `.factorio-qc/engine-2.1.25/data/elevated-rails/prototypes` (12 Lua files)
 
-Verified against full Factorio 2.1.23 build 87750. Quality's former recycling
-helper and graphics now belong to the separate Recycler mod.
+Resurveyed against full Factorio 2.1.25 build 88022 on 2026-11-23. The earlier
+2.1.23 build 87750 survey remains historical. Quality's former recycling helper
+and graphics belong to the separate Recycler mod.
 
 These surfaces require the corresponding vanilla mod dependency or guarded usage. Do not assume Quality or Elevated Rails helpers are available in every data-stage context.
 This reference tracks installed game files. Do not update its survey assumptions from the hosted Lua API docs alone.
@@ -32,9 +33,13 @@ Use Elevated Rails modules as narrow vanilla precedent. Avoid importing the pict
 ## Re-Check Commands
 
 ```powershell
-$recycler = '.factorio-qc/f21/data/recycler'
-$rails = '.factorio-qc/f21/data/elevated-rails/prototypes'
+$profile = Get-Content .codex/esir/factorio-development.json -Raw | ConvertFrom-Json
+$engine = Join-Path $PWD $profile.engine_path
+& $engine --version
+$factorio = Split-Path (Split-Path (Split-Path $engine))
+$recycler = Join-Path $factorio 'data/recycler'
+$rails = Join-Path $factorio 'data/elevated-rails/prototypes'
 rg --no-heading --line-number 'generate_recycling_recipe|generate_self_recycling_recipe|return lib' $recycler -g '*.lua'
 rg --no-heading --line-number 'apply_all_base|rail_pictures|return updates' $rails -g '*.lua'
-rg --no-heading --line-number '__(quality|elevated-rails)__' exotic-space-industries-remembrance -g '*.lua'
+rg --no-heading --line-number '__(quality|recycler|elevated-rails)__' exotic-space-industries-remembrance -g '*.lua'
 ```

@@ -5,7 +5,7 @@ function Get-FactorioLuaDocsPaths {
     param(
         [Parameter(Mandatory = $true)][string]$RepoRoot,
         [ValidateSet('installed', 'hosted')][string]$Source = 'hosted',
-        [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '2.1.24',
+        [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '2.1.25',
         [string]$DocsRoot = 'C:\Program Files (x86)\Steam\steamapps\common\Factorio\doc-html',
         [switch]$EnsureCacheRoot
     )
@@ -204,12 +204,12 @@ function Get-FactorioLuaDocsRuntimeUrl {
         'class' { return "$CanonicalBaseUrl/classes/$Name.html" }
         'method' { return "$CanonicalBaseUrl/classes/$Parent.html#$Name" }
         'attribute' { return "$CanonicalBaseUrl/classes/$Parent.html#$Name" }
-        'operator' { return "$CanonicalBaseUrl/classes/$Parent.html#$Name" }
+        'operator' { return "$CanonicalBaseUrl/classes/$Parent.html#${Name}_operator" }
         'event' { return "$CanonicalBaseUrl/events.html#$Name" }
         'concept' { return "$CanonicalBaseUrl/concepts/$Name.html" }
         'concept-property' { if ($ParentOnly) { return "$CanonicalBaseUrl/concepts/$Parent.html" }; return "$CanonicalBaseUrl/concepts/$Parent.html#$Name" }
-        'define' { return "$CanonicalBaseUrl/defines.html#$Name" }
-        'define-value' { return "$CanonicalBaseUrl/defines.html#$Parent" }
+        'define' { return "$CanonicalBaseUrl/defines.html#defines.$Name" }
+        'define-value' { return "$CanonicalBaseUrl/defines.html#defines.$Parent.$Name" }
         default { return "$CanonicalBaseUrl/index-runtime.html" }
     }
 }
@@ -227,8 +227,8 @@ function Get-FactorioLuaDocsPrototypeUrl {
         'prototype-property' { return "$CanonicalBaseUrl/prototypes/$Parent.html#$Name" }
         'type' { return "$CanonicalBaseUrl/types/$Name.html" }
         'type-property' { return "$CanonicalBaseUrl/types/$Parent.html#$Name" }
-        'define' { return "$CanonicalBaseUrl/defines.html#$Name" }
-        'define-value' { return "$CanonicalBaseUrl/defines.html#$Parent" }
+        'define' { return "$CanonicalBaseUrl/defines.html#defines.$Name" }
+        'define-value' { return "$CanonicalBaseUrl/defines.html#defines.$Parent.$Name" }
         default { return "$CanonicalBaseUrl/index-prototype.html" }
     }
 }
@@ -271,11 +271,12 @@ function Add-FactorioLuaDocsDefineEntries {
         [Parameter(Mandatory = $true)]$Defines,
         [Parameter(Mandatory = $true)][string]$Stage,
         [Parameter(Mandatory = $true)]$Entries,
-        [Parameter(Mandatory = $true)][string]$CanonicalBaseUrl
+        [Parameter(Mandatory = $true)][string]$CanonicalBaseUrl,
+        [string]$Parent
     )
 
     foreach ($define in $Defines) {
-        $defineName = [string]$define.name
+        $defineName = if ($Parent) { "$Parent.$($define.name)" } else { [string]$define.name }
         $baseUrl = if ($Stage -eq 'runtime') {
             Get-FactorioLuaDocsRuntimeUrl -Kind 'define' -Name $defineName -CanonicalBaseUrl $CanonicalBaseUrl
         } else {
@@ -291,8 +292,16 @@ function Add-FactorioLuaDocsDefineEntries {
                     continue
                 }
 
-                $Entries.Add((New-FactorioLuaDocsEntry -Stage $Stage -Kind 'define-value' -Name $valueName -Parent $defineName -Summary $value.description -Url $baseUrl)) | Out-Null
+                $valueUrl = if ($Stage -eq 'runtime') {
+                    Get-FactorioLuaDocsRuntimeUrl -Kind 'define-value' -Name $valueName -Parent $defineName -CanonicalBaseUrl $CanonicalBaseUrl
+                } else {
+                    Get-FactorioLuaDocsPrototypeUrl -Kind 'define-value' -Name $valueName -Parent $defineName -CanonicalBaseUrl $CanonicalBaseUrl
+                }
+                $Entries.Add((New-FactorioLuaDocsEntry -Stage $Stage -Kind 'define-value' -Name $valueName -Parent $defineName -Summary $value.description -Url $valueUrl)) | Out-Null
             }
+        }
+        if ($define.PSObject.Properties.Name -contains 'subkeys') {
+            Add-FactorioLuaDocsDefineEntries -Defines @($define.subkeys) -Stage $Stage -Entries $Entries -CanonicalBaseUrl $CanonicalBaseUrl -Parent $defineName
         }
     }
 }
@@ -447,6 +456,87 @@ function Get-FactorioLuaDocsRuntimeEntries {
     return @($entries | Sort-Object stage, kind, symbol)
 }
 
+function Add-FactorioLuaDocsInlineTypeUrls {
+    param(
+        $TypeNode,
+        [Parameter(Mandatory = $true)][hashtable]$InlineTypes,
+        [Parameter(Mandatory = $true)][hashtable]$Urls,
+        [Parameter(Mandatory = $true)][string]$Url
+    )
+
+    if ($null -eq $TypeNode) { return }
+    if ($TypeNode -is [string]) {
+        if (-not $InlineTypes.ContainsKey($TypeNode) -or $Urls.ContainsKey($TypeNode)) { return }
+        # First owner wins. Assign before descending to terminate inline cycles.
+        $Urls[$TypeNode] = $Url
+        $inlineType = $InlineTypes[$TypeNode]
+        Add-FactorioLuaDocsInlineTypeUrls -TypeNode $inlineType.type -InlineTypes $InlineTypes -Urls $Urls -Url $Url
+        foreach ($collection in @('properties', 'attributes')) {
+            if ($inlineType.PSObject.Properties.Name -contains $collection) {
+                foreach ($member in @($inlineType.$collection)) {
+                    Add-FactorioLuaDocsInlineTypeUrls -TypeNode $member.type -InlineTypes $InlineTypes -Urls $Urls -Url $Url
+                }
+            }
+        }
+        return
+    }
+    if ($TypeNode -is [System.Array]) {
+        foreach ($child in $TypeNode) {
+            Add-FactorioLuaDocsInlineTypeUrls -TypeNode $child -InlineTypes $InlineTypes -Urls $Urls -Url $Url
+        }
+        return
+    }
+    if ($TypeNode -is [ValueType]) { return }
+    $properties = @($TypeNode.PSObject.Properties.Name)
+    # A literal string that happens to match a type name is not a reference.
+    if ($properties -contains 'complex_type' -and $TypeNode.complex_type -eq 'literal') { return }
+    foreach ($field in @('type', 'value', 'values', 'options', 'key')) {
+        if ($properties -contains $field) {
+            Add-FactorioLuaDocsInlineTypeUrls -TypeNode $TypeNode.$field -InlineTypes $InlineTypes -Urls $Urls -Url $Url
+        }
+    }
+}
+
+function Get-FactorioLuaDocsInlineTypeUrls {
+    param(
+        [Parameter(Mandatory = $true)]$PrototypeDoc,
+        [Parameter(Mandatory = $true)][string]$CanonicalBaseUrl
+    )
+
+    $inlineTypes = @{}
+    foreach ($type in @($PrototypeDoc.types)) {
+        if ($type.PSObject.Properties.Name -contains 'inline' -and $type.inline) {
+            $inlineTypes[[string]$type.name] = $type
+        }
+    }
+    $urls = @{}
+    # Stable owner order: prototype before type, then owner name and property name.
+    foreach ($kind in @('prototype', 'type')) {
+        $owners = if ($kind -eq 'prototype') { $PrototypeDoc.prototypes } else { $PrototypeDoc.types }
+        foreach ($owner in @($owners | Sort-Object name)) {
+            if ($kind -eq 'type' -and $inlineTypes.ContainsKey([string]$owner.name)) { continue }
+            $ownerUrl = Get-FactorioLuaDocsPrototypeUrl -Kind $kind -Name $owner.name -CanonicalBaseUrl $CanonicalBaseUrl
+            if ($owner.PSObject.Properties.Name -contains 'type') {
+                Add-FactorioLuaDocsInlineTypeUrls -TypeNode $owner.type -InlineTypes $inlineTypes -Urls $urls -Url $ownerUrl
+            }
+            $members = @(
+                foreach ($collection in @('properties', 'attributes')) {
+                    if ($owner.PSObject.Properties.Name -contains $collection) { $owner.$collection }
+                }
+            )
+            foreach ($member in @($members | Sort-Object name)) {
+                Add-FactorioLuaDocsInlineTypeUrls -TypeNode $member.type -InlineTypes $inlineTypes -Urls $urls -Url "$ownerUrl#$($member.name)"
+            }
+        }
+    }
+    foreach ($name in $inlineTypes.Keys) {
+        if (-not $urls.ContainsKey($name)) {
+            throw "Inline prototype type '$name' has no documented non-inline owner."
+        }
+    }
+    return $urls
+}
+
 function Get-FactorioLuaDocsPrototypeEntries {
     param(
         [Parameter(Mandatory = $true)]$PrototypeDoc,
@@ -454,6 +544,7 @@ function Get-FactorioLuaDocsPrototypeEntries {
     )
 
     $entries = [System.Collections.Generic.List[object]]::new()
+    $inlineTypeUrls = Get-FactorioLuaDocsInlineTypeUrls -PrototypeDoc $PrototypeDoc -CanonicalBaseUrl $CanonicalBaseUrl
 
     foreach ($prototype in @($PrototypeDoc.prototypes)) {
         $prototypeName = [string]$prototype.name
@@ -467,13 +558,18 @@ function Get-FactorioLuaDocsPrototypeEntries {
 
     foreach ($type in @($PrototypeDoc.types)) {
         $typeName = [string]$type.name
-        $typeUrl = Get-FactorioLuaDocsPrototypeUrl -Kind 'type' -Name $typeName -CanonicalBaseUrl $CanonicalBaseUrl
+        $typeUrl = if ($inlineTypeUrls.ContainsKey($typeName)) { $inlineTypeUrls[$typeName] } else {
+            Get-FactorioLuaDocsPrototypeUrl -Kind 'type' -Name $typeName -CanonicalBaseUrl $CanonicalBaseUrl
+        }
         $entries.Add((New-FactorioLuaDocsEntry -Stage 'prototype' -Kind 'type' -Name $typeName -Summary $type.description -Url $typeUrl)) | Out-Null
 
         foreach ($propertyName in @('properties', 'attributes')) {
             if ($type.PSObject.Properties.Name -contains $propertyName) {
                 foreach ($member in @($type.$propertyName)) {
-                    $entries.Add((New-FactorioLuaDocsEntry -Stage 'prototype' -Kind 'type-property' -Name ([string]$member.name) -Parent $typeName -Summary $member.description -Url (Get-FactorioLuaDocsPrototypeUrl -Kind 'type-property' -Name ([string]$member.name) -Parent $typeName -CanonicalBaseUrl $CanonicalBaseUrl))) | Out-Null
+                    $memberUrl = if ($inlineTypeUrls.ContainsKey($typeName)) { $typeUrl } else {
+                        Get-FactorioLuaDocsPrototypeUrl -Kind 'type-property' -Name ([string]$member.name) -Parent $typeName -CanonicalBaseUrl $CanonicalBaseUrl
+                    }
+                    $entries.Add((New-FactorioLuaDocsEntry -Stage 'prototype' -Kind 'type-property' -Name ([string]$member.name) -Parent $typeName -Summary $member.description -Url $memberUrl)) | Out-Null
                 }
             }
         }

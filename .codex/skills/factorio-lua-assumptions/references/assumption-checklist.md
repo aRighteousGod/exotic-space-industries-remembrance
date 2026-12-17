@@ -9,7 +9,10 @@ Use this checklist before importing a generic Lua pattern into Factorio mod code
 3. Lua 5.2 manual for baseline language behavior.
 4. ESIR local conventions after Factorio behavior is clear.
 
-The Lua baseline was rechecked against the official Libraries and functions page shipped with Factorio 2.1.23: Factorio still documents Lua 5.2.1 plus deterministic changes and additions. Keep 2.0.77 evidence separate for migrations.
+The Lua baseline was rechecked on 2026-11-23 against the official Libraries and
+functions page bundled with Factorio 2.1.25 build 88022: Lua 5.2.1 plus deterministic
+changes and additions. The earlier 2.1.23 survey and 2.0.77 migration evidence
+retain their original provenance.
 
 ## High-Risk Deltas
 
@@ -40,12 +43,12 @@ The Lua baseline was rechecked against the official Libraries and functions page
 
 ## Official Source Pointers
 
-- Factorio Libraries and functions: `https://lua-api.factorio.com/latest/auxiliary/libraries.html`
-- Factorio Data lifecycle: `https://lua-api.factorio.com/latest/auxiliary/data-lifecycle.html`
-- Factorio Storage: `https://lua-api.factorio.com/latest/auxiliary/storage.html`
-- Factorio Mod structure: `https://lua-api.factorio.com/latest/auxiliary/mod-structure.html`
-- Factorio LuaBootstrap: `https://lua-api.factorio.com/latest/classes/LuaBootstrap.html`
-- Factorio LuaRemote: `https://lua-api.factorio.com/latest/classes/LuaRemote.html`
-- Factorio LuaRandomGenerator: `https://lua-api.factorio.com/latest/classes/LuaRandomGenerator.html`
+- Factorio Libraries and functions: `https://lua-api.factorio.com/2.1.25/auxiliary/libraries.html`
+- Factorio Data lifecycle: `https://lua-api.factorio.com/2.1.25/auxiliary/data-lifecycle.html`
+- Factorio Storage: `https://lua-api.factorio.com/2.1.25/auxiliary/storage.html`
+- Factorio Mod structure: `https://lua-api.factorio.com/2.1.25/auxiliary/mod-structure.html`
+- Factorio LuaBootstrap: `https://lua-api.factorio.com/2.1.25/classes/LuaBootstrap.html`
+- Factorio LuaRemote: `https://lua-api.factorio.com/2.1.25/classes/LuaRemote.html`
+- Factorio LuaRandomGenerator: `https://lua-api.factorio.com/2.1.25/classes/LuaRandomGenerator.html`
 - Factorio data.raw wiki: `https://wiki.factorio.com/Data.raw`
 - Lua 5.2 manual: `https://www.lua.org/manual/5.2/manual.html`

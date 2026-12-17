@@ -2,6 +2,10 @@
 
 `meld` is Factorio core's in-place recursive table patch helper. It is most useful in data/prototype code when an existing prototype or shared prototype fragment should receive a partial nested update.
 
+The current behavior below was rechecked against the selected Factorio 2.1.25
+build 88022's `data/core/lualib/meld.lua` on 2026-11-23. The 2.0.77 comparison
+retains its historical survey provenance.
+
 ## Import
 
 ```lua
@@ -36,7 +40,7 @@ meld(data.raw["container"]["steel-chest"], patch)
 - `meld.delete()` sets the target key to `nil`.
 - `meld.overwrite(new)` deep-copies `new` into the target key instead of recursively merging it.
 - `meld.invoke(fn)` replaces the target key with `fn(target[k])`.
-- `meld.append(list)` ensures the target key is a table, then deep-copies each entry from `list` with `table.insert`.
+- `meld.append(list)` initializes an absent/false target to an empty table, then deep-copies each entry from `list` with `table.insert`. A truthy non-table target is not coerced and will fail.
 
 Use `meld.append` with array-like lists. Do not rely on stable ordering for map-like tables passed to `append`.
 

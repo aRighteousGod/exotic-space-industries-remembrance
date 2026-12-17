@@ -1,6 +1,8 @@
 # Space Age Prototype Libs
 
-Survey source: `.factorio-qc/f21/data/space-age/prototypes`, verified Factorio 2.1.23 build 87750; historical comparison is installed Steam 2.0.77.
+Current survey: `.factorio-qc/engine-2.1.25/data/space-age/prototypes`, verified
+Factorio 2.1.25 build 88022 on 2026-11-23 (114 Lua files). The earlier 2.1.23 build
+87750 survey and its Steam 2.0.77 comparison remain historical evidence.
 
 This reference tracks installed game files. Do not update its survey version from the hosted Lua API docs alone.
 
@@ -56,7 +58,11 @@ Avoid importing or copying large picture modules just to borrow asset paths. Pre
 ## Re-Check Commands
 
 ```powershell
-$sa = '.factorio-qc/f21/data/space-age/prototypes'
+$profile = Get-Content .codex/esir/factorio-development.json -Raw | ConvertFrom-Json
+$engine = Join-Path $PWD $profile.engine_path
+& $engine --version
+$factorio = Split-Path (Split-Path (Split-Path $engine))
+$sa = Join-Path $factorio 'data/space-age/prototypes'
 rg --no-heading --line-number 'asteroid_functions\.|planet_map_gen\.|return item_effects|return sounds|return space_age_item_sounds' $sa -g '*.lua'
 rg --no-heading --line-number '__space-age__\.prototypes|__space-age__/prototypes' exotic-space-industries-remembrance -g '*.lua'
 ```

@@ -1,6 +1,8 @@
 # Base Prototype Libs
 
-Survey source: `.factorio-qc/f21/data/base/prototypes`, verified Factorio 2.1.23 build 87750; historical comparison is installed Steam 2.0.77.
+Current survey: `.factorio-qc/engine-2.1.25/data/base/prototypes`, verified Factorio
+2.1.25 build 88022 on 2026-11-23 (105 Lua files). The earlier 2.1.23 build 87750
+survey and its Steam 2.0.77 comparison remain historical evidence.
 
 This reference tracks installed game files. Do not update its survey version from the hosted Lua API docs alone.
 
@@ -47,7 +49,11 @@ Use these helpers when matching vanilla data shape is more important than ESIR-s
 ## Re-Check Commands
 
 ```powershell
-$base = '.factorio-qc/f21/data/base/prototypes'
+$profile = Get-Content .codex/esir/factorio-development.json -Raw | ConvertFrom-Json
+$engine = Join-Path $PWD $profile.engine_path
+& $engine --version
+$factorio = Split-Path (Split-Path (Split-Path $engine))
+$base = Join-Path $factorio 'data/base/prototypes'
 rg --no-heading --line-number 'return sounds|return hit_effects|return item_sounds|return item_tints|return fireutil' $base -g '*.lua'
 rg --no-heading --line-number '__base__\.prototypes|__base__/prototypes' exotic-space-industries-remembrance -g '*.lua'
 ```
