@@ -63,7 +63,8 @@ data:extend({
 		selection_box = { { -1.5, -1.5 }, { 1.5, 1.5 } },
 		--collision_box = { { -0.7, -0.7 }, { 0.7, 0.7 } },
 		--selection_box = { { -1, -1 }, { 1, 1 } },
-		rotation_speed = 0.01,
+		-- Projection can amplify sprite-angle steps by sqrt(2); stay below 2 / (256 * sqrt(2)).
+		rotation_speed = 0.0055,
 		shoot_in_prepare_state = false,
 		dying_explosion = "big-explosion",
 		inventory_size = 1,
@@ -123,13 +124,13 @@ data:extend({
 			sound = {
 				category = "weapon",
 				variations = {
-					{
-                        filename = ei_sounds_path .. "gatling-turret-firing.ogg",
-						volume = 0.7,
-					},
+					{ filename = ei_sounds_6_path .. "minigun-turret/firing-1.ogg", volume = 0.56 },
+					{ filename = ei_sounds_6_path .. "minigun-turret/firing-2.ogg", volume = 0.56 },
+					{ filename = ei_sounds_6_path .. "minigun-turret/firing-3.ogg", volume = 0.56 },
+					{ filename = ei_sounds_6_path .. "minigun-turret/firing-4.ogg", volume = 0.56 },
 				},
 				audible_distance_modifier = 0.66,
-				aggregation = {max_count = 8, remove = true, count_already_playing = true, priority = "newest"},
+				aggregation = {max_count = 6, remove = true, count_already_playing = true, priority = "newest", progress_threshold = 1},
 			},
 		},
 

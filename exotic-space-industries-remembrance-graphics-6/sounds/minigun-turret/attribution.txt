@@ -1,0 +1,16 @@
+Minigun turret firing: original procedural synthesis for ESIR.
+Generator: .codex/esir/asset-generators/minigun-turret/build_audio_v2.py
+Source character: deep bass rotary-cannon one-shot reports; no cyclic playback.
+No third-party recording is sampled. Vanilla audio supplies format, duration and
+level references only. The original remaster is a separate, unpromoted candidate.
+
+Promoted unchanged from the private reimagined comparison on 2026-11-29.
+Format: stereo 44.1 kHz Vorbis, nominal 160 kb/s; 24-bit WAV masters retained in
+the private review artifacts. Selected volume 0.56, aggregation max_count 6,
+priority newest, remove true, count_already_playing true, progress_threshold 1.
+
+SHA-256:
+firing-1.ogg a885328d6812cbc31caa2b944c4a9416829e7ecba933414a43e1641489cea474
+firing-2.ogg 733ca147c273de6b307894dfe25c37d40816c0f1899f480de57f724887c896aa
+firing-3.ogg 33bf6cec6767e92a48ed0703c1e8d84952d560a883715f0020078c20ce2a53ca
+firing-4.ogg b21590a8345750ad77dbb8c49710c3d615a246d566d95680a4aabff5f618c564

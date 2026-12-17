@@ -70,7 +70,12 @@ native tables from generated atlas metadata and selects the enabled texture
 profile. Factorio owns aiming, state changes and animation playback. The change
 adds no runtime handler, scheduler, storage, migration or public setting.
 Preserve the existing 3x3 selection and 2.8x2.8 collision footprint, attack
-payload, cadence, ammo/energy consumption, rotation and range behavior.
+payload, cadence, ammo/energy consumption and range behavior.
+
+Turret rotation uses `rotation_speed = 0.0055` turns per tick. With 256 directions
+and `apply_projection = true`, this stays below `2 / (256 * sqrt(2))` to bound
+projected angle-sprite movement to two indices per simulation tick. This is a
+source/math bound; native per-tick rotation capture remains unverified.
 
 <a id="layer-ownership"></a>
 ## Mechanical layers and generated authority

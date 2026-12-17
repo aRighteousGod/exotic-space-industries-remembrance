@@ -1,0 +1,35 @@
+{
+  "variants": [
+    {"name": "gun-turret", "label": "Vanilla gun turret"},
+    {"name": "ei-gatling-turret", "label": "Current minigun"},
+    {"name": "audio-review-remaster", "label": "Original remaster"},
+    {"name": "audio-review-reimagined", "label": "Reimagined: reduced overlap", "transitions": true}
+  ],
+  "default_choice": 4,
+  "counts": [1, 4, 8],
+  "fire_ticks": 360,
+  "quiet_ticks": 120,
+  "observation_ticks": 180,
+  "transitions": [
+    {"name": "Warm up", "mode": "fire", "ticks": 180, "expect": "firing"},
+    {"name": "Short burst gap", "mode": "stop", "ticks": 30, "expect": "silent"},
+    {"name": "Short burst 1", "mode": "fire", "ticks": 30, "expect": "observe"},
+    {"name": "Short gap 2", "mode": "stop", "ticks": 30, "expect": "silent"},
+    {"name": "Short burst 2", "mode": "fire", "ticks": 30, "expect": "observe"},
+    {"name": "Short gap 3", "mode": "stop", "ticks": 30, "expect": "silent"},
+    {"name": "Short burst 3", "mode": "fire", "ticks": 30, "expect": "observe"},
+    {"name": "Sustained fire", "mode": "fire", "ticks": 600, "expect": "firing"},
+    {"name": "Retarget", "mode": "retarget", "ticks": 180, "expect": "firing"},
+    {"name": "Target lost", "mode": "no-target", "ticks": 180, "expect": "silent"},
+    {"name": "Target reacquired", "mode": "restore", "ticks": 180, "expect": "firing"},
+    {"name": "Target out of range", "mode": "out-of-range", "ticks": 180, "expect": "silent"},
+    {"name": "Target returns", "mode": "restore", "ticks": 180, "expect": "firing"},
+    {"name": "Empty ammunition", "mode": "no-ammo", "ticks": 180, "expect": "silent"},
+    {"name": "Reloaded", "mode": "restore", "ticks": 180, "expect": "firing"},
+    {"name": "Power lost", "mode": "no-power", "ticks": 180, "expect": "silent"},
+    {"name": "Power restored", "mode": "restore", "ticks": 180, "expect": "firing"},
+    {"name": "Stop before stagger", "mode": "stop", "ticks": 120, "expect": "silent"},
+    {"name": "Staggered starts", "mode": "stagger", "ticks": 600, "expect": "firing"},
+    {"name": "Turrets removed", "mode": "remove", "ticks": 180, "expect": "silent"}
+  ]
+}
