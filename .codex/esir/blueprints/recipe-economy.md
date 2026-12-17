@@ -22,11 +22,47 @@ upgrade synopsis and does not change unrelated random byproducts.
 Muluna can replace the vanilla productivity technology and regenerate its effects
 from all recipes producing `rocket-part`. ESIR's silo recipe only consumes an
 already-manufactured ESIR part. After Muluna's generator, final compatibility moves
-that recipe's productivity effect to the four ESIR part-manufacturing routes,
+that recipe's productivity effect to the ordinary and advanced-fuel ESIR part routes,
 preserving the technology's change value and effect metadata. Existing effects on
 those routes are retained without duplication. Other Muluna rocket recipes and
-its progression remain unchanged. This avoids losing the four authored routes or
-applying the same bonus again at the silo. No runtime state or locale key is added.
+its progression remain unchanged. Both odd-plating routes break even on rocket
+control units before productivity, so their research effects are removed.
+
+<a id="recycling-conservation"></a>
+## Alternative manufacturing and recycling
+
+The following thresholds describe when recycling recovers the full amount of
+a shared input in expectation. These recipes retain their usual productivity
+rules, so higher bonuses can return a surplus of that input. Other ingredients
+may still be consumed.
+
+| Production route | Break-even bonus | First material to break even |
+| --- | ---: | --- |
+| Bio insulated wire | 100% | Copper cable and plastic |
+| Bio electronic parts | 60% | Batteries |
+| Bio magnets | 60% | Insulated wire |
+| Odd-plating rocket parts, either fuel | 0% | Rocket control units, also ordinary fuel on the basic route |
+| Hidden iron-stick alias producing beams | 0% | Iron plate |
+
+Water ceramic keeps its historical 3/8 sand return and the standard 300% maximum.
+At that limit four base ceramic become sixteen and yield six sand in expectation.
+Odd plating can still exchange carbon structures, plating and other components
+for low-density structures and copper beams. Advanced fuel can return as ordinary
+fuel. Both wafer recipes retain 300% and own their circuit recyclers. One wafer
+is recovered per 80 green or 16 red circuits in expectation. Recycling an
+ordinary circuit can therefore yield wafer material. At 300% both wafer recipes
+recover exactly the solid inputs they used and spend sulfuric acid.
+
+Bio rocket fuel converts 20 solid fuel, five cryodust, four bio matter, 45
+petroleum gas and 55 ammonia gas into 12 rocket fuel. Recycling yields 30 solid
+fuel before research and 120 at the 300% ceiling. Its authored costs and
+research are retained. Likewise, the lithium, molten-iron concrete and superior
+data/circuit-board alternatives consume other feedstocks even where recycling
+returns surplus ceramic, stone brick or electronic parts.
+
+The [conservation suite](../../../scripts/qc/recycling-conservation/README.md)
+checks native returns and ceilings. Its broader diagnostic reports substitutions
+and multi-step recovery separately from the shipping policy.
 
 <a id="crystal-rigor"></a>
 ## Crystal returns and generated Rigor recipes

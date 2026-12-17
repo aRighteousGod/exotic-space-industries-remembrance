@@ -743,16 +743,6 @@ rocket_productivity.effects = {
         recipe = "ei-rocket-parts-advanced",
         change = 0.1
     },
-    {
-        type = "change-recipe-productivity",
-        recipe = "ei-rocket-parts-odd-plating",
-        change = 0.1
-    },
-    {
-        type = "change-recipe-productivity",
-        recipe = "ei-rocket-parts-odd-plating-advanced",
-        change = 0.1
-    },
 }
 end
 

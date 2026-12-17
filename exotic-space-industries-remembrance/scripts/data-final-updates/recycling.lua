@@ -73,6 +73,11 @@ if recycler then
             recycling.generate(recipe)
         end
     end
+    -- Preserve the established water-ceramic and wafer winners across insertion orders.
+    -- The existing unlock cleanup below also covers these final regenerations.
+    for _, name in ipairs({"ei-ceramic-water", "ei-green-circuit-waver", "ei-red-circuit-waver"}) do
+        if data.raw.recipe[name] then recycling.generate(data.raw.recipe[name]) end
+    end
     for name, recipe in pairs(data.raw.recipe) do
         local remove_recipe = ei_lib.table_contains_value(recipe.categories or {"crafting"}, "recycling") and string.find(name, "^ei%-auric%-vat%-")
         if not remove_recipe and ei_lib.table_contains_value(recipe.categories or {"crafting"}, "recycling") then

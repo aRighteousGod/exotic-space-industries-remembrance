@@ -103,8 +103,6 @@ local recipes = {
 	"ei-odd-plating",
 	"ei-advanced-rocket-fuel",
 	"ei-plastic-crushed-coke",
-	"ei-rocket-parts-odd-plating",
-	"ei-rocket-parts-odd-plating-advanced",
 	"ei-insulated-wire",
 	"firearm-magazine",
 	"piercing-rounds-magazine",

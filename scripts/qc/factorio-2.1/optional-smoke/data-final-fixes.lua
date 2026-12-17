@@ -33,6 +33,12 @@ log("ESIR OPTIONAL FINAL CRYSTAL CONTRACT " .. serpent.line(rows))
 data:extend{{type="mod-data",name="esir-qc-optional-crystals",data={recipes=rows}}}
 
 if mods["planet-muluna"] then
+    local variants = data.raw["mod-data"].rigor_module_mod_recipe_table.data
+    for base, cap in pairs({["ei-bio-insulated-wire"]=1, ["ei-bio-electronic-parts"]=0.6, ["ei-bio-magnet"]=0.6,
+        ["ei-rocket-parts-odd-plating"]=0, ["ei-rocket-parts-odd-plating-advanced"]=0}) do
+        assert(data.raw.recipe[base].maximum_productivity == cap, base)
+        for _, name in pairs(variants[base] or {}) do assert(data.raw.recipe[name].maximum_productivity == cap, name) end
+    end
     local technologies={}
     for name,technology in pairs(data.raw.technology) do
         if name:match("^rocket%-part%-productivity") then
@@ -45,10 +51,11 @@ if mods["planet-muluna"] then
             end
             local expected=settings.startup["muluna-easy-vanilla-rocket-part-costs"].value and 0.1
                 or name:match("^rocket%-part%-productivity%-aquilo") and 0.2 or 0.1
-            for _,recipe in ipairs{"ei-rocket-parts","ei-rocket-parts-advanced",
-                "ei-rocket-parts-odd-plating","ei-rocket-parts-odd-plating-advanced"} do
+            for _,recipe in ipairs{"ei-rocket-parts","ei-rocket-parts-advanced"} do
                 assert(values[recipe]==expected,"Muluna rocket manufacturing productivity: "..name.."/"..recipe)
             end
+            assert(not values["ei-rocket-parts-odd-plating"] and not values["ei-rocket-parts-odd-plating-advanced"],
+                "Muluna advertises productivity on capped odd plating: "..name)
             technologies[name]=values
         end
     end

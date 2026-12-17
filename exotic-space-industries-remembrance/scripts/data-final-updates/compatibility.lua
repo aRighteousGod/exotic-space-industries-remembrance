@@ -10,8 +10,7 @@ ei_lib = require("lib/lib")
 
 -- blueprint-ref: .codex/esir/blueprints/recipe-economy.md#muluna-rockets
 if mods["planet-muluna"] then
-  local routes = {"ei-rocket-parts", "ei-rocket-parts-advanced",
-    "ei-rocket-parts-odd-plating", "ei-rocket-parts-odd-plating-advanced"}
+  local routes = {"ei-rocket-parts", "ei-rocket-parts-advanced"}
   for _, technology in pairs(data.raw.technology) do
     local effects, existing = {}, {}
     for _, effect in ipairs(technology.effects or {}) do
@@ -20,7 +19,7 @@ if mods["planet-muluna"] then
     for _, effect in ipairs(technology.effects or {}) do
       if effect.type == "change-recipe-productivity" and effect.recipe == "rocket-part" then
         -- The silo recipe consumes already-made ESIR parts. Apply this research
-        -- at their four manufacturing routes, preserving Muluna's level value.
+        -- to the productivity-eligible manufacturing routes at Muluna's level value.
         for _, recipe in ipairs(routes) do
           if data.raw.recipe[recipe] and not existing[recipe] then
             local replacement = table.deepcopy(effect)
