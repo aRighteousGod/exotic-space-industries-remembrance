@@ -1263,6 +1263,7 @@ function model.bots(player_index, element)
 
     element.add{type = "label", caption = {"exotic-industries-informatron.bots-2"}, style = "heading_1_label"}
     element.add{type = "label", caption = {"exotic-industries-informatron.bots-text-2"}}
+    element.add{type = "label", caption = {"ei-port.guide"}}
 
     add_centered_sprite_row(element, {
         "ei_robots",

@@ -2,13 +2,24 @@
 # Worker robot progression and fleet conversion
 
 Wraithline and Architectum are quantum-age upgrades to Obelisk and Spearling.
-Native robot prototypes own performance; there is no scripted movement,
-payload handling, persistent state, or scheduling.
+Native robot prototypes own movement, payload and charging performance.
+Advanced roboport prototypes own station capacity and network geometry.
+The entity panel previews those properties and switches the operating body.
 
 ## Implementation sources
 
 - [robots.lua](../../../exotic-space-industries-remembrance/prototypes/electricity-age/robots.lua)
 - [final-recipe-fixes.lua](../../../exotic-space-industries-remembrance/scripts/data-final-updates/final-recipe-fixes.lua)
+- [advanced-roboport-modes.lua](../../../exotic-space-industries-remembrance/lib/advanced-roboport-modes.lua)
+- [advanced-roboport-modes.lua (final prototypes)](../../../exotic-space-industries-remembrance/scripts/data-final-updates/advanced-roboport-modes.lua)
+- [advanced-roboport.lua](../../../exotic-space-industries-remembrance/scripts/control/advanced-roboport.lua)
+
+<a id="port-modes"></a>
+## Advanced roboport operating modes
+
+The shared catalog owns radii, charging, idle power and cycle order. After death and presentation finalization the data pass derives six siblings from the original Freight entity. One item places District. Every mode is directly blueprintable and costs that same item. Old Freight ghosts and entities retain their prototype ID and coverage. The roof glyph and private preview identify the selected configuration.
+
+The native logistic cell owns charging and links. Connection distance equals the logistics radius. The runtime listens to GUI events, the optional cycle input and settings paste. Only open viewers own persistent state and rendering objects. A mode switch prepares a second same-position body, transfers settings, wires and inventory, and commits by retiring the old one. Failed preparations restore transferred stacks. The post-paste observer runs last because switching invalidates the old destination. The focused native suite is `advanced-roboport`.
 
 ## Native performance
 

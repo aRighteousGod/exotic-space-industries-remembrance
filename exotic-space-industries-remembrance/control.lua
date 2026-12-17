@@ -62,6 +62,8 @@ local ei_factory_passage = require("scripts/control/factory-passage")
 local ei_beacon_module_policy = require("scripts/control/beacon-module-policy")
 local ei_firefighting = require("scripts/control/firefighting")
 local ei_water_turret = require("scripts/control/water-turret")
+local advanced_port = require("scripts/control/advanced-roboport")
+script.on_event(advanced_port.input, advanced_port.on_input)
 local ei_planet_enemies = require("scripts/control/planet-enemies")
 local ei_map_settings = require("scripts/control/map-settings")
 local ei_sweeping_radar = require("scripts/control/sweeping-radar")
@@ -1163,6 +1165,8 @@ script.on_event(defines.events.on_entity_settings_pasted, function(e)
     ei_neutron_collector.on_entity_settings_pasted(e)
     orbital_combinator.on_entity_settings_pasted(e)
     orbital_logistics.on_entity_settings_pasted(e)
+    -- A mode paste can replace the destination, so it runs after native-setting observers.
+    advanced_port.on_pasted(e)
 end)
 
 script.on_event(defines.events.on_space_platform_changed_state, function(e)
@@ -1193,6 +1197,7 @@ script.on_event(defines.events.on_cargo_pod_delivered_cargo, function(e)
 end)
 
 script.on_event(defines.events.on_object_destroyed, function(e)
+    advanced_port.on_destroyed(e)
     ei_factory_passage.on_object_destroyed(e)
     ei_planet_enemies.on_object_destroyed(e)
     ei_terrain_evolution.on_object_destroyed(e)
@@ -1314,6 +1319,7 @@ end
 -- GUI dispatch is centralized here because several systems open custom screens from
 -- entity interactions, while button callbacks are routed by tag instead of entity name.
 script.on_event(defines.events.on_gui_opened, function(event)
+    advanced_port.on_opened(event)
     orbital_logistics.on_native_gui_opened(event)
     ei_factory_passage.on_gui_opened(event)
     if ei_admin_tools.on_gui_opened(event) then return end
@@ -1373,6 +1379,7 @@ script.on_event(defines.events.on_gui_opened, function(event)
 end)
 
 script.on_event(defines.events.on_gui_closed, function(event)
+    advanced_port.on_closed(event)
     orbital_logistics.on_native_gui_closed(event)
     ei_factory_passage.on_gui_closed(event)
     if ei_terrain_gui.on_gui_closed(event) then return end
@@ -1454,7 +1461,10 @@ script.on_event(defines.events.on_gui_click, function(event)
     local parent_gui = element.tags and element.tags.parent_gui
     if not parent_gui then return end
 
-    if parent_gui == "ei-neutron-collector-console" then
+    if parent_gui == advanced_port.gui then
+        advanced_port.on_click(event)
+
+    elseif parent_gui == "ei-neutron-collector-console" then
         ei_neutron_collector.on_gui_click(event)
     elseif parent_gui == "ei-fusion-reactor-console" then
         ei_fusion_reactor.on_gui_click(event)
@@ -1588,6 +1598,7 @@ script.on_event(defines.events.on_script_trigger_effect, function(event)
 end)
 
 script.on_event(defines.events.on_player_left_game, function(event)
+    advanced_port.close(event.player_index)
     ei_factory_passage.on_player_left(event)
     ei_terrain_gui.on_player_left(event)
     ei_terrain_alerts.on_player_event(event)
@@ -1613,6 +1624,7 @@ script.on_event(defines.events.on_player_left_game, function(event)
 end)
 
 script.on_event(defines.events.on_player_removed, function(event)
+    advanced_port.close(event.player_index)
     ei_echo_codex.cancel_arrival(event.player_index)
     gate_estimator.close(event.player_index,true)
     ei_factory_passage.on_player_left(event)

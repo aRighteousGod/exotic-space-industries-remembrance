@@ -217,6 +217,7 @@ require("scripts/data-final-updates/tech-weight-badges")
 -- Resolve deaths on canonical bodies first; hidden fleet/fuel shells inherit
 -- them, while compatibility boarding proxies retain their separate source.
 require("scripts/data-final-updates/death-explosions")
+require("scripts/data-final-updates/advanced-roboport-modes")
 require("prototypes/spider-vehicles").finalize()
 -- Ballistic payload conversion precedes immediate spider launch observations.
 require("scripts/data-final-updates/ballistic-divergence")
