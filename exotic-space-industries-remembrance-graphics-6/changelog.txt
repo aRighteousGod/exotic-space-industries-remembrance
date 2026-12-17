@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.1.2
+Date: 2026-12-16
+  Graphics:
+    - New scrap system icons, advanced roboport mode icons, reclamation furnace, some things went to individual libraries.
+  Sounds:
+    - New attempt at a less loud minigun firing sound set.
+---------------------------------------------------------------------------------------------------
 Version: 1.1.1
 Date: 2026-10-29
   Graphics:

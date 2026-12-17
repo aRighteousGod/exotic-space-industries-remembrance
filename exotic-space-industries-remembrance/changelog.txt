@@ -1,9 +1,40 @@
 ﻿---------------------------------------------------------------------------------------------------
+Version: 1.4.04
+Date: 12-16-2026
+  Features:
+    - Sweeping and Phased-array radars now use our PARALLAX library.
+    - Added distinct bullet cores and short wakes for all eleven magazine types, with Off, Lean and Standard presentation options. Standard adds sparse residue; instant hits retain cosmetic tracers when Ballistic Divergence is disabled.
+    - Exotic rounds now leave distinct animated reactions on their targets. A new startup setting Exotic bullet lingering effects selects the original art, a lean reaction, or the full reaction with a short accent.
+    - Advanced roboports now have seven blueprintable operating modes. New ports use District for separate supply networks with overlapping construction coverage. Existing ports keep their original range as Freight. Open a port to preview coverage, copy its settings with Shift-click, or bind the cycle-mode control.
+    - Arrival effects now have a startup switch and three Map checkboxes under Administration Options > Effects. Clear all three to restore classic lightning, smoke and expanding beam rings.
+    - Added shared holmium refining in both scrap modes: crush ore, condition it with water and kerosene, then float concentrate in a purifier. Scrap washing now recovers richer concentrate directly; geological ore and excavator output are unchanged.
+    - Replaced stone-based holmium solution with acid leaching and purifier clarification. Optional arc/plasma thermal preparation adds 25% recovery; reusable cartridge filtration adds 20%, combining for 50% more solution. Regenerate fouled cartridges with carbon and steam at 165 C or hotter. Returned cartridges cannot multiply through productivity or gain quality.
+    - Added Complex ESIR scrap recycling, enabled by default: each scrap guarantees one main salvage item from a 100% selection pool. Broken machinery and utility carriers recover components, holmium, water, fuel, stone and slag; asteroid bonuses remain separate.
+    - Added the Original ESIR startup option for the previous scrap and asteroid acquisition recipes. Salvage processing remains available in either mode.
+    - Added three-step holmium washing, three water recovery chains, two fuel recovery chains and shared refractory rubble. Extended material recovery yields 33% more than the previous direct streams, before processing costs.
+    - Frozen honeycomb cores recover ice and have a 25% chance per two-core batch to salvage one iron scrap from their backing.
+    - Added six shared secondary finds to all twelve salvage types, with independent 20% and 10% rolls. Rubble rolls once per five-item sorting batch. Recover copper, glass, ceramic, plastic and carbon through guaranteed processing recipes; each fouled steel mesh has a 50% chance to recover one steel scrap.
+    - Added damaged magnet cores recovered from drive units and field hardware. Crush them into neodymium feedstock or refurbish pairs into magnets with replacement gold, wire and a high-energy crystal after magnet research.
+    - Added iron and steel scrap melting in arc furnaces and plasma heaters, and a Fulgora-manufactured Reclamation furnace. Direct ingot recovery returns 50% plus slag from assemblies, 66% from subassemblies and 75% from sorted metal, preserving input quality.
+    - Added Water freezing research after cryogenic science, unlocking cryogenic-plant recipes for freezing 20 water into 1 ice: five seconds normally, or one second using 25 liquid nitrogen and returning 62.5 nitrogen gas in an unmodified normal-quality plant.
+  Balancing:
+    - Startup settings to adjust output of Age Science Packs maximum: 10 -> 100.
+    - EM train acceleration, speed and charger efficiency upgrades now each count as 1/4 of a technology toward research scaling.
+  Graphics:
+    - Steambots now have custom graphics.
+    - SALVO 1.0.1 or later now supplies the artwork for all eleven magazine families. ESIR controls their recipes, research and combat effects.
+    - Reworked minigun turret firing into four deep stereo reports with a six-sound overlap limit.
+    - Added dedicated item icons for the exotic magazine body, driver, core and all eight payloads.
+    - Added native Hide tall entities support to both distillation towers, the advanced refinery, large fluid tanks, large lab, and working and damaged farstations.
+  Bugfixes:
+    - Maximum script updates per tick now correctly sets how many distinct scripted radars ESIR can service.
+    - Reduced minigun traverse speed by 45% to limit projected angle-sprite movement to two frames per tick. (looks beautiful, performance still great)
+    - Fluid rupture pollution now appears under Fluid ruptures in pollution statistics, including existing thermal and lava breach emissions. Emission amounts, timing and surface behavior are unchanged.
+    - Invisible power consumers now show their owning machine's icon in electric-network statistics.
+---------------------------------------------------------------------------------------------------
 Version: 1.4.03
 Date: 11-4-2026
   Features:
-    - Arrival effects now have a startup switch and three Map checkboxes under Administration Options > Effects. Clear all three to restore classic lightning, smoke and expanding beam rings. Each arrival announces THE SYSTEM STIRS and reveals YOU HAVE BEEN SEEN at its own cue.
-    - Replaced arrival lightning and explosions with three randomly selected 60 FPS rituals: the Witness Engine, the Palimpsest and the Black Suture, each with its own dark sound sequence. Each reaches 12 tiles across and draws over buildings and the engineer. The Witness Engine turns its eye toward the engineer and holds the stare between narrowing lids. The lids curl into a crooked grin, and the teeth dissolve in puffs of smoke. Its sound follows the full 5.6-second arrival. The Palimpsest throws a torn shoulder of ash across the paving, and Black Suture opens a wound centered on the engineer. Blood pours forward until the stitches pull it closed over eight seconds. The effects stay at the arrival position, leave movement available and cause no damage.
     - Added a gate estimator sub-menu to the gate menu with per-item energy estimates and graphs of energy, stress, cooldown and throughput for configurable routes and supply rates.
     - Gate quality now reduces transfer energy and all operating upkeep by a factor of 1 / (1 + 0.2 × quality level). The gate console shows the resulting energy cost; receivers and cargo quality do not affect the discount.
     - Added an ash-producing mode to industrial combustion turbines in solid fuel mode, with 10% less maximum power, electricity per fuel and pollution. Empty the residue slots before switching back to ash-free or fluid operation.
