@@ -1,3 +1,15 @@
+--==============================================================================
+-- ESIR FILE MAP
+-- owns: age prerequisites, science templates and mandatory age-dummy composition
+-- loaded_by: data-updates.lua
+-- cadence: data-updates
+-- forwarded_events: none
+-- storage_roots: none
+-- gui_ids: none
+-- remote_interfaces: none
+-- rebuild_on: technology and age catalogues
+--==============================================================================
+-- blueprint: .codex/esir/blueprints/research-and-progression.md#contract
 -- change prerequisites of vanilla techs for IE
 -- at first sort them into their respective ages
 -- also add age attribute to each tech

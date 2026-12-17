@@ -34,6 +34,14 @@ def check(path):
     if not settings["flatten"] or settings["no_triggers"]:
         assert PACK in acid["prerequisites"], acid
     coverage = {}
+    freezing = technologies["ei-water-freezing"]
+    assert "unit" in freezing and "research_trigger" not in freezing, freezing
+    assert "cryogenic-science-pack" in map(name, freezing["unit"]["ingredients"]), freezing
+    assert {effect["recipe"] for effect in freezing["effects"]} == {"ei-water-freezing", "ei-water-freezing-nitrogen"}, freezing
+    if not settings["flatten"] or settings["no_triggers"]:
+        assert "cryogenic-science-pack" in freezing["prerequisites"], freezing
+    for recipe in ("ei-water-freezing", "ei-water-freezing-nitrogen"):
+        assert data["recipes"][recipe]["enabled"] is False, recipe
     for science in data["science"]:
         # Same-identity unlocks cover all vanilla planetary science and the two
         # ESIR Computer Age variants. Other ESIR packs use separate age gates.

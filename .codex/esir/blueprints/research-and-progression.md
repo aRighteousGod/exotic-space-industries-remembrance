@@ -21,9 +21,39 @@ Victory `repair_runtime_state` restores optional victory integration callbacks w
 - [1.3.35.lua](../../../exotic-space-industries-remembrance/migrations/1.3.35.lua)
 - [1.3.36.lua](../../../exotic-space-industries-remembrance/migrations/1.3.36.lua)
 - [techs.lua](../../../exotic-space-industries-remembrance/scripts/data-updates/vanilla-updates/techs.lua)
+- [tech-structure.lua](../../../exotic-space-industries-remembrance/scripts/data-updates/tech-structure.lua)
 - [vulcanus.lua](../../../exotic-space-industries-remembrance/scripts/data-updates/vanilla-updates/planets/vulcanus.lua)
+- [aquilo.lua](../../../exotic-space-industries-remembrance/scripts/data-updates/vanilla-updates/planets/aquilo.lua)
 
 ## Behavior and ownership
+
+<a id="water-freezing"></a>
+### Water freezing
+
+`aquilo.lua` declares `ei-water-freezing` research after `cryogenic-plant` and
+`cryogenic-science-pack`. It unlocks only `ei-water-freezing` and
+`ei-water-freezing-nitrogen`, both in `cryogenics`. Its independent science list
+copies `computer-age-space` and adds cryogenic science; the nominal 100 units at
+30 seconds retain ordinary final-cost and prerequisite-science normalization.
+There is no age attribute or mandatory age-dummy dependency.
+
+Both recipes freeze 20 water into one ice. Recipe durations of 7.5 and 1.5 seconds
+give five and one seconds in the normal, unmodified speed-1.5 plant. Assisted
+freezing additionally consumes 25 liquid nitrogen and returns 62.5 nitrogen gas.
+This matches the existing fluoroketone cooling alternatives: 50 liquid nitrogen
+returning 125 gas, or two ice, cool the same ten fluoroketone. The returned gas
+must have output capacity; ordinary engine fluid/output blocking applies.
+
+Freezing disallows productivity, quality generation, automatic recycling and
+decomposition. Existing melting productivity remains intentional, so a complete
+freeze/melt cycle can gain water from melting bonuses. Neither freezing recipe
+adds surface or water-temperature restrictions. Existing saves discover a new,
+unresearched technology; no runtime state, migration or automatic grant is added.
+
+Verification covers final recipe/research fields, all research-bootstrap profiles,
+native quantities, baseline crafting times, blocked gas output, unlocks and reload.
+Icon readability and locale coverage are separate from native functional evidence.
+Registered coverage: test-suite: water-freezing; test-suite: research-bootstrap.
 
 <a id="science-template-ownership"></a>
 ### Science ingredient ownership
