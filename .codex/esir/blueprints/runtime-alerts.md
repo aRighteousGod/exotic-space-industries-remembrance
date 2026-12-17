@@ -128,4 +128,5 @@ The icon-set/presentation fixtures additionally cover personal isolation, sentin
 and future-map-default normalization, partial/future-type provider fallback,
 provider removal/re-addition, message-scoped cleanup, dismissed once-only alerts,
 and first-delivery priority under the existing channel budgets. The asset audit
-checks all 108 built-in signals/PNGs and actual source/provenance hashes.
+checks 108 distinct built-in signals against 108 distinct PNGs and actual
+source/provenance hashes.

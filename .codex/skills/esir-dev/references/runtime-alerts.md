@@ -16,8 +16,12 @@ for every entry**, including future additions. Never hand-maintain a second list
 type toggles. Reuse existing keys when migrating; saved false values are authoritative.
 Missing settings, undeclared IDs and incomplete definitions must fail closed.
 
-The 27 current entries have 108 transparent 128×128 PNGs across Original, SVG,
-Rendered and Vanilla. They ship in **Graphics 6** under `graphics/gui/alerts/`: Original remains
+The 33 current entries use 27 artwork families, with 108 transparent 128×128 PNGs across
+Original, SVG, Rendered and Vanilla. A catalogue entry may set `artwork_id` to reuse an
+existing built-in family. Its alert ID, personal toggle and virtual signals remain unique;
+providers continue to override the alert ID, not the shared artwork ID. Omitted provider
+art falls back through the same built-in alias. New aliases must name an existing shipped
+family in every built-in set. They ship in **Graphics 6** under `graphics/gui/alerts/`: Original remains
 at `<id>.png`, with the others at `svg/<id>.png`, `rendered/<id>.png` and `vanilla/<id>.png`, referenced
 through `__exotic-space-industries-remembrance-graphics-6__/graphics/gui/alerts/`.
 Original PNGs and flat SVG masters remain unchanged.
