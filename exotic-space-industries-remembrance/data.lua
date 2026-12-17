@@ -34,6 +34,18 @@ simulations = require("__base__.prototypes.factoriopedia-simulations")
 
 require("prototypes/pipe-covers")
 require("prototypes/other")
+if settings.startup["ei-arrival-effects-enabled"].value then
+    require("prototypes/arrival-effects")
+    local beam=table.deepcopy(data.raw.beam["electric-beam"])
+    beam.name="ei-arrival-classic-beam"
+    beam.action=nil
+    beam.action_triggered_automatically=false
+    beam.hidden=true
+    data:extend{beam, {
+        type="font", name="ei-arrival-warning", from="default-bold", size=18,
+        border=true, border_color={r=0.05,g=0.03,b=0.07,a=1},
+    }}
+end
 require("prototypes/rocket-launch-plume-smoke")
 require("prototypes/fluids")
 require("prototypes/styles")

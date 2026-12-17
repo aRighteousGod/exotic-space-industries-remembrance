@@ -21,6 +21,23 @@
   ],
   "suites": [
     {
+      "id": "arrival-effects",
+      "quick": {"cases": ["candidate"], "profiles": ["default"]},
+      "eligibility": "active", "core": false, "engine_version": "2.1.24",
+      "evidence_kind": ["native-functional", "save-reload"],
+      "inventory": ["scripts/qc/arrival-effects"],
+      "paths": ["scripts/qc/arrival-effects/*", "exotic-space-industries-remembrance-graphics-7/info.json", "exotic-space-industries-remembrance-graphics-7/graphics/arrival-effects/**/*.png", "exotic-space-industries-remembrance-graphics-8/info.json", "exotic-space-industries-remembrance/lib/arrival-effects*.lua", "exotic-space-industries-remembrance/prototypes/arrival-effects.lua", "exotic-space-industries-remembrance/lib/echo-codex.lua", "exotic-space-industries-remembrance-graphics-8/graphics/arrival-effects/**/*.png", "exotic-space-industries-remembrance-graphics-8/sounds/arrival-effects/*"],
+      "cases": [{"id":"candidate"},{"id":"reload","requires":["candidate"]},{"id":"configuration","requires":["candidate"]}],
+      "profiles": [{"id":"default","quality":"enabled"},{"id":"timing-fixture","quality":"enabled","test_atlas":true},{"id":"choices","quality":"enabled","arrival_choices":true}],
+      "deadline_ticks": 1200, "timeout_seconds": 600,
+      "budget_reason": "The 288-, 336- and 480-tick timelines, sixteen concurrent presentations, deterministic selection checks and a mid-effect checkpoint require a bounded lifecycle fixture.",
+      "launch": {"scenario":"esir-qc-native-tests/native","helper":"scripts/qc/native-tests/helper","report":"native-test-{phase}.json"},
+      "checkpoint_executor": "server",
+      "supplementary_evidence": ["rendered", "audio", "multiplayer", "performance"],
+      "notes": "Actual arrival module and native render handles; sixteen synthetic actors exercise bounded work. Real entry hooks, visual/audio quality and network client agreement require separate evidence.",
+      "acceptance": "requires matching fresh receipt"
+    },
+    {
       "id": "gate-quality",
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",

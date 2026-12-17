@@ -126,7 +126,7 @@ end
 
 local function catalog_checks()
     local snapshot=options.snapshot()
-    check("catalog-exact-runtime-count",#snapshot.fields==113 and count(snapshot.values)==113)
+    check("catalog-exact-runtime-count",#snapshot.fields==116 and count(snapshot.values)==116)
     local native_count,seen,converted=0,{},0
     local kinds={["bool-setting"]="boolean",["int-setting"]="integer",["double-setting"]="number",["string-setting"]="string"}
     for name,prototype in pairs(prototypes.mod_setting) do
@@ -134,7 +134,7 @@ local function catalog_checks()
             native_count=native_count+1;check("native-global-catalogued-"..name,catalog.by_id[name]~=nil)
         end
     end
-    check("native-global-exact-count",native_count==113)
+    check("native-global-exact-count",native_count==116)
     for _,field in ipairs(snapshot.fields) do
         local prototype=prototypes.mod_setting[field.id]
         check("native-scope-"..field.id,prototype.setting_type=="runtime-global" and not seen[field.id])
@@ -302,7 +302,12 @@ local function gui_checks(player,tick)
     player.admin=true
     admin.open(player,"options",tick)
     local session=assert(storage.ei.admin_tools.sessions[player.index])
-    check("native-options-row-count",session.options and count(session.options.rows)==113)
+    check("native-options-row-count",session.options and count(session.options.rows)==116)
+    local moth="ei-arrival-witness-engine-enabled"
+    local initial_moth=initial[moth]
+    edit(player,session,moth,not initial_moth,tick);click(player,session.options.apply,tick)
+    check("arrival-options-map-authority",settings.global[moth].value==not initial_moth)
+    edit(player,session,moth,initial_moth,tick);click(player,session.options.apply,tick)
     edit(player,session,id,false,tick);click(player,session.options.apply,tick)
     check("native-gui-false-applied",settings.global[id].value==false and session.options.rows[id].value.state==false)
     check("native-gui-readback-baseline",session.options_draft.baseline[id]==false and next(session.options_draft.changes)==nil)
@@ -377,7 +382,7 @@ local function run_candidate(player,tick)
     defaults_fixture.checkpoint(check,defaults_context,player,tick,support.config.profile)
     storage.esir_native_options_saved={marker="runtime-options-native-v1",values=options.snapshot().values,
         migration_version=storage.ei.runtime_options.migration_version,player_index=player.index}
-    check("saved-acceptance-nonempty",count(storage.esir_native_options_saved.values)==113)
+    check("saved-acceptance-nonempty",count(storage.esir_native_options_saved.values)==116)
     return true
 end
 

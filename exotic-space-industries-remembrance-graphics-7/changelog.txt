@@ -1,0 +1,5 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-16
+  Features:
+    - Added the centered Black Suture wound and fluid animation. Graphics 8 supplies the ground stain and sound.

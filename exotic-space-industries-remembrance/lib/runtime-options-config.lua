@@ -41,6 +41,9 @@ add("ei-admin-tools-enabled", "administration", "admin", true)
 add("ei-tech-scaling-curveForm", "research", "research", true)
 for _,key in ipairs{"mode","cap","visual-style"} do add("ei-rocket-launch-pollution-"..key,"pollution","rocket",true) end
 add("ei-flammable-rupture-fidelity","effects","rupture",true)
+for _,variant in ipairs(require("lib/arrival-effects-manifest").variants) do
+    add("ei-arrival-"..variant.name.."-enabled","effects","arrival")
+end
 add("ei-fluid-safety-ignored-entities","pollution","fluid",true)
 for _,key in ipairs{"min","max"} do add("ei-fulgora-day-length-variation-"..key.."-multiplier","pollution","fulgora",true) end
 for _,key in ipairs{"em_train_glow","em_train_glow_timetolive","em_charger_glow","em_charger_glow_timetolive",

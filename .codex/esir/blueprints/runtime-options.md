@@ -12,8 +12,11 @@
 The catalog explicitly allows ESIR's runtime-global settings. Native `settings.global`
 owns every value; the editor creates no parallel override store. The 29 converted
 settings use their original name plus `-runtime`. Their hidden startup originals
-exist only as migration inputs. Current coverage is 113 fields: 29 conversions,
-79 terrain settings, two administration policies and three factory-passage settings.
+exist only as migration inputs. Current coverage is 116 fields: 29 conversions,
+79 terrain settings, two administration policies, three factory-passage settings,
+and three arrival choices. The arrival owner reads
+the three Effects checkboxes at admission. They remain editable with the startup
+master off, and an empty pool selects classic lightning when the master is on.
 Prototype metadata supplies exact types, ranges and allowed values. Provider-added
 alert sets extend both default selectors and the personal selector during settings.
 The catalog's legacy-name reader preserves false, zero and Off without fallback.

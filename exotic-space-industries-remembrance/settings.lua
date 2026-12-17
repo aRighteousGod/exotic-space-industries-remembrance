@@ -6,6 +6,12 @@ local singularity_lance_config = require("lib/singularity-lance-config")
 local gaian_saucer_wake_config = require("lib/gaian-saucer-wake-config")
 local emerald_hover_tank_config = require("lib/emerald-apocalypse-hover-tank-config")
 local arc_furnace_light_config = require("lib/arc-furnace-light-config")
+data:extend{{type="bool-setting", name="ei-arrival-effects-enabled", setting_type="startup",
+    default_value=true, order="arrival-a"}}
+for i,variant in ipairs(require("lib/arrival-effects-manifest").variants) do
+    data:extend{{type="bool-setting", name="ei-arrival-"..variant.name.."-enabled",
+        setting_type="runtime-global", default_value=true, order="arrival-b-"..i}}
+end
 data:extend({require("lib/machine-status-light-config").startup_setting_definition()})
 local fluid_safety_config = require("lib/fluid-safety-config")
 local enemy_difficulty_config = require("lib/enemy-difficulty-config")

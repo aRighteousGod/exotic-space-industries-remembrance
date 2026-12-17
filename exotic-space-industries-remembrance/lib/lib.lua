@@ -2134,7 +2134,12 @@ end
 
 
 -- Simulate lightning strike at position
-function ei_lib.strike_lightning(surface, pos)
+---@param surface LuaSurface
+---@param pos MapPosition
+---@param beam_name string? Optional visual-only beam for cosmetic callers.
+---@return LuaEntity? beam
+---@return LuaRenderObject? flash
+function ei_lib.strike_lightning(surface, pos, beam_name)
   if not surface or not pos then return end
   local palette = ei_lib.tint_palette
   if not palette then
@@ -2169,8 +2174,8 @@ function ei_lib.strike_lightning(surface, pos)
   }
 ]]
   -- Beam from above
-  surface.create_entity{
-    name = "electric-beam",
+  local beam = surface.create_entity{
+    name = beam_name or "electric-beam",
     source = {x = pos.x, y = pos.y - 20},
     position = {x= pos.x, y = pos.y},
     target = {x = pos.x, y = pos.y + 20},
@@ -2179,7 +2184,7 @@ function ei_lib.strike_lightning(surface, pos)
   }
 
   -- Colored light burst
-  rendering.draw_light{
+  local flash = rendering.draw_light{
     sprite = "utility/light_medium",
     target = pos,
     surface = surface,
@@ -2194,7 +2199,7 @@ function ei_lib.strike_lightning(surface, pos)
     name = "explosion",
     position = pos
   }
-
+  return beam, flash
 end
 
 --=====================================================================================================

@@ -27,7 +27,7 @@ fixture unchanged across the full matrix.
   ordinary reload and configuration; the two profiles retain scanner On and Off.
 
 - Native scope, type, bounds, defaults, false values and catalog completeness for
-  all 113 ESIR runtime-global settings. Independent inventory of 29 conversions;
+  all 116 ESIR runtime-global settings. Independent inventory of 29 conversions;
   each receives a real native edit, cache observation and restoration.
 - Boolean, integer, double, enum and free-string validation; invalid mixed edits
   write nothing. Free-form unknown entity names remain permitted. Pollution

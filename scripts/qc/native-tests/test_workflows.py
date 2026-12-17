@@ -182,6 +182,17 @@ class SettingsNormalization(unittest.TestCase):
             else:values['startup']['flag']['value']=0
             with self.subTest(change=change),self.assertRaises(ValueError):settings_file.assert_defaults(self.binary(values),self.defaults)
 
+    def test_explicit_startup_transition_preserves_other_bytes(self):
+        original=self.binary(self.values)
+        changed=settings_file.set_startup_booleans(original,{'flag':True})
+        self.assertEqual(1,sum(a!=b for a,b in zip(original,changed)))
+        self.assertEqual(len(original),len(changed))
+        self.assertEqual(original,settings_file.set_startup_booleans(changed,{'flag':False}))
+        self.assertIs(settings_file.decode(changed)['startup']['flag']['value'],True)
+        for invalid in ({'name':True},{'missing':False},{'flag':False},{'flag':1}):
+            with self.assertRaises(ValueError):
+                settings_file.set_startup_booleans(original,invalid)
+
     def test_normalization_requires_fresh_identity_and_default_inventory(self):
         with tempfile.TemporaryDirectory(dir=REPO/'temp',prefix='settings-contract-') as root:
             root=Path(root);(root/'script-output').mkdir()

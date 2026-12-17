@@ -59,6 +59,22 @@
                         "role":  "graphics companion assets"
                     },
                     {
+                        "id":  "exotic-space-industries-remembrance-graphics-7",
+                        "folder":  "exotic-space-industries-remembrance-graphics-7",
+                        "type":  "graphics-pack",
+                        "info_json":  "exotic-space-industries-remembrance-graphics-7\\info.json",
+                        "deploy_script":  "graphics7_process.ps1",
+                        "role":  "graphics companion assets"
+                    },
+                    {
+                        "id":  "exotic-space-industries-remembrance-graphics-8",
+                        "folder":  "exotic-space-industries-remembrance-graphics-8",
+                        "type":  "graphics-pack",
+                        "info_json":  "exotic-space-industries-remembrance-graphics-8\\info.json",
+                        "deploy_script":  "graphics8_process.ps1",
+                        "role":  "graphics and sound-effect companion assets"
+                    },
+                    {
                         "id":  "exotic-space-industries-remembrance-soundtrack-1",
                         "folder":  "exotic-space-industries-remembrance-soundtrack-1",
                         "type":  "soundtrack-pack",

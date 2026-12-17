@@ -1537,6 +1537,8 @@ function Get-EsirPackManifestData {
         'exotic-space-industries-remembrance-graphics-4'   = 'graphics4_process.ps1'
         'exotic-space-industries-remembrance-graphics-5'   = 'graphics5_process.ps1'
         'exotic-space-industries-remembrance-graphics-6'   = 'graphics6_process.ps1'
+        'exotic-space-industries-remembrance-graphics-7'   = 'graphics7_process.ps1'
+        'exotic-space-industries-remembrance-graphics-8'   = 'graphics8_process.ps1'
         'exotic-space-industries-remembrance-soundtrack-1' = 'soundtrack1_process.ps1'
         'exotic-space-industries-remembrance-soundtrack-2' = 'soundtrack2_process.ps1'
     }
@@ -1548,7 +1550,7 @@ function Get-EsirPackManifestData {
             'soundtrack-pack' { 'music and ambient audio companion assets' }
             default { 'primary gameplay and runtime pack' }
         }
-        if ($mod.folder_name -in @('exotic-space-industries-remembrance-graphics-4', 'exotic-space-industries-remembrance-graphics-5')) {
+        if ($mod.folder_name -in @('exotic-space-industries-remembrance-graphics-4', 'exotic-space-industries-remembrance-graphics-5', 'exotic-space-industries-remembrance-graphics-8')) {
             $role = 'graphics and sound-effect companion assets'
         }
         if ($mod.folder_name -eq 'minigun-turret-HD') { $role = 'standalone Factorio 2.1 minigun turret' }

@@ -1,0 +1,6 @@
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-01
+  Features:
+    - Black Suture now opens on the engineer. Blood spills forward through the wound until its stitches pull it closed over eight seconds.
+    - Moved the three arrival rituals and their positional sound cues into this dedicated graphics pack.

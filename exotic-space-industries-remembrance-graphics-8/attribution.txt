@@ -1,0 +1,9 @@
+Exotic Space Industries: Remembrance — Arrival effects
+
+Copyright (C) aRighteousGod
+Distributed under GPL-3.0-or-later. See LICENSE.md.
+
+The Witness Engine, the Palimpsest and the Black Suture use procedural
+particle animations rendered in Blender. The three positional sound cues
+were synthesized for these arrivals. Render and sound sources are maintained
+in the development repository.

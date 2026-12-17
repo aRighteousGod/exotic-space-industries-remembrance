@@ -327,6 +327,11 @@ end}
         spec=importlib.util.spec_from_file_location('esir_runtime_options_adapter',repo/'scripts/qc/runtime-options/adapter.py')
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         return module.stage(repo,main,helper,profile)
+    if suite=='arrival-effects':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('esir_arrival_adapter',repo/'scripts/qc/arrival-effects/adapter.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        return module.stage(repo,main,helper,profile)
     if suite=='scheduler-event-tick':return scheduler(repo,main,helper)
     if suite=='induction-circuit':return induction(repo,main,helper)
     if suite=='research-events':return research(repo,main,helper)

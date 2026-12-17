@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "fps": 60,
+  "frames": 288,
+  "seconds": 4.8,
+  "sample_rate": 48000,
+  "seed": 17961,
+  "variants": ["witness-engine", "palimpsest", "black-suture"],
+  "selection": "independent uniform integer 1..3; repeats allowed",
+  "phases": [
+    {"name": "disturbance", "first_frame": 1, "end_exclusive": 37},
+    {"name": "formation", "first_frame": 37, "end_exclusive": 91},
+    {"name": "manifestation", "first_frame": 91, "end_exclusive": 169},
+    {"name": "resolution", "first_frame": 169, "end_exclusive": 229},
+    {"name": "residue", "first_frame": 229, "end_exclusive": 289}
+  ],
+  "camera": {"preset": "factorioRenderingPreset_v4.blend", "ortho_scale": 10.5, "pixels_per_tile": 64},
+  "resources": {"gpu_only": true, "cpu_corender": false, "max_cpu_workers": 14, "vram_headroom_bytes": 1073741824, "parallel_gpu_jobs": 1}
+}

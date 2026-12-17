@@ -1,10 +1,10 @@
 --==============================================================================
 -- ESIR FILE MAP
--- owns: startup/configuration messaging, arrival-wave rendering, and visual settings mirrors
+-- owns: startup/configuration messaging, character-ready arrival admission, and visual settings mirrors
 -- loaded_by: exotic-space-industries-remembrance\control.lua
--- cadence: init, configuration-changed, on_load, and guarded on_tick arrival-wave rendering
--- forwarded_events: on_settings_changed, on_init, on_configuration_changed, on_load, on_tick, has_tick_work, on_player_created, on_player_joined_game, on_cutscene_cancelled, on_cutscene_finished, on_player_respawned, repair_runtime_state
--- storage_roots: storage.ei.arrival_waves, storage.ei.arrival_waves_next_due_tick, storage.ei.pending_arrivals, storage.ei.lamp_removals, storage.ei.que_*, storage.ei.em_*_glow*, storage.ei.rocket_launch_pollution, storage.ei.fulgora_day_length_variation, storage.ei.nauvis_pressure
+-- cadence: init, configuration-changed, player entry, and guarded on_tick arrival cue delegation
+-- forwarded_events: on_settings_changed, handle_global_settings, queue_arrival, queue_players, flush_pending_arrivals, youHaveArrived, has_tick_work, arrival_waves, cancel_arrival, repair_runtime_state
+-- storage_roots: storage.ei.pending_arrivals, storage.ei.lamp_removals, storage.ei.que_*, storage.ei.em_*_glow*, storage.ei.rocket_launch_pollution, storage.ei.fulgora_day_length_variation, storage.ei.nauvis_pressure
 -- gui_ids: none
 -- remote_interfaces: none
 -- rebuild_on: startup setting changes, init, configuration migration
@@ -13,6 +13,7 @@
 -- Echo Codex Generator: A ritual system of dynamic proclamation
 ei_lib = require("lib/lib")
 local runtime_options = require("lib/runtime-options-config")
+local arrival_effects = require("lib/arrival-effects")
 echo_codex = {}
 
 --====================================================================================================
@@ -493,51 +494,14 @@ local function ensure_pending_arrivals()
 	return storage.ei.pending_arrivals
 end
 
-local function ensure_arrival_waves()
-	if not storage.ei then
-		storage.ei = {}
-	end
-	if type(storage.ei.arrival_waves) ~= "table" then
-		storage.ei.arrival_waves = {}
-	end
-	return storage.ei.arrival_waves
+---@param player_index uint
+function echo_codex.cancel_arrival(player_index)
+	arrival_effects.cancel(player_index)
+	local pending = storage.ei and storage.ei.pending_arrivals
+	if pending then pending[player_index] = nil end
 end
 
----@param arrival_waves table|nil
----@return uint wave_id
-local function get_next_arrival_wave_id(arrival_waves)
-	local wave_id = 1
-
-	for id, _ in pairs(arrival_waves or {}) do
-		local numeric_id = tonumber(id)
-		if numeric_id and numeric_id >= wave_id then
-			wave_id = numeric_id + 1
-		end
-	end
-
-	return wave_id
-end
-
----@param arrival_waves table|nil
----@return uint next_due_tick
-local function recalculate_next_arrival_wave_tick(arrival_waves)
-	local next_due_tick = 0
-
-	for _, wave in pairs(arrival_waves or {}) do
-		if type(wave) == "table" then
-			for _, beam in ipairs(wave) do
-				local beam_tick = tonumber(beam and beam.tick) or 0
-				if beam_tick > 0 and (next_due_tick <= 0 or beam_tick < next_due_tick) then
-					next_due_tick = beam_tick
-				end
-			end
-		end
-	end
-
-	storage.ei.arrival_waves_next_due_tick = next_due_tick
-	return next_due_tick
-end
-
+---@param player_index uint
 function echo_codex.queue_arrival(player_index)
 	if not player_index then
 		return
@@ -546,6 +510,7 @@ function echo_codex.queue_arrival(player_index)
 	pending[player_index] = true
 end
 
+---@param players table<uint, LuaPlayer>|nil
 function echo_codex.queue_players(players)
 	if not players then
 		return
@@ -557,6 +522,7 @@ function echo_codex.queue_players(players)
 	end
 end
 
+---@param event EventData.on_tick|nil
 function echo_codex.flush_pending_arrivals(event)
 	if not event or not event.tick or not storage.ei or not storage.ei.pending_arrivals then
 		return
@@ -583,7 +549,8 @@ function echo_codex.flush_pending_arrivals(event)
 		pending[player_index] = nil
 	end
 
-	for _, player_index in pairs(ready_players) do
+	table.sort(ready_players)
+	for _, player_index in ipairs(ready_players) do
 		echo_codex.youHaveArrived({
 			player_index = player_index,
 			tick = event.tick,
@@ -592,6 +559,10 @@ function echo_codex.flush_pending_arrivals(event)
 	end
 end
 
+---@class ArrivalEntryEvent
+---@field player_index uint
+---@field tick MapTick
+---@param event ArrivalEntryEvent|nil
 function echo_codex.youHaveArrived(event)
 	if not event or not event.tick or not event.player_index then
 		return
@@ -601,82 +572,15 @@ function echo_codex.youHaveArrived(event)
 		log("youHaveArrived: invalid player")
 		return
 	end
-	local setTick = event.tick
-	local surface = player.surface
-	local pos = player.position
-	local force = player.force or "player"
-
-	-- Store wave data in global to be updated
-
-	local arrival_waves = ensure_arrival_waves()
-	local wave_id = get_next_arrival_wave_id(arrival_waves)
-	local wave_duration = 60
-	local wave_beams = {}
-
-	for t = 0, 2 do -- expanding waves
-		local tick_offset = t * 10
-		for i = 1, 16 do --circle
-			local angle = (math.pi * 2 / 16) * i + t * 0.2
-			local radius = 2 + t * 1.5
-			local offset = {
-				x = pos.x + math.cos(angle) * radius,
-				y = pos.y + math.sin(angle) * radius,
-			}
-
-			table.insert(wave_beams, {
-				source = offset,
-				target = pos,
-				duration = math.max(10, wave_duration - tick_offset),
-				force = force,
-				surface = surface,
-				tick = setTick + tick_offset,
-			})
-		end
+	-- One admission owns all visuals, audio and notices; duplicate hooks do not replay.
+	local admitted, color = arrival_effects.start(player, event.tick)
+	if not admitted then return end
+	if color then
+		log(">> EI Arrival event triggered for player: " .. player.name)
+		player.print({"", "[font=default-semibold]", {"ei-arrival.lament"}, "[/font]"})
+		game.print({"", "[font=default-bold]⟬ ", {"ei-arrival.stirs"}, " ⟭[/font]"},
+			{color=color, skip=defines.print_skip.never})
 	end
-
-	arrival_waves[wave_id] = wave_beams
-	local next_due_tick = tonumber(storage.ei.arrival_waves_next_due_tick) or 0
-	if next_due_tick <= 0 or setTick < next_due_tick then
-		storage.ei.arrival_waves_next_due_tick = setTick
-	end
-
-	-- Central FX: explosion, smoke, light
-	for i = 1, 5 do
-		--    local bang = pos.x + ei_rng.float("lightning" .. i) * 2 - 1
-		--    local boom = pos.y + ei_rng.float("lightning" .. i) * 2 - 1
-		local bang = pos.x + math.random() * 2 - 1
-		local boom = pos.y + math.random() * 2 - 1
-		local sentPos = { x = bang, y = boom }
-		if math.random() > 0.3 then
-			ei_lib.strike_lightning(surface, sentPos)
-		end
-		bang = pos.x + math.random() * 2 - 1
-		boom = pos.y + math.random() * 2 - 1
-	end
-	surface.create_entity({
-		name = "big-artillery-explosion",
-		position = {
-			x = pos.x,
-			y = pos.y,
-		},
-		force = force,
-	})
-	surface.create_trivial_smoke({ name = "electric-smoke", position = pos })
-
-	rendering.draw_light({
-		sprite = "utility/light_medium",
-		target = pos,
-		surface = surface,
-		color = { r = 0.8, g = 0.1, b = 1.0 },
-		intensity = 2.0,
-		scale = 5.0,
-		time_to_live = 300,
-	})
-	log(">> EI Arrival event triggered for player: " .. player.name)
-	-- Echoed warnings
-	ei_lib.crystal_echo("Fragments of GAIA's lament ripple across space-time...", "default-semibold", player)
-	ei_lib.crystal_echo("⟬ THE SYSTEM STIRS ⟭", "default-bold")
-	ei_lib.crystal_echo_floating("⚠️ YOU HAVE BEEN SEEN ⚠️", player.character, 600, "wrath")
 	if not script.active_mods["recipe-icons-improvement-for-esir"]
         and runtime_options.get("ei-check-for-recipe-icons-improvement-mod", true) then
 		ei_lib.crystal_echo(
@@ -688,59 +592,13 @@ end
 ---@param event EventData.on_tick|table|nil
 ---@return boolean
 function echo_codex.has_tick_work(event)
-	if not event or not event.tick or not (storage and storage.ei) then
-		return false
-	end
-
-	local arrival_waves = storage.ei.arrival_waves
-	if type(arrival_waves) ~= "table" or next(arrival_waves) == nil then
-		if storage.ei.arrival_waves_next_due_tick ~= 0 then
-			storage.ei.arrival_waves_next_due_tick = 0
-		end
-		return false
-	end
-
-	local next_due_tick = tonumber(storage.ei.arrival_waves_next_due_tick) or 0
-	if next_due_tick <= 0 then
-		next_due_tick = recalculate_next_arrival_wave_tick(arrival_waves)
-	end
-
-	return next_due_tick > 0 and event.tick >= next_due_tick
+	return event ~= nil and event.tick ~= nil and arrival_effects.has_due(event.tick)
 end
 
+-- Retain the coordinator's established entrypoint; the arrival owner services cues.
 ---@param e EventData.on_tick|table|nil
 function echo_codex.arrival_waves(e)
-	if not echo_codex.has_tick_work(e) then
-		return
-	end
-
-	local arrival_waves = ensure_arrival_waves()
-	local next_due_tick = 0
-	for id, wave in pairs(arrival_waves) do
-		for i = #wave, 1, -1 do
-			local beam = wave[i]
-			local beam_tick = tonumber(beam and beam.tick) or 0
-			if beam_tick > 0 and e.tick >= beam_tick then
-				local pX = beam.source.x - beam.target.x
-				local pY = beam.source.y - beam.target.y
-				beam.surface.create_entity({
-					name = "electric-beam",
-					source = beam.source,
-					position = { x = pX, y = pY },
-					target = beam.target,
-					duration = beam.duration,
-					force = beam.force,
-				})
-				table.remove(wave, i)
-			elseif beam_tick > 0 and (next_due_tick <= 0 or beam_tick < next_due_tick) then
-				next_due_tick = beam_tick
-			end
-		end
-		if #wave == 0 then
-			arrival_waves[id] = nil
-		end
-	end
-	storage.ei.arrival_waves_next_due_tick = next_due_tick
+	if e and e.tick ~= nil then arrival_effects.update(e.tick) end
 end
 
 --[[
@@ -772,7 +630,7 @@ end
 function echo_codex.repair_runtime_state(reason,tick)
     local pending=ensure_pending_arrivals()
     for index in pairs(pending) do if not game.get_player(index) then pending[index]=nil end end
-    recalculate_next_arrival_wave_tick(ensure_arrival_waves())
+    arrival_effects.repair(tick)
     return true
 end
 

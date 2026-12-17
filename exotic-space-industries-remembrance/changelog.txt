@@ -2,6 +2,8 @@
 Version: 1.4.03
 Date: 11-4-2026
   Features:
+    - Arrival effects now have a startup switch and three Map checkboxes under Administration Options > Effects. Clear all three to restore classic lightning, smoke and expanding beam rings. Each arrival announces THE SYSTEM STIRS and reveals YOU HAVE BEEN SEEN at its own cue.
+    - Replaced arrival lightning and explosions with three randomly selected 60 FPS rituals: the Witness Engine, the Palimpsest and the Black Suture, each with its own dark sound sequence. Each reaches 12 tiles across and draws over buildings and the engineer. The Witness Engine turns its eye toward the engineer and holds the stare between narrowing lids. The lids curl into a crooked grin, and the teeth dissolve in puffs of smoke. Its sound follows the full 5.6-second arrival. The Palimpsest throws a torn shoulder of ash across the paving, and Black Suture opens a wound centered on the engineer. Blood pours forward until the stitches pull it closed over eight seconds. The effects stay at the arrival position, leave movement available and cause no damage.
     - Added a gate estimator sub-menu to the gate menu with per-item energy estimates and graphs of energy, stress, cooldown and throughput for configurable routes and supply rates.
     - Gate quality now reduces transfer energy and all operating upkeep by a factor of 1 / (1 + 0.2 × quality level). The gate console shows the resulting energy cost; receivers and cargo quality do not affect the discount.
     - Added an ash-producing mode to industrial combustion turbines in solid fuel mode, with 10% less maximum power, electricity per fuel and pollution. Empty the residue slots before switching back to ash-free or fluid operation.

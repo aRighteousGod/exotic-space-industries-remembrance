@@ -9,7 +9,7 @@ import math
 import struct
 
 
-def decode(data):
+def decode(data, *, boolean_offsets=None):
     stream=io.BytesIO(data)
     def take(count):
         value=stream.read(count)
@@ -25,11 +25,13 @@ def decode(data):
         size=number('B')
         if size==255: size=number('I')
         return take(size).decode('utf-8')
-    def tree(depth=0):
-        if depth>20: raise ValueError('Settings nesting limit')
+    def tree(path=()):
+        if len(path)>20: raise ValueError('Settings nesting limit')
         kind=number('B'); boolean()
         if kind==0: return None
-        if kind==1: return boolean()
+        if kind==1:
+            if boolean_offsets is not None: boolean_offsets[path]=stream.tell()
+            return boolean()
         if kind in (2,6,7):
             value=number({2:'d',6:'q',7:'Q'}[kind])
             if not math.isfinite(value): raise ValueError('Nonfinite settings value')
@@ -39,8 +41,8 @@ def decode(data):
             size=number('I')
             if size>100000: raise ValueError('Settings collection limit')
             result={} if kind==5 else []
-            for _ in range(size):
-                key=string(); value=tree(depth+1)
+            for index in range(size):
+                key=string(); value=tree(path+(index if kind==4 else key,))
                 if kind==4: result.append(value)
                 else:
                     if key in result: raise ValueError('Duplicate settings key')
@@ -54,6 +56,21 @@ def decode(data):
     if not isinstance(result,dict) or set(result)!={'startup','runtime-global','runtime-per-user'}:
         raise ValueError('Incomplete settings sections')
     return result
+
+
+def set_startup_booleans(data, changes):
+    """Edit only the specified native boolean payload bytes, before a game launch."""
+    offsets={}
+    settings=decode(data,boolean_offsets=offsets)
+    updated=bytearray(data)
+    for name,target in changes.items():
+        field=('startup',name,'value')
+        if type(target) is not bool or field not in offsets:
+            raise ValueError('Expected a startup boolean: '+name)
+        if settings['startup'][name]['value'] is target:
+            raise ValueError('Startup setting already has the requested value: '+name)
+        updated[offsets[field]]=int(target)
+    return bytes(updated)
 
 
 def same_value(left,right):

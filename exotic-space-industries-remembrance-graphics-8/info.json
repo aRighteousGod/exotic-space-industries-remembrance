@@ -1,0 +1,12 @@
+{
+    "name": "exotic-space-industries-remembrance-graphics-8",
+    "version": "1.0.0",
+    "title": "Exotic Space Industries: Remembrance Graphics 8",
+    "author": "aRighteousGod",
+    "factorio_version": "2.1",
+    "license": "GPL-3.0-or-later",
+    "description": "Witness Engine and Palimpsest animations, Black Suture ground stain and all three arrival sounds. Graphics 7 supplies the Black Suture wound and fluid animation.",
+    "dependencies": [
+        "base >= 2.1.24"
+    ]
+}

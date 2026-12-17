@@ -4,12 +4,15 @@
 <a id="admin-repair"></a>
 ## Admin repair
 
-Arrival repair normalizes pending players and the saved wave due minimum without replaying arrival rewards/effects. Informatron notification repair prunes only nonexistent force ownership, retaining delivered-page history. Admin registry diagnostics remain separate from mutating legacy status getters.
+Arrival repair normalizes pending players and rebuilds the arrival module's indexed cue deadlines without rerolling variants or replaying sound/messages. It discards queued legacy beam emissions. Informatron notification repair prunes only nonexistent force ownership, retaining delivered-page history. Admin registry diagnostics remain separate from mutating legacy status getters.
 
 ## Implementation sources
 
 - [dollies.lua](../../../exotic-space-industries-remembrance/scripts/data-final-updates/dollies.lua)
 - [echo-codex.lua](../../../exotic-space-industries-remembrance/lib/echo-codex.lua)
+- [arrival-effects.lua](../../../exotic-space-industries-remembrance/lib/arrival-effects.lua)
+- [arrival-effects-manifest.lua](../../../exotic-space-industries-remembrance/lib/arrival-effects-manifest.lua)
+- [arrival-effects.lua prototypes](../../../exotic-space-industries-remembrance/prototypes/arrival-effects.lua)
 - [compat.lua](../../../exotic-space-industries-remembrance/scripts/control/compat.lua)
 - [air-scrubber-compat.lua](../../../exotic-space-industries-remembrance/scripts/control/air-scrubber-compat.lua)
 - [debug.lua](../../../exotic-space-industries-remembrance/scripts/control/debug.lua)
@@ -98,10 +101,11 @@ flowchart TD
   T[Coordinator event.tick] --> F[flush_pending_arrivals]
   Q --> F
   F --> C{Valid player with character?}
-  C -->|ready| A[youHaveArrived and timed waves]
+  C -->|ready| A[youHaveArrived admits a distinct entry]
   C -->|not ready| Q
   C -->|stale player| X[Remove pending entry]
-  A --> W[Due wave service and removal]
+  A -->|master on| W[Choose an enabled ritual or classic lightning and schedule its cues]
+  A --> M[Check optional recipe-icons reminder]
   R[Research or burst refresh] --> N[Per-force page deduplication]
   N --> I[Informatron announcement]
 ```
@@ -118,7 +122,75 @@ from the startup setting. Imports remain at control parsing time. All seven
 locales supply menu/title keys, body text, crystal-charge labels and preset labels;
 the page owns no weapon, movement, payment, notification or periodic work.
 
-`storage.ei.pending_arrivals` deduplicates players; `arrival_waves` and `arrival_waves_next_due_tick` hold scheduled beam records and their derived minimum. `flush_pending_arrivals` drops nonexistent players, waits for character readiness, then calls `youHaveArrived` with the flush callback's current tick. The pending entry stores no original enqueue timestamp. Wave service removes completed beams and empty waves.
+`storage.ei.pending_arrivals` deduplicates players. `flush_pending_arrivals` drops nonexistent players, waits for character readiness, then calls `youHaveArrived` with the flush callback's current tick. The pending entry stores no original enqueue timestamp. A distinct entry may deliver the recipe-icons reminder even when startup disables rituals. The GAIA line and shared announcement require a played ritual.
+
+<a id="arrival-rituals"></a>
+### Arrival rituals
+
+`storage.ei.arrival_effects` owns one active record per player, a dedicated persisted
+`LuaRandomGenerator`, and the shared scheduler's indexed deadline queue. The RNG is
+created on the first admission with at least two eligible rituals. Each such entry
+uses one uniform draw over enabled Map choices in manifest order and saves the original
+index. A single choice is forced. An empty pool selects classic lightning (index zero).
+Duplicate hooks, repair, and forced choices leave the selection stream untouched.
+Live edits apply on the next admission; a running or loaded ritual keeps its choice.
+
+Graphics 7 holds the moving Black Suture stripes. Graphics 8 holds its ground
+stain, both other animations and all positional cues.
+The startup master gates both packs' animation/sound prototypes and the cosmetic
+classic beam. Switching it off removes owned handles and cue deadlines during repair.
+Reminder-only entries deduplicate by character, surface and the shared admission window,
+without scheduling work. The recipe-icons option keeps its existing audience and entry hooks.
+
+Classic uses the same deadline queue. Three rings of sixteen actionless beams converge
+on the admission position at ticks 0, 10 and 20; the blast, smoke and lightning burst
+occur once. All ring beams end at tick 60 and the violet light lasts 300 ticks.
+Every new presentation announces THE SYSTEM STIRS on entry and displays an outlined, shadowed,
+localized warning at its own cue (Witness 168, Palimpsest and Suture 90, classic 20).
+It uses only the remaining portion of its 120-tick lifetime during repair. Records from
+before the timed warning keep their original presentation without a second warning.
+Black Suture adds a small night light at its high caption for that same interval.
+
+The Witness Engine runs for 336 ticks, the Palimpsest for 288 and Black Suture
+for 480. Black Suture centers its opening stitch on the engineer and preserves
+the blood and wound occlusion in one rendered layer. The selected master owns
+the end deadline, light changes and duplicate
+admission window. Active saves with a shorter previous master rebuild their
+handles from the original admission tick. Every authored frame is 1/60 second.
+Native playback advances one frame
+per simulation tick. A trimmed layer's first tick is `started + offset`; its
+animation offset is `(-first_tick - 1) % layer.frames`: native rendering follows
+the callback tick by one, and ignores negative offsets despite returning them
+through the property getter. A nonnegative modulo cancels the global render clock.
+Restoration uses the same original first tick. The remaining
+TTL ends at the layer's original last tick, so a repaired animation cannot loop or
+extend the arrival. Atlas stripes retain row-major ordering and exact frame counts.
+Individual native animation prototypes support at most 255 frames. Longer layers
+use adjacent temporal segments with independent absolute start offsets; segment
+changes preserve the selected master without duplicating or skipping a pose.
+
+The effect targets the copied admission position, never the moving character.
+Ground, rear, foreground and luminous animation objects plus one local light are
+owned by the record. All four animation layers draw over buildings and characters,
+in that order from ground to glow. Layer boundaries, the master endpoint and
+light changes set the next deadline. The light changes at 36, 90, 168 and 228
+ticks for Ash and Vein. Moth carries its held gaze through the last light change
+at tick 276. A positional sound starts once at admission and lasts 5.6 seconds
+for Moth or 4.8 seconds for Ash and Vein. Repair preserves the original clock.
+
+An overlapping hook for the same valid character while its arrival is active is
+ignored. Records retain the character's native unit number: the load transition can
+invalidate a stored `LuaEntity` reference while the player's live character keeps
+that unit number. Validation refreshes the reference only for the same native unit
+on the same surface, preserving its selection, start tick and RNG state. A genuinely
+new character has a different unit number and replaces obsolete state. Invalid characters/players,
+surface changes and completion destroy owned render objects and remove the indexed
+deadline. Native TTL also bounds orphaned visuals. Surface/death/removal handlers
+perform immediate cleanup; cue service provides a bounded fallback for script-driven
+entity invalidation. Queued legacy waves are discarded at upgrade repair and at
+first admission when creating the new owner, covering same-version development
+installs that did not receive a configuration-change event; already
+created ephemeral legacy entities expire naturally.
 
 `storage.ei.informatron_messager.notified_by_force` stores announced pages by force index. Both `on_research_finished` and `on_scripted_research_burst` use the same deduplication path; the burst path inspects completed technologies instead of inventing one representative research event.
 
@@ -129,12 +201,12 @@ Diagnostic entrypoints include `ei_runtime_status`, `ei_orbital_scanner_probe`, 
 <a id="tick-flow"></a>
 ## Tick flow
 
-Arrival scheduling and waves use the coordinator's event tick. Pending readiness is checked by the coordinator's arrival flush; due wave service uses the stored minimum. Keep both event-supplied tick paths intact. Explicit command/remote diagnostics may have no gameplay event tick and use existing observational APIs; this does not justify replacing available callback ticks elsewhere.
+Arrival admission and cue service use the coordinator's event tick. Pending readiness is checked by the coordinator's arrival flush; the cue gate peeks the shared deadline queue in constant time. Keep both event-supplied tick paths intact. Explicit command/remote diagnostics may have no gameplay event tick and use existing observational APIs; this does not justify replacing available callback ticks elsewhere.
 
 <a id="lifecycle"></a>
 ## Lifecycle and cleanup
 
-Settings synchronization occurs through init/configuration orchestration. Player-created/joined/cutscene/respawn hooks and singleplayer init enqueue work. No arrival gameplay should move into `on_load`. Invalid pending players are removed, and consumed wave records are deleted. Existing beam records contain surface references; changing surface lifecycle behavior requires checking that delayed presentation cannot dereference a removed surface.
+Settings synchronization occurs through init/configuration orchestration. Player-created/joined/cutscene/respawn hooks and singleplayer init enqueue work. No arrival gameplay moves into `on_load`. Invalid pending players are removed. A loaded active ritual continues its saved selection and original timing; the overlapping singleplayer-init hook is deduplicated. A newly accepted load/join always receives the complete sequence. Surface and character validity are checked before native presentation calls.
 
 Remote callbacks and command registration remain available after script reload through module loading, while persistent counters/queues live in storage. Newly added optional integration must preserve an absent-mod path. Page notification flags intentionally survive reload to avoid repeated announcements.
 
@@ -143,4 +215,16 @@ Remote callbacks and command registration remain available after script reload t
 
 Use the [GUI lifecycle fixture](../../../scripts/qc/control-ups/gui-lifecycle.lua) and [control lifecycle driver](../../../scripts/invoke-control-lifecycle-qc.ps1) for entry/GUI transitions, and the [scripted research helper](../../skills/esir-dev/references/scripted-research-qc-helper.md) for notification fan-out. Inspect the real command callback before invoking it; Gaia reforge is destructive gameplay behavior.
 
-Cover new-save entry, characterless player waiting, reconnect, SP reload, stale player removal, disabled optional dependencies, force page deduplication, compatibility override refresh, and delayed waves during surface changes. The current source review is not a fresh visual or multiplayer validation, and the cited fixtures do not prove every optional integration.
+Cover new-save entry, characterless player waiting, reconnect, SP reload, stale player removal, disabled optional dependencies, force page deduplication, compatibility override refresh, and arrival cleanup during surface changes. The current source review is not a fresh visual or multiplayer validation, and the cited fixtures do not prove every optional integration.
+
+Arrival-specific coverage: `test-suite: arrival-effects`,
+`test-case: arrival-effects/candidate`, `test-case: arrival-effects/reload`, and
+`test-case: arrival-effects/configuration`. The diagnostic timing-atlas profile
+uses identifiable fixture frames and cannot certify shipping media. Sixteen
+synthetic actors exercise the actual presentation owner with real native
+characters/render handles; this is not sixteen connected network clients.
+The choices profile covers all eight Map combinations and the startup-off transition.
+Run `python -B scripts/qc/arrival-effects/review_settings.py` for real-player entry
+and warning screenshots of all four choices by day and night at gameplay zoom.
+Source/capture verification, native lifecycle checks, rendered artwork/audio review
+and multiplayer/performance receipts remain distinct evidence obligations.

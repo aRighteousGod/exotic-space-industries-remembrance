@@ -299,6 +299,21 @@ def execute_row(row, engine=None, qualification=None):
                 write_json(evidence/'checkpoint.json',{'sha256':hashlib.sha256(checkpoint.read_bytes()).hexdigest(),'bytes':checkpoint.stat().st_size,'executor':'graphical' if graphical else 'server'})
             if phase=='configuration':
                 info=read_json(helper/'info.json');info['version']='0.0.2';write_json(helper/'info.json',info)
+                changes=metadata.get('configuration_startup_booleans')
+                if changes:
+                    import settings_file
+                    settings_path=Path(record['mods'])/'mod-settings.dat'
+                    original=settings_path.read_bytes()
+                    updated=settings_file.set_startup_booleans(original,changes)
+                    # Replace only this run's directory entry, including when its
+                    # seed settings are hardlinked. The ordinary phase guard then
+                    # fingerprints the new bytes and requires them to stay exact.
+                    with tempfile.TemporaryDirectory(dir=settings_path.parent) as private:
+                        staged=Path(private)/'mod-settings.dat'
+                        staged.write_bytes(updated)
+                        staged.replace(settings_path)
+                    write_json(evidence/'configuration-startup-settings.json',{'changes':changes,
+                        'before_sha256':hashlib.sha256(original).hexdigest(),'after_sha256':hashlib.sha256(updated).hexdigest()})
                 frozen,final_inputs=source_hash({'main':main,'helper':helper})
                 write_json(evidence/'configuration-inputs.json',final_inputs)
             envelope={**initial,'phase':phase,'cases':[phase],'checkpoint':False}
