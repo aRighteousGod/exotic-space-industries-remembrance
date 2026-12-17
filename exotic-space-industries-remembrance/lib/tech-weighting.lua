@@ -78,6 +78,9 @@ local WEIGHTING_RULES = {
         },
         prefixes = {
             "cb-coldjet-ammo-damage-",
+            "ei_acc_",
+            "ei_spd_",
+            "ei_eff_",
             "tl-multi-zap-",
             "tl-slowdown-",
             "tl-single-zap-",

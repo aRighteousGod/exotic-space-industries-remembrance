@@ -93,7 +93,7 @@ data:extend({
       setting_type = "startup",
       default_value = 2,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4a",
   },
   {
@@ -111,7 +111,7 @@ data:extend({
       setting_type = "startup",
       default_value = 2,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4c",
   },
     {
@@ -120,7 +120,7 @@ data:extend({
       setting_type = "startup",
       default_value = 2,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4d",
   },
     {
@@ -129,7 +129,7 @@ data:extend({
       setting_type = "startup",
       default_value = 2,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4e",
   },
     {
@@ -138,7 +138,7 @@ data:extend({
       setting_type = "startup",
       default_value = 2,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4f",
   },
     {
@@ -147,7 +147,7 @@ data:extend({
       setting_type = "startup",
       default_value = 1,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4g",
   },
     {
@@ -156,7 +156,7 @@ data:extend({
       setting_type = "startup",
       default_value = 1,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4h",
   },
     {
@@ -165,7 +165,7 @@ data:extend({
       setting_type = "startup",
       default_value = 1,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4i",
   },
     {
@@ -174,7 +174,7 @@ data:extend({
       setting_type = "startup",
       default_value = 1,
       minimum_value = 1,
-      maximum_value = 10,
+      maximum_value = 100,
       order  = "a4j",
   },
   {
