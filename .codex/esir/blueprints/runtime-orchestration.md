@@ -62,9 +62,10 @@ flowchart TD
 <a id="build-lifetime"></a>
 ## Build entity lifetime
 
-The build wrapper retains the original event and supplied tick. It validates the
-scrubber result after synchronous external notification, observes terrain/admin
-placement activity, then runs radar, flamethrower, water and ANISETRON cleanup in
+The build wrapper retains the original event and supplied tick. Build and clone
+dispatch route only the base `atan-air-scrubber` through `repair_quality_variant`
+and validate its result after synchronous external notification. Build then observes
+terrain/admin placement activity and runs radar, flamethrower, water and ANISETRON cleanup in
 that order. It reacquires the event entity before the Spidertron transaction guard;
 internal replacements must not bypass copied-helper cleanup or early observation.
 

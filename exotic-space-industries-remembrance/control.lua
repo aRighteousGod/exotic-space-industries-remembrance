@@ -2265,18 +2265,31 @@ function updater(event)
 end
 
 ---@param event EventData.on_entity_cloned
+---@param clone_event table Clone adapter passed to build receivers.
+---@param destination LuaEntity|nil
+local function set_clone_destination(event, clone_event, destination)
+    event.destination = destination
+    clone_event.destination = destination
+    clone_event.entity = destination
+    clone_event.created_entity = destination
+end
+
+---@param event EventData.on_entity_cloned
 function on_cloned_entity(event)
-    if event and ei_factory_passage.is_helper(event.destination) then
+    if not event or not ei_lib.entity_check(event.destination) then return end
+    if ei_factory_passage.is_helper(event.destination) then
         ei_factory_passage.on_built(event.destination,event);return
     end
-    if event then event.destination = ei_air_scrubber.normalize(event.destination) end
     -- Clone events expose the new entity as `destination`, not `entity`.
     -- Route only clone-safe registration/update hooks here; full build routing
     -- also contains constructor paths and surface swaps that are not clone-safe.
-    local current_tick = event and event.tick
-    local destination = event and event.destination or nil
-    if not destination or not destination.valid then
-        return
+    local current_tick = event.tick
+    local destination = ei_lib.get_valid_entity(event.destination)
+    if not destination then return end
+    if destination.name == ei_air_scrubber.base_name then
+        destination = ei_lib.get_valid_entity(ei_air_scrubber.repair_quality_variant(destination))
+        event.destination = destination
+        if not destination then return end
     end
     if ei_induction_matrix.on_entity_cloned(event) then return end
     ei_terrain_evolution.on_entity_built(event)
@@ -2305,19 +2318,19 @@ function on_cloned_entity(event)
     -- Keep the clone-safe owner set separate. Every shell handoff updates all
     -- aliases before later receivers and the original settings-paste tail run.
     destination = ei_combustion_turbine.on_built_entity(clone_event)
-    event.destination, clone_event.entity, clone_event.created_entity, clone_event.destination = destination, destination, destination, destination
+    set_clone_destination(event, clone_event, destination)
     if not destination then return end
     destination = ei_induction_matrix.on_built_entity(clone_event)
-    event.destination, clone_event.entity, clone_event.created_entity, clone_event.destination = destination, destination, destination, destination
+    set_clone_destination(event, clone_event, destination)
     if not destination then return end
     destination = ei_crystal_accumulator.on_built_entity(clone_event)
-    event.destination, clone_event.entity, clone_event.created_entity, clone_event.destination = destination, destination, destination, destination
+    set_clone_destination(event, clone_event, destination)
     if not destination then return end
     destination = ei_teslas_legacy.on_built_entity(clone_event)
-    event.destination, clone_event.entity, clone_event.created_entity, clone_event.destination = destination, destination, destination, destination
+    set_clone_destination(event, clone_event, destination)
     if not destination then return end
     destination = ei_steam_train.on_built_entity(clone_event)
-    event.destination, clone_event.entity, clone_event.created_entity, clone_event.destination = destination, destination, destination, destination
+    set_clone_destination(event, clone_event, destination)
     if not destination then return end
 
     ei_factory_passage.on_built(destination,event)
@@ -2356,15 +2369,18 @@ end
 
 ---@param event ESIRBuildEvent
 function on_built_entity(event)
-    if not event or not event.entity then return end
+    if not event or not ei_lib.entity_check(event.entity) then return end
     if ei_factory_passage.is_helper(event.entity) then
         ei_factory_passage.on_built(event.entity,event);return
     end
     if ei_air_scrubber.is_notifying(event.entity) then return end
-    -- Scrubber normalization notifies other mods synchronously. Its returned
-    -- handle needs a fresh check before placement observers can inspect it.
-    event.entity = ei_lib.get_valid_entity(ei_air_scrubber.normalize(event.entity))
+    event.entity = ei_lib.get_valid_entity(event.entity)
     if not event.entity then return end
+    if event.entity.name == ei_air_scrubber.base_name then
+        -- Other mods can destroy the replacement during its script-built notification.
+        event.entity = ei_lib.get_valid_entity(ei_air_scrubber.repair_quality_variant(event.entity))
+        if not event.entity then return end
+    end
 
     -- Preserve original placement observation, including internal spider builds
     -- and placements which a later owner rejects or replaces.

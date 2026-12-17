@@ -61,7 +61,7 @@ script.on_event(defines.events.on_tick, function(tick_event)
                 if row[4]=="fusion" then result.identity=result.identity and select(2,...)==event end
                 if row[3]=="event" then
                     if argument.is_clone then
-                        result.aliases=result.aliases and argument.entity==argument.destination and argument.entity==argument.created_entity
+                        result.aliases=result.aliases and argument.entity==argument.destination and argument.entity==argument.created_entity and argument.entity==event.destination
                     else result.identity=result.identity and argument==event end
                 end
                 return originals[index](...)
@@ -211,17 +211,38 @@ script.on_event(defines.events.on_tick, function(tick_event)
         local scrubbed,scrub_trace=accepted("scrubber-normalization",scrub_event,"rare-atan-air-scrubber")
         check("scrubber-single-dispatch",not scrubber.valid and scrub_trace.counts.terrain==1 and scrub_trace.counts.turbine==1)
         accepted("scrubber-normal",build(spawn("atan-air-scrubber")),"atan-air-scrubber")
+        local function clone_to(source, destination)
+            return {name=defines.events.on_entity_cloned,source=source,destination=destination,tick=tick_event.tick}
+        end
+        local cloned_base=spawn("atan-air-scrubber",{quality="rare"})
+        local cloned_scrubber=clone_to(scrubbed,cloned_base)
+        local repaired=measure("clone-scrubber",cloned_scrubber)
+        check("clone-scrubber-replaced",repaired.ok and not cloned_base.valid and valid(cloned_scrubber.destination) and cloned_scrubber.destination.name=="rare-atan-air-scrubber",repaired.error)
+        check("clone-scrubber-forwarded-once",repaired.aliases and repaired.counts.terrain==1 and repaired.counts.fusion==1 and cloned_scrubber.source==scrubbed and valid(scrubbed))
         -- Inject loss at the normalization return boundary; the preceding probe
         -- separately exercises native synchronous script-built reentrancy.
-        local normalize=ei_air_scrubber.normalize
-        ei_air_scrubber.normalize=function(entity)
-            local result=normalize(entity)
+        local repair=ei_air_scrubber.repair_quality_variant
+        local repair_calls=0
+        ei_air_scrubber.repair_quality_variant=function(entity)
+            repair_calls=repair_calls+1
+            local result=repair(entity)
             if valid(result) then result.destroy() end
             return result
         end
         local lost_scrubber=build(spawn("atan-air-scrubber",{quality="rare"}))
         local scrubber_loss=measure("scrubber-return-invalidated",lost_scrubber)
-        ei_air_scrubber.normalize=normalize
+        local lost_clone=clone_to(scrubbed,spawn("atan-air-scrubber",{quality="rare"}))
+        local clone_loss=measure("clone-scrubber-return-invalidated",lost_clone)
+        check("clone-scrubber-return-invalidated",clone_loss.ok and lost_clone.destination==nil and clone_loss.receivers==0,clone_loss.error)
+        local calls_before=repair_calls
+        local ordinary_event=build(spawn("iron-chest"))
+        local chest=ordinary_event.entity
+        local built=measure("ordinary-build-bypass",ordinary_event)
+        local other_chest=spawn("iron-chest")
+        local ordinary_clone=clone_to(chest,other_chest)
+        local copied=measure("ordinary-clone-bypass",ordinary_clone)
+        ei_air_scrubber.repair_quality_variant=repair
+        check("ordinary-bypasses-scrubber",built.ok and copied.ok and repair_calls==calls_before and ordinary_event.entity==chest and ordinary_clone.destination==other_chest and valid(chest) and valid(other_chest))
         check("scrubber-return-invalidated",scrubber_loss.ok and lost_scrubber.entity==nil and scrubber_loss.receivers==0,scrubber_loss.error)
         -- Native rail and locomotive placement, not a replacement-body stand-in.
         surface.create_entity{name="straight-rail",position={100,40},direction=defines.direction.north,force=force}

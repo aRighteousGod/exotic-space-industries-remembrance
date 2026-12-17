@@ -3,7 +3,7 @@
 -- owns: quality placement repair for air-scrubber 0.2.9
 -- loaded_by: control.lua
 -- cadence: build/clone events and one configuration-change scan; no tick work
--- forwarded_events: normalize, rebuild, is_notifying
+-- forwarded_events: repair_quality_variant, rebuild, is_notifying
 -- storage_roots: none
 -- gui_ids: none
 -- remote_interfaces: none
@@ -12,16 +12,16 @@
 -- blueprint: .codex/esir/blueprints/startup-and-integration.md#contract
 -- blueprint-ref: .codex/esir/blueprints/startup-and-integration.md#scrubber
 local lib = require("lib/lib")
-local model = {}
+local model = {base_name = "atan-air-scrubber"}
 local notifying
 
 function model.is_notifying(entity) return entity ~= nil and entity == notifying end
 
 ---@param entity LuaEntity|nil
 ---@return LuaEntity|nil
-function model.normalize(entity)
-    if not lib.entity_check(entity) or entity.name ~= "atan-air-scrubber" or entity.quality.level == 0 then return entity end
-    local name = entity.quality.name .. "-atan-air-scrubber"
+function model.repair_quality_variant(entity)
+    if not lib.entity_check(entity) or entity.name ~= model.base_name or entity.quality.level == 0 then return entity end
+    local name = entity.quality.name .. "-" .. model.base_name
     local target = prototypes.entity[name]
     if not target then return entity end
     -- The accepted fork has one source slot, one result slot and no fluids or
@@ -74,7 +74,7 @@ end
 function model.rebuild()
     if not prototypes.entity["normal-atan-air-scrubber"] then return end
     for _, surface in pairs(game.surfaces) do
-        for _, entity in ipairs(surface.find_entities_filtered{name="atan-air-scrubber"}) do model.normalize(entity) end
+        for _, entity in ipairs(surface.find_entities_filtered{name=model.base_name}) do model.repair_quality_variant(entity) end
     end
 end
 
