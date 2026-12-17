@@ -10,6 +10,8 @@ from pathlib import Path
 import shutil
 import sys
 
+from build_audit_ledgers import parse_dependency
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from esir_qc_storage import dispatch
 
@@ -51,14 +53,21 @@ def main():
             stored = {r["sha256"]: r for r in dispatch(repo, "status", {})["artifacts"]}
             assert row["sha256"] in stored, "Missing locked archive: " + row["name"]
         enabled.add(row["name"])
-    for source in list(repo.iterdir()) + [repo / profile["enhanced_walls_source"], repo / profile["doeworks_source"]]:
-        if source.name.startswith("exotic-space-industries-remembrance") or source.name in ("doeworks-deer-continued", "enhanced-walls-continued"):
+    companion_sources = {repo / path for key, path in profile.items() if key.endswith("_source")}
+    for source in [*repo.iterdir(), *sorted(companion_sources)]:
+        if source.name.startswith("exotic-space-industries-remembrance") or source in companion_sources:
             info_path = source / "info.json"
             if info_path.is_file():
                 info = json.loads(info_path.read_text(encoding="utf-8-sig"))
                 assert info["factorio_version"] == "2.1", source
                 enabled.add(info["name"])
-    assert len(enabled) == 40, sorted(enabled)
+    main_name = "exotic-space-industries-remembrance"
+    main_info = json.loads((repo / main_name / "info.json").read_text(encoding="utf-8-sig"))
+    declared = (parse_dependency(value) for value in main_info["dependencies"])
+    required = {edge["name"] for edge in declared if edge["prefix"] in (None, "~")}
+    expected = required | {main_name, "quality", "elevated-rails"} | {row["name"] for row in lock}
+    if enabled != expected:
+        raise ValueError(f"Core selection mismatch: missing={sorted(expected-enabled)}, extra={sorted(enabled-expected)}")
     copy_verified(lock_path, seed / lock_path.name)
     dispatch(repo, "profile", {"name": "development", "packages": [r["sha256"] for r in lock]})
     # Acquisition is a pending promotion lease, not a permanent second profile.

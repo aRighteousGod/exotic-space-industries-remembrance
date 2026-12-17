@@ -98,7 +98,7 @@ class SelectionTests(unittest.TestCase):
 
 class VerdictTests(unittest.TestCase):
     def setUp(self):
-        self.expected=dict(run_id='run',suite='suite',profile='default',phase='candidate',input_hash='hash',engine_version='2.1.24',cases=['candidate'])
+        self.expected=dict(run_id='run',suite='suite',profile='default',phase='candidate',input_hash='hash',engine_version='2.1.25',cases=['candidate'])
         self.report={**self.expected,'complete':True,'passed':True,'checks':[{'name':'actual','passed':True}]}
 
     def test_success_and_all_identity_fields(self):
@@ -171,20 +171,20 @@ class VerdictTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=REPO/'temp',prefix='native-engine-log-') as directory:
             root=Path(directory);(root/'data').mkdir();log=root/'engine.log'
             record={'engine':str(root/'bin/x64/factorio.exe')}
-            good='Factorio 2.1.24 (build 87808)\nRead data path: '+str(root/'data')+'\nLoading mod base 2.1.24 (data.lua)'
+            good='Factorio 2.1.25 (build 88022)\nRead data path: '+str(root/'data')+'\nLoading mod base 2.1.25 (data.lua)'
             log.write_text(good);runner.verify_engine_log(record,log)
-            for bad in (good.replace('2.1.24','2.0.77'),good.replace(str(root/'data'),str(root))):
+            for bad in (good.replace('2.1.25','2.0.77'),good.replace(str(root/'data'),str(root))):
                 log.write_text(bad)
                 with self.assertRaises(RuntimeError):runner.verify_engine_log(record,log)
 
     def test_other_engine_families_rejected_before_context_or_staging(self):
         with tempfile.TemporaryDirectory(dir=REPO/'temp',prefix='native-engine-family-') as directory:
             root=Path(directory);(root/'data/base').mkdir(parents=True)
-            for version in ('2.0.77','2.1.23','2.2.0'):
+            for version in ('2.0.77','2.1.23','2.1.24','2.2.0'):
                 (root/'data/base/info.json').write_text(json.dumps({'version':version}))
                 # There is deliberately no executable: wrong base/profile must
                 # fail before engine discovery, fallback or registration.
-                with self.assertRaisesRegex(RuntimeError,'exact profile/base 2.1.24'):
+                with self.assertRaisesRegex(RuntimeError,'exact profile/base 2.1.25'):
                     runner.managed('stage',{'engine':str(root/'bin/x64/factorio.exe')})
 
     def test_staging_failure_is_a_failed_row(self):
@@ -285,7 +285,7 @@ $hash = Get-FileHash -LiteralPath $Request -Algorithm SHA256
                 path.mkdir();(path/'info.json').write_text(json.dumps({'name':name,'factorio_version':'2.1'}))
                 (path/'control.lua').write_text('return 1')
             mod(repo/'walls','enhanced-walls-continued');mod(root/'sibling','enhanced-walls-continued')
-            (profile/'factorio-development.json').write_text(json.dumps({'engine_version':'2.1.24','dependency_seed':'seed','enhanced_walls_source':'../sibling'}))
+            (profile/'factorio-development.json').write_text(json.dumps({'engine_version':'2.1.25','dependency_seed':'seed','enhanced_walls_source':'../sibling'}))
             initial=source_inputs.snapshot(repo)
             self.assertEqual(str(root/'sibling'),initial['effective_runtime_roots']['enhanced-walls-continued'])
             self.assertEqual(2,len(initial['roots']))

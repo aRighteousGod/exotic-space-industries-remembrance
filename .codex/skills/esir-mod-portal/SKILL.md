@@ -16,6 +16,8 @@ requested. Read `portal/batches/001-pilots.STATUS.md` for the handoff. Always cl
 the ESIR rebuild activity window before every take and GUI capture, and again if
 it reappears.
 
+For footage review, open the recorded clip or timed edit frames in [Open RV](../esir-asset-pipeline/references/native-motion-review.md#open-the-review-in-open-rv) to check the cut, caption timing and loop. Validate the encoded WebP through the portal workflow.
+
 `portal/features.json` owns the queue; `portal/coverage.json` maps source areas to features or remaining review. Current code and native observations outrank old manifests. Cover the whole experience, including inherited EI/ESI systems. Attribute integrated dependency content. Group related recipes/tiers; do not turn internal helper prototypes into public features or infer originality from `ei-` names.
 
 `portal/content.json` owns page copy/category order; `portal/style.json` owns visual tokens. Batch specs live in `portal/batches/`. `portal/MOD_PORTAL.md` is assembled output, not another editable source.

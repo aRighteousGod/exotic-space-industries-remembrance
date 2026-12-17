@@ -79,11 +79,11 @@ if (-not $AirOnly) {
     $nsbcInfo = Read-EsirJson (Join-Path $nsbc 'info.json')
     if ($nsbcInfo.name -ne 'zzz-nonstandard-beacons-continued' -or $nsbcInfo.version -ne '1.0.0' -or $nsbcInfo.factorio_version -ne '2.1') { throw 'NSBC source differs from the accepted continuation.' }
     $sources += @{path=$nsbc; name=$nsbcInfo.name; mode=$SourceMode}
-    foreach ($companion in @(@{field='enhanced_walls_source';name='enhanced-walls-continued'}, @{field='doeworks_source';name='doeworks-deer-continued'})) {
+    foreach ($companion in Get-EsirCompanionSourcePins) {
         if ($profile.PSObject.Properties.Name -notcontains $companion.field) { continue }
         $path = [IO.Path]::GetFullPath((Join-Path $repo $profile.($companion.field)))
         $info = Read-EsirJson (Join-Path $path 'info.json')
-        if ($info.name -ne $companion.name -or $info.version -ne '1.0.0' -or $info.factorio_version -ne '2.1') { throw "Companion source differs from the accepted continuation: $($companion.name)" }
+        if ($info.name -ne $companion.name -or $info.version -ne $companion.version -or $info.factorio_version -ne '2.1') { throw "Companion source differs from the accepted continuation: $($companion.name)" }
         $sources = @($sources | Where-Object name -ne $info.name) + @{path=$path; name=$info.name; mode=$SourceMode}
     }
 }

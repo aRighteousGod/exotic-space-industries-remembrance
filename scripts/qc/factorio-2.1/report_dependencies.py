@@ -83,10 +83,11 @@ def main():
     sources=[]
     profile=json.loads(Path(".codex/esir/factorio-development.json").read_text(encoding="utf-8"))
     roots=[p for p in Path.cwd().iterdir() if p.is_dir() and (p.name.startswith("exotic-space-industries-remembrance")
-        or p.name in ("doeworks-deer-continued","enhanced-walls-continued")) and (p / "info.json").is_file()]
+        or p.name in ("salvo-projectile-effects","doeworks-deer-continued","enhanced-walls-continued")) and (p / "info.json").is_file()]
     roots.append(Path(profile["nsbc_source"]))
     roots.append(Path(profile["enhanced_walls_source"]))
     roots.append(Path(profile["doeworks_source"]))
+    roots.append(Path(profile["salvo_source"]))
     for root in roots:
         raw=(root / "info.json").read_bytes();info=json.loads(raw.decode("utf-8-sig"))
         sources.append({"name":info["name"],"version":info["version"],"factorio_version":info["factorio_version"],

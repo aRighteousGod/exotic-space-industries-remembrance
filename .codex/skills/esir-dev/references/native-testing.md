@@ -1,6 +1,16 @@
 # Native functional testing
 
-Use `scripts/invoke-esir-dev.ps1` and `.codex/esir/test-suites.json`. The development profile pins the executable, adjacent base data and dependency lock to exact **2.1.24**. Historical receipts retain their original versions.
+Use `scripts/invoke-esir-dev.ps1` and `.codex/esir/test-suites.json`. The development profile pins the executable, adjacent base data and dependency lock to exact **2.1.25**. Historical receipts retain their original versions. Active catalogue versions identify execution targets, not a new acceptance result.
+
+The shared runner targets 2.1.25. Standalone historical runners may still enforce
+2.1.24 or earlier; inspect and port their engine guards and receipt consumers
+together before reusing them. An old engine junction is not a preserved binary.
+
+Required local graphics/soundtrack companions are selected from the current main
+dependency contract before the managed input fingerprint is taken. This admits a
+new repository-owned media pack when the locked third-party seed predates it;
+missing or explicitly disabled required media still fails staging. Never normalize
+an engine-induced mod-selection change into a passing receipt.
 
 ## Discovery and selection
 
@@ -16,6 +26,14 @@ powershell -ExecutionPolicy Bypass -File scripts/invoke-esir-dev.ps1 -Task qc-ta
 ```
 
 Listing and planning are read-only. `test-plan` without a ref examines differences against HEAD, including staged, unstaged, deleted, renamed and relevant untracked paths. Both rename paths participate. Plans report cases, profiles, selection reasons, uncovered paths and supplementary evidence requirements.
+
+Optional compatibility profiles may declare `test_dependencies` records with an
+exact `name`, `version`, `sha256` and `location: "factorio-user-mods"`. Staging
+resolves only those named ZIPs from the local Factorio mods directory, verifies
+their hash and imported identity, and enables them in that private run. Installed
+mod discovery never adds matrix rows or enables undeclared companions. The native
+helper loads after selected dependencies, and reports attest their effective
+presence. Keep companion setting overrides in the fixture's private startup pass.
 
 ## Routine iteration and acceptance
 
@@ -121,6 +139,13 @@ changed values, extra/missing settings, stale attestations and changed selection
 fail. The normalized before/after inputs are retained in the receipt. This removes
 the old seed launch without silently accepting unknown input changes.
 
+A profile that tests changing a startup checkbox across a saved game can return
+`configuration_startup_booleans` from its adapter. Before the configuration
+launch the runner replaces the private settings file, changing only the named
+boolean value bytes. The receipt records their new values and the file hashes
+before and after the edit. The configuration phase guards the prepared file
+byte for byte. The arrival choices profile uses this to turn off an active ritual.
+
 Every fixture writes its terminal report before calling `script.finish_test(boolean)`. Success requires successful process exit, clean fatal-log classification, unchanged validated inputs and a fresh report matching run, suite, profile, phase, exact engine and selected cases. Reports must be complete, nonempty and entirely passing. Missing, stale, malformed, empty, incomplete or mismatched reports fail. A zero exit from `--test-ticks` alone is insufficient.
 
 The default per-phase limits are 3,600 simulation ticks and 600 wall-clock seconds. Lua deadlines and independent host timeouts both apply. Only owned children may be terminated. Functional tests run sequentially in private managed staging; stdout/stderr, fingerprints, reports and reproduction commands are retained by compact closeout.
@@ -128,6 +153,8 @@ The default per-phase limits are 3,600 simulation ticks and 600 wall-clock secon
 Reload checkpoints retain the existing server or graphical producer. Player-dependent checkpoint producers are explicit in receipts. Require fresh successful assertions, save-completion logs, ZIP integrity and a checkpoint hash. Ordinary reload selects its phase through test arguments without changing helper bytes and asserts no configuration repair occurred. Deliberate configuration cases are separate.
 
 An adapter may return `rendered_output` naming its folder below the private write-data `script-output` directory. After a graphical checkpoint, the runner copies that folder to the managed evidence `rendered` directory before scratch cleanup. Review the retained images separately from programmatic GUI assertions; screenshots do not establish physical input or multiplayer behavior. The fatal-log classifier includes native `Exception at tick` messages so an error dialog cannot hold an owned graphical child until the full timeout.
+
+When an ESIR motion review uses the retained gameplay clip or a timed capture sequence, [open it in Open RV](../../esir-asset-pipeline/references/native-motion-review.md#open-the-review-in-open-rv) and report the interval inspected alongside the native test verdict.
 
 The full bootstrap lab row compares the independent candidate state with both the checkpoint and reload state, including exact progress and inventory. Explicit `-Case reload` selection verifies its checkpoint and saved state without that separate candidate comparison. Checkpoint producer receipts distinguish deliberate termination after a verified save from the actual native test process exit.
 
@@ -146,6 +173,18 @@ New acceptance still requires matching fresh input fingerprints and reports.
 
 Keep native events, injected dispatcher probes, controlled clock checks, final-data assertions, ordinary persistence, historical migration, rendered checks, multiplayer and performance distinct. Native GUI elements/programmatic edits do not establish mouse interaction or rendered layout. Functional results do not establish UPS improvement. Presentation scenes, combat families, cryo and the 64-row Quality matrix retain their explicit migration status and dedicated workflows.
 
+The shared graphical client has an opt-in `--benchmark-ticks N --warm-marker file`
+mode for `--benchmark-graphics` with a retained `--output-perf-stats` CSV. Ordinary
+capture behavior is unchanged. Benchmark mode requires fresh matching warm and
+terminal markers, at least20 observed seconds between them, bounded host polling,
+a live viewport observation and clean engine exit. The terminal marker must not
+stop the fixture's ongoing supply/health/state checks. Capture CSVs only after
+exit; buffered file visibility is not a timing reference. The purge collector
+selects a conservative continuous warmed suffix and retains its exact row range,
+outliers and zero-valued counters. CSV rows have no game tick. Report drawing
+cost separately from flip/sleep/presentation waiting, and qualify/repeat each
+consumer fixture before treating this opt-in mode as performance evidence.
+
 Model verification sections may include `test-suite: <id>` and `test-case: <suite>/<case>`. Link validation rejects unknown IDs; it does not prove scenario coverage. Preserve existing historical assertion counts as provenance instead of making obsolete exports or counts the current contract.
 
 Runner changes require host conformance tests and the full base-only adverse matrix:
@@ -161,7 +200,7 @@ The last command injects one named defect per core family into separate private 
 
 ## Official sources
 
-- [Exact 2.1.24 LuaBootstrap](https://lua-api.factorio.com/2.1.24/classes/LuaBootstrap.html)
+- [Exact 2.1.25 LuaBootstrap](https://lua-api.factorio.com/2.1.25/classes/LuaBootstrap.html)
 - [Command-line parameters](https://wiki.factorio.com/Command_line_parameters)
 
 Verify both exact-version documentation and executable `--help` before changing capabilities.

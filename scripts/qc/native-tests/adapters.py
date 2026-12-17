@@ -151,6 +151,33 @@ def stage(repo,main,helper,suite_id,profile):
 
 
 def postcheck(repo,output,metadata,phase):
+    if metadata.get('postcheck') == 'bullet-visuals-review' and phase == 'reload':
+        import struct
+        import subprocess
+        report=json.loads((output/'bullet-review-manifest.json').read_text())
+        checks=[]
+        retained=[]
+        for frame in report['frames']:
+            path=output/frame['path']
+            data=path.read_bytes()
+            width,height=struct.unpack('>II',data[16:24])
+            expected=(1600,1600) if frame.get('overview') else (640,480)
+            assert data[:8]==b'\x89PNG\r\n\x1a\n' and (width,height)==expected, str(path)
+            retained.append(str(path))
+        request=output/'bullet-retention.json'
+        request.write_text(json.dumps({'run_id':report['run_id'],'paths':retained}),encoding='utf-8')
+        subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(repo/'scripts/qc/bullet-visuals/retain.ps1'),
+            '-RepoRoot',str(repo),'-Request',str(request)],check=True,capture_output=True,text=True)
+        checks.append({'name':'actual-native-review-png-inventory','passed':len(report['frames'])==1424})
+        return checks
+    if metadata.get('postcheck') == 'bullet-visuals-functional' and phase == 'reload':
+        import subprocess
+        report=json.loads((output/'native-test-reload.json').read_text())
+        request=output/'bullet-retention.json'
+        request.write_text(json.dumps({'run_id':report['run_id'],'paths':[str(output.parent/'saves/native-checkpoint.zip')]}),encoding='utf-8')
+        subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(repo/'scripts/qc/bullet-visuals/retain.ps1'),
+            '-RepoRoot',str(repo),'-Request',str(request)],check=True,capture_output=True,text=True)
+        return [{'name':'partial-magazine-and-flight-checkpoint-retained','passed':True}]
     if metadata.get('postcheck') == 'gaia-resources':
         import gaia_resources
         return gaia_resources.postcheck(output, metadata, phase)

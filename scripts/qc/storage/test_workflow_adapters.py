@@ -112,7 +112,8 @@ class WorkflowTests(unittest.TestCase):
     def test_development_seed_contains_manifests_without_archive_copies(self):
         spec = importlib.util.spec_from_file_location('seed_test', SCRIPTS / 'qc/factorio-2.1/prepare_development_seed.py')
         seed = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(seed)
+        with patch.object(sys, 'path', [str(Path(spec.origin).parent), *sys.path]):
+            spec.loader.exec_module(seed)
         seed.__file__ = str(self.repo / 'scripts/qc/factorio-2.1/prepare_development_seed.py')
         archive = self.repo / 'dependency_1.0.0.zip'
         info = {'name':'dependency', 'version':'1.0.0', 'factorio_version':'2.1'}
@@ -125,14 +126,23 @@ class WorkflowTests(unittest.TestCase):
         lock.write_text(json.dumps([{'file':archive.name, 'name':'dependency', 'sha256':stored['sha256'], 'info':info}]))
         profile_dir = self.repo / '.codex/esir'
         profile_dir.mkdir(parents=True)
+        siblings = {'enhanced_walls_source':'enhanced-walls-continued', 'doeworks_source':'doeworks-deer-continued',
+                    'salvo_source':'salvo-projectile-effects', 'parallax_source':'parallax-radar'}
         (profile_dir / 'factorio-development.json').write_text(json.dumps({
+            **{key:'siblings/' + name for key,name in siblings.items()},
             'dependency_seed':'.factorio-qc/dependency-seeds/core',
             'dependency_lock_sha256':hashlib.sha256(lock.read_bytes()).hexdigest(),
             'smoke_save':'.factorio-qc/core-smoke.zip'}))
-        for number in range(33):
-            source = self.repo / f'exotic-space-industries-remembrance-fixture-{number}'
-            source.mkdir()
-            (source / 'info.json').write_text(json.dumps({'name':source.name, 'factorio_version':'2.1'}))
+        for name in siblings.values():
+            source = self.repo / 'siblings' / name
+            source.mkdir(parents=True)
+            (source / 'info.json').write_text(json.dumps({'name':name, 'factorio_version':'2.1'}))
+        main = self.repo / 'exotic-space-industries-remembrance'
+        main.mkdir()
+        (main / 'info.json').write_text(json.dumps({'name':main.name, 'factorio_version':'2.1',
+            'dependencies':['base', 'space-age', 'recycler', '~ zzz-nonstandard-beacons-continued', 'dependency',
+                            'enhanced-walls-continued', 'doeworks-deer-continued', 'salvo-projectile-effects >= 1.0.1',
+                            'parallax-radar >= 1.0.0']}))
         smoke = self.repo / 'accepted-smoke.zip'
         smoke.write_bytes(b'fixture-save')
         with patch.object(sys, 'argv', ['prepare', '--dependencies',str(dependencies), '--smoke',str(smoke)]):
@@ -141,6 +151,12 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual({p.name for p in output.iterdir()}, {'dependency-lock-2.1.json','mod-list.json'})
         self.assertEqual((output / lock.name).read_bytes(), lock.read_bytes())
         self.assertEqual(len(dispatch(self.repo, 'status', {})['artifacts']), 1)
+        selected = {row['name'] for row in json.loads((output / 'mod-list.json').read_text())['mods'] if row['enabled']}
+        self.assertTrue(set(siblings.values()) <= selected)
+        (self.repo / 'siblings/salvo-projectile-effects/info.json').unlink()
+        with patch.object(sys, 'argv', ['prepare', '--dependencies',str(dependencies), '--smoke',str(smoke)]):
+            with self.assertRaisesRegex(ValueError, "missing=.*salvo-projectile-effects"):
+                seed.main()
 
     def test_portal_frames_survive_render_and_retire_only_after_validation(self):
         from PIL import Image

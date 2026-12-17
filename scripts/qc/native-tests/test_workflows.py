@@ -163,7 +163,7 @@ class SettingsNormalization(unittest.TestCase):
             if isinstance(value,str): return b'\3\0'+string(value)
             if isinstance(value,(int,float)): return b'\2\0'+struct.pack('<d',value)
             return b'\5\0'+struct.pack('<I',len(value))+b''.join(string(k)+tree(v) for k,v in value.items())
-        return struct.pack('<4H',2,1,24,1)+b'\0'+tree(values)
+        return struct.pack('<4H',2,1,25,1)+b'\0'+tree(values)
 
     def setUp(self):
         self.defaults={'startup':{'flag':False,'name':'日本語'},'runtime-global':{'count':3},'runtime-per-user':{}}
@@ -172,6 +172,9 @@ class SettingsNormalization(unittest.TestCase):
     def test_actual_values_and_malformed_settings(self):
         data=self.binary(self.values)
         self.assertEqual(self.values,settings_file.assert_defaults(data,self.defaults))
+        for version in ((2,1,24,1),(2,1,26,1)):
+            with self.assertRaises(ValueError):
+                settings_file.assert_defaults(struct.pack('<4H',*version)+data[8:],self.defaults)
         for bad in (data[:-1],data+b'!',b'\0'*9,self.binary({'startup':{}})):
             with self.assertRaises(ValueError):settings_file.assert_defaults(bad,self.defaults)
         for change in ('changed','missing','extra','bool-type'):

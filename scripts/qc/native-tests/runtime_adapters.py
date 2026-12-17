@@ -145,7 +145,7 @@ def research(repo,main,helper):
     body=body.replace('{ei_spider_vehicles, "spider"}','{ei_spider_vehicles, "spider", 3}')
     body=body.replace('{ei_singularity_lance, "lance", 2},','{ei_singularity_lance, "lance", 2}, {ei_anisetron, "anisetron", 2},')
     body=body.replace('{em_trains, "em"}','{em_trains, "em", 2}')
-    body=body.replace('"lance-scripted", "radar-scripted"','"lance-scripted", "anisetron-scripted", "radar-scripted"')
+    body=body.replace('"lance-scripted", "informatron-scripted"','"lance-scripted", "anisetron-scripted", "informatron-scripted"')
     body=body.replace('"informatron-normal", "em-normal"','"informatron-normal", "anisetron-normal", "em-normal"')
     marker='        log("RUNTIME_CONTRACTS mode=research COMPLETE")'
     body=replace(body,marker,marker+'''
@@ -278,6 +278,45 @@ end})
 
 
 def stage_runtime(repo,main,helper,suite,profile):
+    if suite == 'parallax-radar':
+        source = repo / 'scripts/qc/parallax-radar'
+        for filename in ('native-suite.lua', 'data.lua', 'settings-updates.lua'):
+            write(helper / filename, read(source / filename))
+        return {'evidence': 'ESIR and independent PARALLAX consumer, live entity throttle and circuit report'}
+    if suite == 'advanced-roboport':
+        append_main(main,read(repo/'scripts/qc/advanced-roboport/native-suite.lua'))
+        write(helper/'data-final-fixes.lua',read(repo/'scripts/qc/advanced-roboport/data-final-fixes.lua'))
+        return {'evidence': 'Seven roboport prototypes, live transactions, blueprint book and native logistic cells'}
+    if suite == 'exotic-magazines':
+        source = repo / 'scripts/qc/exotic-magazines'
+        for filename in ('components.lua', 'data-final-fixes.lua', 'native-suite.lua'):
+            write(helper / filename, read(source / filename))
+        return {'evidence': 'Component icons, recipe inheritance, native belt items and final magazine assembly'}
+    if suite in ('bullet-visuals','bullet-visuals-pilot','bullet-visuals-review'):
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('esir_bullet_visuals_adapter',repo/'scripts/qc/bullet-visuals/adapter.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        return module.stage(repo,main,helper,profile)
+    if suite == 'scrap-recycling':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('esir_scrap_recycling_adapter',repo/'scripts/qc/scrap-recycling/adapter.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        return module.stage(repo,main,helper,profile)
+    if suite == 'fluid-rupture-pollution':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('esir_fluid_rupture_pollution_adapter',repo/'scripts/qc/fluid-rupture-pollution/adapter.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        return module.stage(repo,main,helper,profile)
+    if suite == 'recycling-conservation':
+        source = repo / 'scripts/qc/recycling-conservation'
+        for filename in ('native-suite.lua', 'data-final-fixes.lua', 'expected.lua'):
+            write(helper / filename, read(source / filename))
+        return {'evidence': 'Final reverse recipes, productivity limits and native crafting'}
+    if suite == 'water-freezing':
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('esir_water_freezing_adapter',repo/'scripts/qc/water-freezing/adapter.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        return module.stage(repo,main,helper,profile)
     if suite=='gate-quality':
         if profile.get('quality')=='disabled':
             append_main(main,PREFIX+read(repo/'scripts/qc/gate-quality/estimator.lua')+'\n'+read(repo/'scripts/qc/gate-quality/quality-disabled.lua'))
@@ -297,6 +336,19 @@ end})
 ''')
         return {'evidence':'Native gate transfers, quality energy, upkeep, cooldown input/countdown and serialized sender state',
                 'rendered_output':'gate-cooldown'}
+    if suite == 'steam-bot-sprites':
+        write(helper/'data-final-fixes.lua', read(repo/'.codex/esir/asset-generators/steam-bots/review-data.lua'))
+        write(helper/'native-suite.lua', '''return {poll=function()
+ local checks={}
+ for _,role in ipairs{"logistic","construction"} do
+  local name="rp-steam-"..role.."-bot"
+  local item=prototypes.item[name]
+  checks[#checks+1]={name=name.."-placing-item",passed=item and item.place_result and item.place_result.name==name}
+ end
+ return {complete=true,checks=checks}
+end}
+''')
+        return {'evidence': 'Native data-stage sprite and presentation assertions plus both runtime placing-item identities'}
     if suite=='engine-smoke':
         write(helper/'native-suite.lua','''local initialized=false
 return {init=function() initialized=true end,poll=function(tick)

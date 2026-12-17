@@ -82,7 +82,7 @@ def main():
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--run-id', required=True)
     args = parser.parse_args()
-    result = {'run_id': args.run_id, 'engine_version': '2.1.24', 'complete': False, 'passed': False,
+    result = {'run_id': args.run_id, 'engine_version': '2.1.25', 'complete': False, 'passed': False,
               'timestamp': datetime.now(timezone.utc).isoformat(), 'checks': []}
     try:
         result['checks'] = inspect_dump(args.dump)

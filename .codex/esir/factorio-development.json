@@ -1,8 +1,10 @@
 {
-  "engine_version": "2.1.24",
-  "engine_path": ".factorio-qc/engine-2.1.24/bin/x64/factorio.exe",
+  "engine_version": "2.1.25",
+  "engine_path": ".factorio-qc/engine-2.1.25/bin/x64/factorio.exe",
   "dependency_seed": ".factorio-qc/dependency-seeds/2.1-core",
   "dependency_lock_sha256": "8f509c61cfebdcca625577ad4ed14f2b491e1c4cf1a63260d8ca78f09130161a",
+  "salvo_source": "../salvo-projectile-effects/salvo-projectile-effects",
+  "parallax_source": "../parallax-radar/parallax-radar",
   "nsbc_source": "../nonstandard-beacons-continued",
   "enhanced_walls_source": "../enhanced-walls-continued",
   "doeworks_source": "../doeworks-deer-continued",

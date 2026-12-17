@@ -20,14 +20,16 @@ from source and does not trust generated manifests or installed mod selection.
 
 | Model | Owned source files |
 | --- | ---: |
+| [Public plasma graphics registration and playback](plasma-effect-library.md#contract) | 3 |
 | [Map runtime options and Administration editor](runtime-options.md#contract) | 3 |
 | [Factory passage and pipe joints](factory-passage.md#contract) | 4 |
 | [Unified native alerts and personal settings](runtime-alerts.md#contract) | 3 |
 | [Ordinary slag recovery](slag-recovery.md#contract) | 1 |
-| [Recycling ownership and Factorio 2.1 parity](recycling.md#contract) | 2 |
+| [Recycling ownership, salvage and Factorio 2.1 parity](recycling.md#contract) | 7 |
+| [Private Fulgora scrap review campus](fulgora-campus.md#contract) | 3 |
 | [Recipe routing across Factorio versions](recipe-routing.md#contract) | 1 |
 | [Authored recipe economy and engine-version parity](recipe-economy.md#contract) | 4 |
-| [Worker robot progression and fleet conversion](robot-progression.md#contract) | 2 |
+| [Worker robot progression, fleet conversion and advanced roboport modes](robot-progression.md#contract) | 5 |
 | [Arc and plasma ore smelting](plasma-smelting.md#contract) | 5 |
 | [Cryo container families](cryo-containers.md#contract) | 1 |
 | [Planetary enemy populations](planet-enemies.md#contract) | 4 |
@@ -41,7 +43,7 @@ from source and does not trust generated manifests or installed mod selection.
 | [Auric inoculation vat basin lifecycle](auric-inoculation-vat.md#contract) | 3 |
 | [Balanced agricultural growth jitter](randomized-tree-growth.md#contract) | 1 |
 | [Beacon upgrades, overload topology and native diminishing-return profiles](beacon-overload.md#contract) | 7 |
-| [Pyric Radiance and Ballistic Divergence](combat-doctrines.md#contract) | 6 |
+| [Pyric Radiance and Ballistic Divergence](combat-doctrines.md#contract) | 14 |
 | [Black hole containment and extraction](black-hole.md#contract) | 1 |
 | [Camp-fire registration and periodic fire emission](camp-fire.md#contract) | 1 |
 | [Combustion turbine fuel and oxygen modes](combustion-turbine.md#contract) | 4 |
@@ -53,7 +55,7 @@ from source and does not trust generated manifests or installed mod selection.
 | [EM train charging and research rollout](em-trains.md#contract) | 3 |
 | [Emerald Apocalypse charge, doctrine, motion, and orbital shards](emerald-apocalypse.md#contract) | 4 |
 | [Flamethrower fuel variants and replacement transactions](flamethrower-fuel-adaptation.md#contract) | 2 |
-| [Fluid safety, flammable death, and staged rupture effects](fluid-safety-and-ruptures.md#contract) | 5 |
+| [Fluid safety, flammable death, and staged rupture effects](fluid-safety-and-ruptures.md#contract) | 6 |
 | [Fueler tower servicing](fueler.md#contract) | 2 |
 | [Fulgora day-length variation](fulgora-day-length.md#contract) | 1 |
 | [Fusion reactor control and telemetry](fusion-reactor.md#contract) | 1 |
@@ -72,7 +74,7 @@ from source and does not trust generated manifests or installed mod selection.
 | [Orbital logistics cohorts and leases](orbital-logistics.md#contract) | 2 |
 | [Orbital scanner banks and demand caches](orbital-combinator.md#contract) | 1 |
 | [Railgun coolant proxies, heat debt, and recovery](railgun-cooling.md#contract) | 3 |
-| [Research scaling, progression migrations, and victory](research-and-progression.md#contract) | 9 |
+| [Research scaling, progression migrations, and victory](research-and-progression.md#contract) | 10 |
 | [Rocket launch consequences and visual scheduling](rocket-launch-pollution.md#contract) | 2 |
 | [Runtime orchestration and registry ownership](runtime-orchestration.md#contract) | 3 |
 | [Sawblade event-owned animation and sound gates](sawblade-turret.md#contract) | 1 |
@@ -80,11 +82,11 @@ from source and does not trust generated manifests or installed mod selection.
 | [Shared runtime scheduler](runtime-scheduler.md#contract) | 1 |
 | [Singularity Lance paid contacts, Wound context, and delayed pulses](singularity-lance.md#contract) | 4 |
 | [Spider progression, safe replacement, weapon controls, and reactive smoke](spider-vehicles.md#contract) | 4 |
-| [Startup, compatibility, diagnostics, and information interfaces](startup-and-integration.md#contract) | 6 |
+| [Startup, compatibility, diagnostics, and information interfaces](startup-and-integration.md#contract) | 12 |
 | [Steam train wheel helpers](steam-train.md#contract) | 1 |
 | [Native quality scaling across ESIR train tiers](transport-quality.md#contract) | 1 |
 | [Surveyor inventory scope and zoom restoration](surveyor-scope.md#contract) | 1 |
-| [Sweeping radar paid observations, quality, reports, and GUI](sweeping-radar.md#contract) | 7 |
+| [PARALLAX radar consumer scheduling, save transfer and Administration](sweeping-radar.md#contract) | 1 |
 | [Tesla combat, research variants, and helper lifetime](tesla-runtime.md#contract) | 4 |
 | [Vulcanus auric fumarole lifecycle](vulcanus-fumaroles.md#contract) | 2 |
 

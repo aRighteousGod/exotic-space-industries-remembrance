@@ -50,7 +50,7 @@ def decode(data, *, boolean_offsets=None):
             return result
         raise ValueError('Unknown settings PropertyTree kind')
     version=struct.unpack('<4H',take(8))
-    if version[:3]!=(2,1,24) or boolean(): raise ValueError('Unexpected settings header/version')
+    if version[:3]!=(2,1,25) or boolean(): raise ValueError('Unexpected settings header/version')
     result=tree()
     if stream.read(1): raise ValueError('Trailing settings bytes')
     if not isinstance(result,dict) or set(result)!={'startup','runtime-global','runtime-per-user'}:

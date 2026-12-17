@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('test-list', 'test-plan', 'qc-test', 'qc-quick', 'qc-targeted', 'doctor', 'housekeeping', 'manifest-refresh', 'dependency-refresh', 'dependency-query', 'dependency-diff', 'preflight', 'qc-fast', 'qc-runtime', 'qc-preview', 'qc-gaia-resources', 'qc-assets', 'qc-package', 'qc-full', 'runtime-benchmark', 'portal-scout', 'portal-plan', 'portal-capture', 'portal-render', 'portal-validate', 'portal-page', 'diff', 'art-start', 'art-collect', 'art-review', 'art-validate', 'pack-dryrun', 'pack-deploy', 'full')]
+    [ValidateSet('media-review', 'test-list', 'test-plan', 'qc-test', 'qc-quick', 'qc-targeted', 'doctor', 'housekeeping', 'manifest-refresh', 'dependency-refresh', 'dependency-query', 'dependency-diff', 'preflight', 'qc-fast', 'qc-runtime', 'qc-preview', 'qc-gaia-resources', 'qc-assets', 'qc-package', 'qc-full', 'runtime-benchmark', 'portal-scout', 'portal-plan', 'portal-capture', 'portal-render', 'portal-validate', 'portal-page', 'diff', 'art-start', 'art-collect', 'art-review', 'art-validate', 'pack-dryrun', 'pack-deploy', 'full')]
     [string]$Task,
     [string]$RepoRoot = (Get-Location).Path,
     [string]$SaveId,
@@ -47,6 +47,19 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+if ($Task -eq 'media-review') {
+    foreach ($parameter in $PSBoundParameters.Keys) {
+        if ($parameter -notin @('Task','RepoRoot','Path','PlanOnly','AsJson')) {
+            throw "Parameter -$parameter is not supported by media-review. Use the JSON request."
+        }
+    }
+    if (-not $Path) { throw 'media-review requires -Path <request.json>.' }
+    $mediaArgs = @('-X','utf8','-B',(Join-Path $PSScriptRoot 'media-review/media_review.py'),'--repo',$RepoRoot,'--request',$Path)
+    if ($PlanOnly) { $mediaArgs += '--plan-only' }
+    & python @mediaArgs
+    exit $LASTEXITCODE
+}
 
 if ($Task -in @('test-list','test-plan','qc-test','qc-quick','qc-targeted')) {
     $scoped = $Task -in @('qc-quick','qc-targeted')

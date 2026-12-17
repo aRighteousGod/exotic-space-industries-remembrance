@@ -59,8 +59,18 @@ def main():
     parser.add_argument("--height", type=int, default=1000)
     parser.add_argument("--ui-scale", type=float, default=1)
     parser.add_argument("--graphics-quality", choices=("high", "medium"), default="high")
+    parser.add_argument("--benchmark-ticks", type=int, default=0,
+                        help="Opt-in clean-exit graphics benchmark with retained performance CSV")
+    parser.add_argument("--warm-marker", help="Benchmark readiness JSON inside private script-output")
+    parser.add_argument("--witness-marker", help="Additional identity-bound completion JSON inside private script-output")
+    parser.add_argument("--visible", action="store_true", help="Show this isolated client for actual GUI simulation checks")
     args = parser.parse_args()
     assert args.width >= 800 and args.height >= 600 and 0.5 <= args.ui_scale <= 2
+    assert args.benchmark_ticks >= 0 and bool(args.benchmark_ticks) == bool(args.warm_marker)
+    if args.warm_marker:
+        assert Path(args.warm_marker).name == args.warm_marker
+    if args.witness_marker:
+        assert Path(args.witness_marker).name == args.witness_marker
     window_size = str(args.width) + "x" + str(args.height)
     root = Path(os.path.abspath(args.run))
     record = context(root)
@@ -77,6 +87,12 @@ def main():
     marker = user / "script-output" / args.marker
     checkpoint = user / "saves" / args.checkpoint if args.checkpoint else None
     started = time.time()
+    clock_started = last_poll = time.monotonic()
+    max_poll_gap = 0.
+    warm_observed = terminal_observed = None
+    benchmark_window = []
+    perf = root / (args.phase + ".performance.csv")
+    assert not args.benchmark_ticks or not perf.exists(), "Performance evidence must be fresh"
     source_hashes = {}
     for directory in mods.iterdir():
         if directory.is_dir() and (directory / "info.json").is_file():
@@ -86,23 +102,69 @@ def main():
     manifest.write_text(json.dumps(source_hashes, indent=2), encoding="utf-8")
     startup = subprocess.STARTUPINFO()
     startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-    startup.wShowWindow = 0
+    startup.wShowWindow = 1 if args.visible else 0
     with output.open("w", encoding="utf-8") as log:
-        process = subprocess.Popen([str(engine), "--config", str(config), "--mod-directory", str(mods),
+        command = [str(engine), "--config", str(config), "--mod-directory", str(mods),
             "--disable-audio", "--disable-migration-window", "--graphics-quality", args.graphics_quality, "--window-size", window_size,
-            "--load-game", os.path.abspath(args.save)], stdout=log, stderr=subprocess.STDOUT,
+            "--benchmark-graphics" if args.benchmark_ticks else "--load-game", os.path.abspath(args.save)]
+        if args.benchmark_ticks:
+            command += ["--benchmark-ticks", str(args.benchmark_ticks), "--benchmark-runs", "1", "--output-perf-stats", str(perf)]
+        process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
             startupinfo=startup)
+        last_poll = time.monotonic()
         try:
             while time.time() - started < args.timeout:
+                now = time.monotonic()
+                max_poll_gap = max(max_poll_gap,now-last_poll)
+                last_poll = now
                 current = output.read_text(encoding="utf-8", errors="replace")
+                exit_code = process.poll()
                 # Missing media opens a native error dialog before map loading; a hidden
                 # client cannot dismiss it and must fail without accepting stale markers.
-                if (process.poll() is not None or "non-recoverable error" in current
+                if ((exit_code is not None and (not args.benchmark_ticks or exit_code != 0)) or "non-recoverable error" in current
+                        or "Exception at tick" in current
                         or "Error AtlasBuilder.cpp:" in current):
                     raise RuntimeError(current[-6000:])
+                if args.warm_marker and warm_observed is None:
+                    ready = user / "script-output" / args.warm_marker
+                    if ready.exists() and ready.stat().st_mtime >= started:
+                        value = json.loads(ready.read_text(encoding="utf-8"))
+                        assert value["run_id"] == record["run_id"]
+                        warm_observed = dict(elapsed_seconds=now-clock_started, value=value)
+                        benchmark_window = native_window_geometry(process.pid)
                 if marker.exists() and marker.stat().st_mtime >= started:
                     result = json.loads(marker.read_text(encoding="utf-8"))
                     assert result.get(args.pass_key), result
+                    if args.witness_marker:
+                        witness = user / "script-output" / args.witness_marker
+                        if not witness.exists() or witness.stat().st_mtime < started:
+                            time.sleep(.25)
+                            continue
+                        observed = json.loads(witness.read_text(encoding="utf-8"))
+                        assert observed.get("passed"), observed
+                        assert observed["run_id"] == record["run_id"]
+                        assert observed["input_hash"] == result["input_hash"]
+                        shutil.copy2(witness, root / args.witness_marker)
+                        result["additional_witness"] = observed
+                    if terminal_observed is None:
+                        terminal_observed = now-clock_started
+                        if args.benchmark_ticks and exit_code is None:
+                            benchmark_window = native_window_geometry(process.pid)
+                    if args.benchmark_ticks:
+                        if exit_code is None:
+                            time.sleep(.25)
+                            continue
+                        assert warm_observed and terminal_observed-warm_observed["elapsed_seconds"] >= 20
+                        assert max_poll_gap < 2, "Ambiguous benchmark marker timing after host polling gap"
+                        assert warm_observed["value"]["input_hash"] == result["input_hash"]
+                        assert perf.is_file() and perf.stat().st_size > 0
+                        assert benchmark_window, "No live native viewport observation"
+                        result["performance_capture"] = dict(path=str(perf),
+                            sha256=hashlib.sha256(perf.read_bytes()).hexdigest(), command=command,
+                            benchmark_ticks=args.benchmark_ticks, clean_exit=exit_code,
+                            warm_observed=warm_observed, terminal_observed_seconds=terminal_observed,
+                            maximum_poll_gap_seconds=max_poll_gap,
+                            selection="Complete CSV retained; downstream selects a contiguous warmed gameplay tail, not tick-aligned rows")
                     if checkpoint:
                         if not checkpoint.exists() or checkpoint.stat().st_mtime < started or "Saving finished" not in current:
                             time.sleep(.25)
@@ -118,8 +180,9 @@ def main():
                     result.update(elapsed_seconds=round(time.time()-started,3), marker=str(marker), log=str(output),
                         engine=str(engine), engine_version=version, run_id=record['run_id'], locale=args.locale, ui_scale=args.ui_scale,
                         audio=False, manual_input=False, rendered_client=True, graphics_quality=args.graphics_quality, source_manifest=str(manifest),
+                        visible_window=args.visible,
                         source_manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest())
-                    result["native_window_geometry"] = native_window_geometry(process.pid)
+                    result["native_window_geometry"] = benchmark_window if args.benchmark_ticks else native_window_geometry(process.pid)
                     images = []
                     for capture in (user / "script-output").rglob("*.png"):
                         if capture.stat().st_mtime < started:
@@ -132,6 +195,8 @@ def main():
                     (root / (args.phase + ".receipt.json")).write_text(json.dumps(result, indent=2), encoding="utf-8")
                     print(json.dumps(result))
                     return
+                if exit_code is not None:
+                    raise RuntimeError("Graphics benchmark exited without a fresh complete fixture marker")
                 time.sleep(.25)
             raise TimeoutError("Native client fixture timed out: " + str(output))
         finally:

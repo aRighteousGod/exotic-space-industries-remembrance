@@ -12,7 +12,8 @@ from pathlib import Path
 
 EXCLUDED={'.git','.factorio-qc','.qc','__pycache__','dist','tests','node_modules'}
 OVERRIDES={'nsbc_source':'zzz-nonstandard-beacons-continued',
-           'enhanced_walls_source':'enhanced-walls-continued','doeworks_source':'doeworks-deer-continued'}
+           'enhanced_walls_source':'enhanced-walls-continued','doeworks_source':'doeworks-deer-continued',
+           'salvo_source':'salvo-projectile-effects', 'parallax_source':'parallax-radar'}
 
 
 def digest(data):return hashlib.sha256(data).hexdigest()

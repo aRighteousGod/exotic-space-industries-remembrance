@@ -10,7 +10,7 @@ if ($Action -eq 'stage') {
     $profile=Read-EsirJson (Join-Path $repo '.codex/esir/factorio-development.json')
     $engine=if($requestData.engine){$requestData.engine}else{Join-Path $repo $profile.engine_path}
     $base=Read-EsirJson (Join-Path (Split-Path (Split-Path (Split-Path $engine))) 'data/base/info.json')
-    if ($profile.engine_version -ne '2.1.24' -or $base.version -ne $profile.engine_version) { throw 'Native testing requires exact profile/base 2.1.24.' }
+    if ($profile.engine_version -ne '2.1.25' -or $base.version -ne $profile.engine_version) { throw 'Native testing requires exact profile/base 2.1.25.' }
     # Reject other executable families before generic context fallback can run.
     $probe=[Diagnostics.Process]::new()
     $probe.StartInfo.FileName=$engine
@@ -24,7 +24,7 @@ if ($Action -eq 'stage') {
         $stdout=$probe.StandardOutput.ReadToEndAsync();$stderr=$probe.StandardError.ReadToEndAsync()
         if(-not $probe.WaitForExit(15000)){$probe.Kill();$probe.WaitForExit();throw 'Native executable version probe timed out.'}
         $versionText=$stdout.Result+$stderr.Result
-        if($probe.ExitCode -ne 0 -or $versionText -notmatch 'Version:\s*(2\.1\.24)(?:\s|\()') { throw 'Native testing rejects executable/base/profile disagreement; exact executable 2.1.24 is required.' }
+        if($probe.ExitCode -ne 0 -or $versionText -notmatch 'Version:\s*(2\.1\.25)(?:\s|\()') { throw 'Native testing rejects executable/base/profile disagreement; exact executable 2.1.25 is required.' }
     } finally { $probe.Dispose() }
     $context=Get-EsirQcContext -Paths (Get-EsirPaths $repo) -FactorioPath $engine
     if ($requestData.base_only) {
@@ -36,6 +36,13 @@ if ($Action -eq 'stage') {
     }
     $context | Add-Member -NotePropertyName required_helper_sources -NotePropertyValue @(@{name='esir-qc-native-tests';path=(Join-Path $PSScriptRoot 'helper')})
     $context | Add-Member -NotePropertyName test_quality -NotePropertyValue $requestData.quality
+    if ($requestData.PSObject.Properties.Name -contains 'scratch_estimate_bytes') {
+        $context | Add-Member -NotePropertyName qc_storage_estimate_bytes -NotePropertyValue ([long]$requestData.scratch_estimate_bytes)
+    }
+    if ($requestData.PSObject.Properties.Name -contains 'test_dependencies' -and $requestData.test_dependencies) {
+        if ($requestData.base_only) { throw 'Base-only conformance cannot select optional dependencies.' }
+        $context | Add-Member -NotePropertyName extra_dependency_packages -NotePropertyValue @(Resolve-EsirNativeTestDependencies -Dependencies $requestData.test_dependencies)
+    }
     $managed=Start-EsirManagedQc -RepoRoot $repo -Context $context -Workflow qc-test -Scenario $requestData.scenario -SourceMode private-mutable -Reproduction $requestData.reproduction
     if (-not $managed.run) {
         if ($managed.PSObject.Properties.Name -contains 'failed_registration' -and $managed.failed_registration) {

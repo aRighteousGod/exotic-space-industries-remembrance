@@ -24,6 +24,10 @@ Start with the wrapper:
 powershell -ExecutionPolicy Bypass -File .\scripts\invoke-esir-dependency-intel.ps1 -Task query -Scope all -Category all
 ```
 
+ESIR requires SALVO 1.0.1 or later. Native QC uses the sibling installable directory selected by `salvo_source`; both staging wrappers read its accepted test version from `Get-EsirCompanionSourcePins`. SALVO detects ESIR and supplies its graphics library. Standalone gameplay has separate ZIP qualification.
+
+PARALLAX is a required sibling selected by `parallax_source`. ESIR registers its fleet through the public data API and drives it through the budgeted remote interface. Use `qc-targeted -Suite parallax-radar` for the ESIR consumer.
+
 ## Task Surface
 
 - `refresh`: regenerate [`.codex/esir/dependency-catalog.json`](../../esir/dependency-catalog.json)

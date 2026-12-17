@@ -40,8 +40,8 @@ def main():
     available={row["name"]:row["version"] for row in core}
     available.update({name:"2.1.23" for name in BUILTINS})
     profile=json.loads(Path(".codex/esir/factorio-development.json").read_text(encoding="utf-8"))
-    for source in list(Path.cwd().iterdir()) + [Path(profile["enhanced_walls_source"]), Path(profile["doeworks_source"])]:
-        if source.is_dir() and (source.name.startswith("exotic-space-industries-remembrance") or source.name in ("doeworks-deer-continued","enhanced-walls-continued")) and (source / "info.json").is_file():
+    for source in list(Path.cwd().iterdir()) + [Path(profile["enhanced_walls_source"]), Path(profile["doeworks_source"]), Path(profile["salvo_source"])]:
+        if source.is_dir() and (source.name.startswith("exotic-space-industries-remembrance") or source.name in ("salvo-projectile-effects","doeworks-deer-continued","enhanced-walls-continued")) and (source / "info.json").is_file():
             info=json.loads((source / "info.json").read_text(encoding="utf-8-sig"))
             if info.get("factorio_version")=="2.1": available[info["name"]]=info["version"]
     available["zzz-nonstandard-beacons-continued"]="1.0.0"

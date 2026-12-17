@@ -27,6 +27,13 @@ function Test-PythonFiles {
     return [pscustomobject]@{tool_path=$Context.python_exe; failures=$failures; skipped=$false}
 }
 
+function Get-EsirCompanionSourcePins {
+    @{field='enhanced_walls_source'; name='enhanced-walls-continued'; version='1.0.0'}
+    @{field='doeworks_source'; name='doeworks-deer-continued'; version='1.0.0'}
+    @{field='salvo_source'; name='salvo-projectile-effects'; version='1.0.1'}
+    @{field='parallax_source'; name='parallax-radar'; version='1.0.0'}
+}
+
 function Select-EsirEngineSourceMods {
     param([Parameter(Mandatory)]$Context)
     $engineRoot = Split-Path (Split-Path (Split-Path $Context.factorio_exe))
@@ -44,6 +51,24 @@ function Select-EsirEngineSourceMods {
         }
     }
     return [pscustomobject]@{ included = $included; excluded = $excluded; engine_target = $target }
+}
+
+function Resolve-EsirNativeTestDependencies {
+    param([object[]]$Dependencies=@(), [string]$ModDirectory=(Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'Factorio/mods'))
+    $packages=@();$seen=@{}
+    foreach ($dependency in $Dependencies) {
+        if ($dependency.location -ne 'factorio-user-mods' -or $dependency.name -notmatch '^[A-Za-z0-9_-]+$' -or
+            $dependency.version -notmatch '^\d+\.\d+\.\d+$' -or $dependency.sha256 -notmatch '^[a-fA-F0-9]{64}$') {
+            throw 'Native optional dependencies require an explicit name, version, SHA256 and factorio-user-mods location.'
+        }
+        if ($seen.ContainsKey($dependency.name)) { throw "Duplicate native optional dependency: $($dependency.name)" }
+        $seen[$dependency.name]=$true
+        $path=Join-Path $ModDirectory ($dependency.name+'_'+$dependency.version+'.zip')
+        if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing declared native optional dependency: $path" }
+        if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $dependency.sha256) { throw "Native optional dependency hash mismatch: $($dependency.name)" }
+        $packages+=[pscustomobject]@{path=$path;name=$dependency.name;version=$dependency.version;sha256=$dependency.sha256;enable_for_test=$true}
+    }
+    return $packages
 }
 
 function Sync-FactorioRunMods {
@@ -103,6 +128,24 @@ function Sync-FactorioRunMods {
         $mode = if ($Context.source_mode -eq 'private-mutable' -and ('*' -in $mutableNames -or $mod.name -in $mutableNames)) { 'private-mutable' } else { 'read-only' }
         $sources += @{path=$mod.directory; name=$mod.name; mode=$mode}
     }
+    # A locked third-party seed can predate a new repository-owned media pack.
+    # Declare required live media before fingerprinting; never let the engine
+    # auto-enable a new dependency and invalidate the tested selection.
+    $mainSource = @($selection.included | Where-Object name -eq 'exotic-space-industries-remembrance')
+    if ($mainSource.Count -eq 1 -and @($modList.mods | Where-Object { $_.name -eq 'exotic-space-industries-remembrance' -and $_.enabled }).Count) {
+        $mainInfo = Get-Content -LiteralPath $mainSource[0].info_path -Raw | ConvertFrom-Json
+        foreach ($dependency in $mainInfo.dependencies) {
+            if ($dependency -notmatch '^(exotic-space-industries-remembrance-(?:graphics|soundtrack)-\d+)(?:\s|$)') { continue }
+            $mediaName = $Matches[1]
+            if (-not @($selection.included | Where-Object name -eq $mediaName).Count) { throw "Required live media pack is missing: $mediaName" }
+            $existing = @($modList.mods | Where-Object name -eq $mediaName)
+            if ($existing.Count -and -not $existing[0].enabled) { throw "Required live media pack is explicitly disabled: $mediaName" }
+            if (-not $existing.Count) {
+                $modList.mods = @($modList.mods) + @{name=$mediaName;enabled=$true}
+                Add-FactorioQCNote -Result $Result -Message "Selected required live media pack from the main dependency contract: $mediaName"
+            }
+        }
+    }
     if ($profile) {
         $source = [IO.Path]::GetFullPath((Join-Path $Context.repo_root $profile.nsbc_source))
         $info = Get-Content -LiteralPath (Join-Path $source 'info.json') -Raw | ConvertFrom-Json
@@ -112,15 +155,18 @@ function Sync-FactorioRunMods {
         $mode = if ($Context.source_mode -eq 'private-mutable' -and ('*' -in $mutableNames -or $info.name -in $mutableNames)) { 'private-mutable' } else { 'read-only' }
         $sources += @{path=$source; name=$info.name; mode=$mode}
         Add-FactorioQCNote -Result $Result -Message 'Staged the accepted NSBC source through the shared source-view contract.'
-        foreach ($companion in @(@{field='enhanced_walls_source';name='enhanced-walls-continued'}, @{field='doeworks_source';name='doeworks-deer-continued'})) {
+        foreach ($companion in Get-EsirCompanionSourcePins) {
             if ($profile.PSObject.Properties.Name -notcontains $companion.field) { continue }
             $source = [IO.Path]::GetFullPath((Join-Path $Context.repo_root $profile.($companion.field)))
             $info = Get-Content -LiteralPath (Join-Path $source 'info.json') -Raw | ConvertFrom-Json
-            if ($info.name -ne $companion.name -or $info.factorio_version -ne '2.1' -or $info.version -ne '1.0.0') {
+            if ($info.name -ne $companion.name -or $info.factorio_version -ne '2.1' -or $info.version -ne $companion.version) {
                 throw "Companion live source identity/version does not match the accepted continuation: $($companion.name)"
             }
             $mode = if ($Context.source_mode -eq 'private-mutable' -and ('*' -in $mutableNames -or $info.name -in $mutableNames)) { 'private-mutable' } else { 'read-only' }
             $sources = @($sources | Where-Object name -ne $info.name) + @{path=$source; name=$info.name; mode=$mode}
+            if ($info.name -in @('salvo-projectile-effects','parallax-radar') -and @($modList.mods | Where-Object { $_.name -eq 'exotic-space-industries-remembrance' -and $_.enabled }).Count) {
+                $modList.mods = @($modList.mods | Where-Object name -ne $info.name) + @{name=$info.name;enabled=$true}
+            }
             Add-FactorioQCNote -Result $Result -Message "Staged the sibling $($companion.name) source through the shared source-view contract."
         }
     }
@@ -128,6 +174,12 @@ function Sync-FactorioRunMods {
         foreach ($extra in $Context.extra_dependency_packages) {
             $artifact = Invoke-EsirQcStorage -RepoRoot $Context.repo_root -Action import -Data @{path=$extra.path;run_id=$Context.qc_run_id}
             if ($artifact.factorio_version -ne $selection.engine_target) { throw "Incompatible fixture dependency: $($artifact.name)" }
+            if ($extra.PSObject.Properties.Name -contains 'enable_for_test' -and $extra.enable_for_test) {
+                if ($artifact.name -ne $extra.name -or $artifact.version -ne $extra.version -or $artifact.sha256 -ne $extra.sha256) {
+                    throw "Declared native optional dependency identity changed: $($extra.name)"
+                }
+                $modList.mods = @($modList.mods | Where-Object name -ne $artifact.name) + @{name=$artifact.name;enabled=$true}
+            }
             $packages = @($packages | Where-Object { $_.name -ne $artifact.name }) + @{sha256=$artifact.sha256;name=$artifact.name}
         }
     }

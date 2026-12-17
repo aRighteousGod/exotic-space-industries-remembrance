@@ -43,10 +43,11 @@ def stage_target(root, engine):
     for source in seed.iterdir():
         if source.suffix == ".zip":
             shutil.copy2(source, mods / source.name)
-    sources = [p for p in REPO.iterdir() if p.is_dir() and (p.name.startswith(MAIN) or p.name in ("doeworks-deer-continued", "enhanced-walls-continued")) and (p / "info.json").is_file()]
+    sources = [p for p in REPO.iterdir() if p.is_dir() and (p.name.startswith(MAIN) or p.name in ("salvo-projectile-effects","doeworks-deer-continued", "enhanced-walls-continued")) and (p / "info.json").is_file()]
     sources.append(REPO / profile["nsbc_source"])
     sources.append(REPO / profile["enhanced_walls_source"])
     sources.append(REPO / profile["doeworks_source"])
+    sources.append(REPO / profile["salvo_source"])
     hashes = {}
     for source in sources:
         info = json.loads((source / "info.json").read_text(encoding="utf-8-sig"))
@@ -70,6 +71,8 @@ def stage_target(root, engine):
     (fixture / "info.json").write_text(json.dumps({"name": fixture.name, "version": "1.0.1", "factorio_version": "2.1",
         "title": "ESIR populated core migration fixture", "author": "ESIR QC", "dependencies": [MAIN]}), encoding="utf-8")
     mod_list = json.loads((seed / "mod-list.json").read_text(encoding="utf-8"))
+    mod_list["mods"] = [row for row in mod_list["mods"] if row["name"] != "salvo-projectile-effects"]
+    mod_list["mods"].append({"name": "salvo-projectile-effects", "enabled": True})
     mod_list["mods"].append({"name": fixture.name, "enabled": True})
     (mods / "mod-list.json").write_text(json.dumps(mod_list), encoding="utf-8")
     (root / "config.ini").write_text("[path]\nread-data=" + str(engine / "data") + "\nwrite-data=" + str(root) + "\n[other]\ncheck-updates=false\n", encoding="utf-8")

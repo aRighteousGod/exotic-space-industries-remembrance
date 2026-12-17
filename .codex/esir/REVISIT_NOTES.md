@@ -12,6 +12,10 @@ Close or remove entries in the same patch that resolves them.
 
 ## Open
 
+- `2026-11-06 | managed-qc-powershell7-timestamps | environment workaround | PowerShell 7.6.9 JSON parsing converts saved UTC timestamps to DateTime; reparsing through a zone-less string makes the start appear six hours later. Asset/package checks passed but completion failed. Windows PowerShell 5.1 replacements passed and closed cleanly; original records remain closed/protected-error.`
+  - `Files:` `scripts/esir-housekeeping.ps1`.
+  - `Next safe move:` keep using the documented explicit powershell.exe wrapper. A separate shared-tooling fix should preserve DateTime kinds and add a PowerShell 7 regression before changing completion validation.
+
 - `2026-11-02 | runtime-options-legacy-bridge | intentional compatibility bridge | The 29 converted map settings retain hidden original startup definitions as one-time migration inputs. Same-ID startup-to-runtime changes reset native values, so do not remove the bridge as dead settings.`
   - `Files:` `lib/runtime-options-config.lua`, `scripts/control/runtime-options.lua`, [runtime options model](blueprints/runtime-options.md#migration).
   - `Next safe move:` decide a supported historical-save migration boundary before retiring legacy names; preserve post-import native choices and the migration marker.

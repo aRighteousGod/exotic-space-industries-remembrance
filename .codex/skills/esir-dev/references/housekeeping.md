@@ -112,6 +112,9 @@ Change the reserve or unknown-workflow estimate through the shared helper's
 do not edit the ownership registry by hand. Per-run `estimate_bytes` overrides only
 that run's scratch estimate.
 
+Managed contexts may set `qc_storage_estimate_bytes` before initialization; the
+native-test adapter exposes the matching request field `scratch_estimate_bytes`.
+
 ## Compact evidence and consumer lifetimes
 
 At closeout retain a compressed evidence bundle and small readable index containing
@@ -141,11 +144,11 @@ Register before creating output; registration requires a new absent directory. U
 own run must call `Initialize-EsirManagedQcContext` with the matching run ID and
 explicit source mode before staging. Read the current development profile rather
 than copying an engine constant from an older fixture.
-The current profile is Factorio 2.1.24. When its dependency seed is absent, restore
+The current profile is Factorio 2.1.25. When its dependency seed is absent, restore
 it with `scripts/qc/factorio-2.1/prepare_development_seed.py --dependencies <verified-input-directory> --smoke <accepted-save>`.
 The input lock must match the profile's SHA-256; imports reuse same-volume archive
 identities and the new seed contains only lock/selection metadata. Never relabel
-historical 2.1.23 evidence as 2.1.24 acceptance.
+historical 2.1.23 evidence as 2.1.25 acceptance.
 Complete through `Complete-EsirArtifactRun` with a fresh summary matching the run's
 `run_id`, `workflow`, `engine_version`, `repo_root`, `payload_path`, `timestamp` and
 actual `overall_status`; a successful process alone does not complete ownership.

@@ -23,7 +23,7 @@ def load(repo):
     document = read_json(Path(repo) / CATALOGUE)
     if document.get("schema_version") != 1:
         raise ValueError("Unsupported suite catalogue schema")
-    if document.get('engine_version')!='2.1.24': raise ValueError('Native catalogue requires exact engine 2.1.24')
+    if document.get('engine_version')!='2.1.25': raise ValueError('Native catalogue requires exact engine 2.1.25')
     suites = document["suites"]
     ids = [s["id"] for s in suites]
     if len(ids) != len(set(ids)) or set(CORE) != {s["id"] for s in suites if s.get("core")}:
@@ -43,7 +43,7 @@ def load(repo):
             if quick.get('cases') != ['candidate'] or not quick.get('profiles') or any(
                     p not in {row['id'] for row in suite['profiles']} for p in quick['profiles']):
                 raise ValueError('Active suite requires an exact candidate quick preset: ' + suite['id'])
-            if suite.get('engine_version')!='2.1.24': raise ValueError('Active suite engine mismatch')
+            if suite.get('engine_version')!='2.1.25': raise ValueError('Active suite engine mismatch')
             for budget in ('deadline_ticks','timeout_seconds'):
                 if type(suite.get(budget)) is not int or suite[budget]<=0: raise ValueError('Invalid finite budget: '+suite['id'])
             if (suite['deadline_ticks']!=3600 or suite['timeout_seconds']!=600) and not suite.get('budget_reason'):

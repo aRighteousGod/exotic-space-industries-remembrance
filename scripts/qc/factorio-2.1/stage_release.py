@@ -26,6 +26,11 @@ def main():
     selection=json.loads((source/'mods/mod-list.json').read_text(encoding='utf-8'))
     selection['mods']=[r for r in selection['mods'] if not r['name'].startswith(('esir-qc-','zzz-esir-'))]
     enabled={r['name'] for r in selection['mods'] if r['enabled']}
+    # Baseline selections can predate individual required media packages.
+    for media in ('exotic-space-industries-remembrance-graphics-8','salvo-projectile-effects','parallax-radar'):
+        selection['mods']=[r for r in selection['mods'] if r['name']!=media]
+        selection['mods'].append({'name':media,'enabled':True})
+        enabled.add(media)
     packages={}
     for archive in (source/'mods').glob('*.zip'):
         info=identity(archive)
@@ -40,9 +45,9 @@ def main():
             candidate_names.add(info['name']);packages[info['name']]=(archive,info)
     native={'base','space-age','quality','recycler','elevated-rails'}
     assert enabled <= set(packages)|native, sorted(enabled-set(packages)-native)
-    expected={'exotic-space-industries-remembrance','doeworks-deer-continued',
+    expected={'salvo-projectile-effects','parallax-radar','exotic-space-industries-remembrance','doeworks-deer-continued',
               'enhanced-walls-continued','zzz-nonstandard-beacons-continued'}
-    expected|={f'exotic-space-industries-remembrance-graphics-{i}' for i in range(1,7)}
+    expected|={f'exotic-space-industries-remembrance-graphics-{i}' for i in range(1,9)}
     expected|={f'exotic-space-industries-remembrance-soundtrack-{i}' for i in (1,2)}
     assert expected <= candidate_names, sorted(expected-candidate_names)
     mods=root/'mods';mods.mkdir(parents=True,exist_ok=False)

@@ -125,7 +125,7 @@ function Invoke-EsirResourcePreviewRow {
         if (-not $passed) { $errors.Add("Missing or invalid required quantity for $name in $Id") }
         $resources += [ordered]@{name=$name;measurement=$measurement;passed=[bool]$passed;expected=if ($name -eq $DisabledResource) {'disabled'} elseif ($RequirePresence) {'present'} else {'reported'}}
     }
-    $row = [ordered]@{id=$Id;run_id=$Context.qc_run_id;engine_version='2.1.24';planet=$Planet;seed=$Seed;preview_size=$Size;
+    $row = [ordered]@{id=$Id;run_id=$Context.qc_run_id;engine_version='2.1.25';planet=$Planet;seed=$Seed;preview_size=$Size;
         disabled_resource=$DisabledResource;resources=$resources;process=$process;errors=@($errors);warnings=@($warnings);
         preview=$preview;preview_sha256=if ($fresh) {(Get-FileHash -LiteralPath $preview).Hash.ToLowerInvariant()} else {$null};
         status=if ($errors.Count) {'failed'} elseif ($warnings.Count) {'warning'} else {'ok'}}
@@ -235,7 +235,7 @@ function Invoke-EsirGaiaResourceMatrix {
         -Reproduction ('invoke-esir-dev -Task qc-gaia-resources -Seeds ' + ($effectiveSeeds -join ',') + ' -PreviewSize ' + $size)
     if (-not $managed.run) { throw $managed.error }
     $result = [ordered]@{task='qc-gaia-resources';overall_status='failed';run_id=$managed.run.id;
-        engine_version='2.1.24';source_fingerprint=$common;planet='gaia';preview_size=$size;minimum_entity_count=1;
+        engine_version='2.1.25';source_fingerprint=$common;planet='gaia';preview_size=$size;minimum_entity_count=1;
         seeds=$effectiveSeeds;resources=$policy.resources;runs=@();control_probes=@();failures=@();warnings=@()}
     try {
         $sync = New-FactorioQCResult -Name gaia-resources

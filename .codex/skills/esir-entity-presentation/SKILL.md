@@ -1,6 +1,6 @@
 ---
 name: esir-entity-presentation
-description: "Integrate and review ESIR custom death explosions, hit effects, interaction sounds, and Factoriopedia scenes when adding, removing, renaming, or materially changing entities, operational variants, or shipping entity assets. Use for relevant prototype and asset integration work; draft-only rendering or export does not require gameplay edits."
+description: "Integrate and review ESIR custom death explosions, hit effects, attached status stickers, released particles, interaction sounds, Factoriopedia scenes, and hidden power-helper icons when adding, removing, renaming, or materially changing entities, operational variants, or shipping entity assets. Use for relevant prototype and asset integration work; draft-only rendering or export does not require gameplay edits."
 ---
 
 # ESIR Entity Presentation
@@ -13,6 +13,8 @@ Check both death coverage and player-facing presentation for each affected entit
 Existing inheritance can satisfy either contract; an explicit registry entry is not
 required everywhere. Keep changes within the requested entity family and preserve
 authored behavior.
+
+When reviewing a captured effect, open the native clip or tick-timed frames in [Open RV](../esir-asset-pipeline/references/native-motion-review.md#open-the-review-in-open-rv). Step across the handoff to check attachment or draw order, then play the interval to assess motion.
 
 ## Identify bodies and owners
 
@@ -27,6 +29,43 @@ authored behavior.
   references, and focused QC expectations in their existing owners. Keep optional
   dependency guards scoped; use [dependency intelligence](../esir-dependency-intel/SKILL.md)
   when compatibility is involved.
+
+## Attached stickers and released material
+
+Animating smoke or snow outward inside a sticker sheet still makes every pixel
+follow the target through a turn. Give each visible part an owner. The wet ink
+or frost belongs to the target. Once a curl pinches off or a crystal opens, its
+remaining frames belong to a finite effect at the release position.
+
+- Pick the handoff from an observable event in the simulation. Render the last
+  attached pose and the first free pose from adjacent ticks of the same particle,
+  with a shared camera origin, sprite scale and shift. Follow one shaded spoke
+  or one curl tip across the switch to catch a change in pivot or orientation.
+  End its attached track there. Drawing it on both sheets produces a visible twin.
+- Use the long-lived primary sticker's `update_effects` to emit a finite
+  `create-trivial-smoke` or `create-particle` effect. Stagger the first cooldown
+  by launch site and use the site's repeat period. A short accent can brighten
+  the launch. Keep damage and slowing on their existing gameplay owner.
+- For a pre-rendered trajectory, set the free effect's tint, motion, wind and
+  fade deliberately. Its image shift, spawn origin and the host's velocity are
+  separate quantities. Let a released particle finish its lifetime after the
+  sticker disappears. Keep optional emission out of the Original style.
+- Review at gameplay zoom on light and dark terrain. On a stationary host,
+  look for a gap, flash or doubled silhouette at handoff. Have the host turn
+  sharply and stop while a particle is still visible. The residue should turn
+  with the host and the older particle should continue along its previous path.
+  Include the last emission near expiry and two simultaneous applications.
+  If blood splashes obscure the handoff, isolate an indestructible review host
+  and inspect individual ticks on either side of release.
+  A composited preview tests the artwork. Engine playback tests spawn position,
+  animation phase and draw order.
+
+The [ESIR cryo and corrosive generators](../../../scripts/art/bullet-lingering/README.md)
+pair each release sheet with its source slot. Factorio documents the native
+[sticker updates](https://lua-api.factorio.com/2.1.25/prototypes/StickerPrototype.html#update_effects)
+and [cooldown timing](https://lua-api.factorio.com/2.1.25/types/TriggerEffectWithCooldown.html).
+Space Age's [demolisher ash sticker](https://github.com/wube/factorio-data/blob/2.1.25/space-age/prototypes/entity/enemies.lua#L2837)
+uses the same update mechanism to emit particles.
 
 ## Death coverage
 
@@ -87,6 +126,32 @@ before changing the registry interface or scene lifecycle.
   [vanilla prototype libraries](../factorio-vanilla-prototype-libs/SKILL.md) for
   helper semantics. Keep substantive contract changes aligned with
   [conceptual blueprints](../esir-conceptual-blueprints/SKILL.md).
+
+## Power-helper presentation
+
+Invisible electricity consumers remain visible in electric-network statistics.
+Their **entity prototypes** must carry the originating machine's complete icon
+definition and localized entity name. This applies to electric-energy interfaces,
+hidden lamp-based sensors, and other prototype types used as compound power helpers.
+World invisibility and Factoriopedia exclusion do not exempt these helpers.
+
+- Copy finished owner icon metadata after relevant art finalization: `icon`,
+  `icon_size`, `icon_mipmaps`, or a deep copy of the complete `icons` layers,
+  including tints, shifts and scales. Clear conflicting inherited fields. Do not
+  use missing, transparent, unrelated donor, or generic placeholder icons.
+- Shared construction code must create separate owner-specific prototypes when
+  owners have different identities. One shared prototype cannot display a
+  different icon/name for each instance. Reuse existing owner locale keys; an
+  inventory item is not needed just to provide an electricity-statistics icon.
+- Keep electrical behavior unchanged for presentation-only fixes. If helper
+  identifiers change, preserve stored energy, force and quality during replacement,
+  retain the old helper on failure, and cover lifecycle cleanup and save/reload.
+  Preserve historical statistics; a legacy aggregate cannot be accurately split
+  among owners after the fact. A retained historical category may use an explicit
+  group identity.
+- Check the final loaded prototype, then separately inspect the native electric
+  network screen. Final-data wiring does not prove rendered appearance. Hidden
+  power helpers still do not need independent death effects or encyclopedia scenes.
 
 ## Verify and report
 

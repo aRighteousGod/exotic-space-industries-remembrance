@@ -13,10 +13,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\invoke-esir-dev.ps1 -Task doc
 
 This skill is the ESIR operator surface.
 
-Main development currently targets exact Factorio **2.1.24**. Resolve the executable,
+Main development currently targets exact Factorio **2.1.25**. Resolve the executable,
 dependency selection and smoke save from `.codex/esir/factorio-development.json`;
-verify the executable and adjacent base data match before QC. Historical 2.1.23
+verify the executable and adjacent base data match before QC. Historical 2.1.24, 2.1.23
 and 2.0.77 receipts retain their original versions and are not current acceptance.
+Engine directories may be junctions to an auto-updated Steam installation; an old
+directory label does not preserve that executable version.
 
 It composes these engine-layer skills:
 
@@ -31,8 +33,11 @@ It composes these engine-layer skills:
 - `esir-recipe-icon-style` for recipe icon readability, companion-baseline drift, visibility, sorting, and signal cleanup audits
 - `esir-mod-portal` for approachable public copy, native gameplay demonstrations, WebP batches and the feature coverage queue
 
+SALVO supplies the magazine visual library from the sibling installable directory selected by `salvo_source`. Its base-only ZIP can also be qualified independently.
+
 ## Task Map
 
+- `media-review`: for ESIR motion review or an animated handoff, [open the actual media in Open RV](../esir-asset-pipeline/references/native-motion-review.md#open-the-review-in-open-rv). Plan and prepare a new MP4, timed sequence or native-capture review, then run `python -B scripts/media-review/media_review.py open --review <review.json>` and verify the viewer acknowledgement. Use the existing manifest directly for a repeat review. See [media review](../../../scripts/media-review/README.md) for controls, the HTML alternative and recording observed intervals.
 - `doctor`: verify repo shape, engine paths, Factorio/Firefox discovery, and pack topology
 - `housekeeping`: inventory and dry-run registered retention; `-Apply` retires eligible payloads and `-CloseRunId` closes task-owned evidence. Read [housekeeping](references/housekeeping.md) before registration or cleanup.
 - `manifest-refresh`: regenerate checked-in manifests under `.codex/esir/`, including the dependency catalog
@@ -50,6 +55,7 @@ It composes these engine-layer skills:
 - `art-start|art-collect|art-review|art-validate`: stage and review supervised Firefox image sessions
 - `pack-dryrun`: non-destructive packaging through the QC harness
 - `pack-deploy`: intentional local deployment through the legacy root scripts
+- `process-v2.ps1` (standalone): compare all live ESIR packs with their installed ZIP contents and deploy only changed or missing current-version packs. Use `-PlanOnly` first; the wrapper's legacy `pack-deploy` behavior is unchanged. See [selective deployment](references/selective-deployment.md).
 - `full`: run `doctor -> manifest-refresh -> preflight -> qc-full -> portal-scout -> diff -> pack-dryrun`
 
 ## Operating Rules
@@ -69,6 +75,7 @@ It composes these engine-layer skills:
 - Factorio-bound spritesheet work defaults to the local Factorio rendering preset conventions, including smoke/preflight checks: orthographic camera, upper-left lighting, lower-right shadows, separate base/shadow/light/mask passes, and preset-compatible sheet layout. Use non-preset rendering only when the user specifically asks for it or when debugging the renderer tooling itself.
 - For force color, player color, runtime tint, color mask, or overlay mask work, route through official `factorio-lua-docs` first, then the asset path skills. Default to owner-readability masks only: turrets, vehicles, rolling stock, train stops/remotes, force-facing logistics/control devices, and ownership-critical entities. Do not add automatic runtime tint to neutral terrain, decoratives, resources, ruins, pure environmental/alien forms, or assets whose baked ESIR chromatic identity should remain fixed.
 - When entity, item, fuel, recipe, tech, or asset presentation changes could affect late visuals, check the matching data-final presentation touchpoints listed below instead of assuming the source prototype's first declaration survives untouched.
+- When creating or changing compound power helpers, follow [power-helper presentation](../esir-entity-presentation/SKILL.md#power-helper-presentation): hidden consumers must use their owner's icon and localized name in electric-network statistics, with separate prototypes for distinct owners and energy-preserving replacement when identifiers change.
 - The checked-in dependency catalog is intentionally limited to declared pack dependencies plus ESIR touchpoints. Local installed mod roots are query-time enrichment only.
 - Before applying generic Lua advice to ESIR code, use the repo-local `factorio-lua-assumptions` skill to check Factorio's staged lifecycle, sandboxed libraries, storage rules, `require()` behavior, deterministic runtime changes, and LuaObject validity semantics.
 - For official Factorio API or wiki questions, prefer the repo-local `factorio-lua-docs` skill and `scripts\invoke-factorio-lua-docs.ps1` before broad web search or memory.
@@ -96,6 +103,7 @@ Use these specialist skills early instead of letting `esir-dev` absorb the whole
 - [`esir-conceptual-blueprints`](../esir-conceptual-blueprints/SKILL.md): subsystem design/reference models, code commentary backlinks, lifecycle/state/timing contracts, and full runtime structural coverage.
 - [`esir-entity-presentation`](../esir-entity-presentation/SKILL.md): required death and player-facing presentation decisions for entity additions/removals/renames, relevant prototype changes, and shipping entity asset integration; includes hidden operational variants and generated clones.
 - [`esir-dependency-intel`](../esir-dependency-intel/SKILL.md): dependency declarations, remote interfaces, dependency touchpoints, planet/content integrations, and local installed-mod presence.
+- [`esir-extract-companion`](../esir-extract-companion/SKILL.md) for extracting a subsystem into a standalone Factorio companion with ESIR and other overhauls as public API consumers.
 - [`factorio-lua-assumptions`](../factorio-lua-assumptions/SKILL.md): Lua sandbox, lifecycle, storage, `require()`, deterministic runtime behavior, `data.raw` versus runtime state, and LuaObject validity.
 - [`factorio-lua-docs`](../factorio-lua-docs/SKILL.md): official Factorio runtime, prototype, auxiliary, and wiki scripting docs, including `apply_runtime_tint`, `tint_as_overlay`, `LuaEntity.color`, `LuaPlayer.color`, and rolling-stock color behavior.
 - [`factorio-core-lualib`](../factorio-core-lualib/SKILL.md): bundled Factorio `data/core/lualib` helpers, including `meld`, `util`, `mod-gui`, `resource-autoplace`, `collision-mask-util`, `math2d`, `math3d`, require forms, stage routing, and when to prefer `ei_lib`.
@@ -236,7 +244,7 @@ Preferred commands:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\invoke-factorio-lua-docs.ps1 -Task status
 powershell -ExecutionPolicy Bypass -File .\scripts\invoke-factorio-lua-docs.ps1 -Task refresh
-powershell -ExecutionPolicy Bypass -File .\scripts\invoke-factorio-lua-docs.ps1 -Task query -Query LuaEntity -Stage runtime -RefreshIfMissing
+powershell -ExecutionPolicy Bypass -File .\scripts\invoke-factorio-lua-docs.ps1 -Task query -Query LuaEntity -Stage runtime
 ```
 
 ## Shared Lua Helpers

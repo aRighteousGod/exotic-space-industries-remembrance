@@ -16,6 +16,7 @@ try {
     function Add-FactorioQCNote { param($Result,$Message) }
     function Invoke-EsirQcStorage {
         param($RepoRoot,$Action,$Data)
+        if($Action -eq 'import'){return $script:fixtureArtifact}
         if($Action -ne 'stage'){throw "Unexpected storage operation: $Action"}
         $script:captured=$Data
         return [pscustomobject]@{store_root=$fixtureRoot;mod_view_root=$fixtureRoot;scratch_root=$fixtureRoot;evidence_root=$fixtureRoot}
@@ -47,6 +48,38 @@ try {
         try {$null=Sync-FactorioRunMods -Context $context -Result @{}}catch{$rejected=$true}
         if(-not $rejected -or $null -ne $script:captured){throw 'Invalid helper reached storage staging'}
         $checks++
+    }
+    $archive=Join-Path $fixtureRoot 'esir-qc-optional_1.2.3.zip'
+    [IO.File]::WriteAllText($archive,'explicit optional package fixture')
+    $dependency=[pscustomobject]@{name='esir-qc-optional';version='1.2.3';sha256=(Get-FileHash -LiteralPath $archive).Hash;location='factorio-user-mods'}
+    $optional=@(Resolve-EsirNativeTestDependencies -Dependencies @($dependency) -ModDirectory $fixtureRoot)
+    if($optional.Count -ne 1 -or -not $optional[0].enable_for_test -or $optional[0].path -ne $archive){throw 'Explicit optional dependency was not resolved'}
+    if(@(Resolve-EsirNativeTestDependencies -ModDirectory $fixtureRoot).Count -ne 0){throw 'Installed files were implicitly selected'}
+    $checks+=2
+    foreach($failure in @('hash','location','version','name','duplicate','missing')) {
+        $bad=$dependency|ConvertTo-Json|ConvertFrom-Json
+        if($failure -eq 'hash'){$bad.sha256='0'*64}
+        elseif($failure -eq 'location'){$bad.location='automatic'}
+        elseif($failure -eq 'version'){$bad.version='../1.2.3'}
+        elseif($failure -eq 'name'){$bad.name='../escape'}
+        elseif($failure -eq 'missing'){$bad.version='9.9.9'}
+        $selected=if($failure -eq 'duplicate'){@($bad,$bad)}else{@($bad)}
+        $rejected=$false
+        try{$null=Resolve-EsirNativeTestDependencies -Dependencies $selected -ModDirectory $fixtureRoot}catch{$rejected=$true}
+        if(-not $rejected){throw "Optional dependency accepted $failure"};$checks++
+    }
+    $context=[pscustomobject]@{repo_root=$fixtureRoot;qc_run_id='host-only';source_mode='read-only';is_esir=$false;run_mod_directory='';
+        dependency_packages=@();extra_dependency_packages=$optional;qc_mod_list=@{mods=@(@{name='base';enabled=$true},@{name=$dependency.name;enabled=$false})}}
+    $script:fixtureArtifact=[pscustomobject]@{name=$dependency.name;version=$dependency.version;sha256=$dependency.sha256;factorio_version='2.1'}
+    $script:captured=$null;$null=Sync-FactorioRunMods -Context $context -Result @{}
+    $enabled=@($script:captured.mod_list.mods|Where-Object name -eq $dependency.name)
+    if($enabled.Count -ne 1 -or -not $enabled[0].enabled -or $script:captured.packages[0].sha256 -ne $dependency.sha256){throw 'Declared companion was not enabled once with its pinned archive'}
+    $checks++
+    foreach($field in @('name','version','sha256','factorio_version')) {
+        $good=$script:fixtureArtifact.$field;$script:fixtureArtifact.$field='mismatch';$script:captured=$null;$rejected=$false
+        try{$null=Sync-FactorioRunMods -Context $context -Result @{}}catch{$rejected=$true}
+        $script:fixtureArtifact.$field=$good
+        if(-not $rejected -or $null -ne $script:captured){throw "Changed imported $field reached staging"};$checks++
     }
     $catalog=Read-EsirJson (Join-Path $repo '.codex/esir/test-suites.json')
     $rows=@()

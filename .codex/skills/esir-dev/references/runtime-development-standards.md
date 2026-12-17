@@ -98,6 +98,12 @@ uninterrupted scope; avoid redundant defensive layers on every field read.
 GUI opens may require dispatch to clear an old session when a different entity
 opens. Clone hooks may destroy/replace destinations; revalidate after them.
 
+Compound power-helper creation and replacement must follow
+[power-helper presentation](../../esir-entity-presentation/SKILL.md#power-helper-presentation).
+Keep each owner's network-statistics identity explicit, preserve stored energy
+and lifecycle custody when replacing helpers, and verify final prototype icons
+separately from the rendered electric-network screen.
+
 ## Evidence and advisory audit
 
 Distinguish source inspection, reduced work/call counts, measured attribution,

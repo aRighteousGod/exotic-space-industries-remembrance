@@ -26,6 +26,12 @@ Use this skill before adding or refactoring ESIR runtime GUI. Keep it focused on
 
 ## Default Workflow
 
+For the current 2.1.25 profile, `player.opened` may be a `LuaRecord`, and GUI open
+or close events can carry `event.record`. Keep entity-panel routing guarded by
+GUI kind and a valid `event.entity`; unrelated opens must still tear down stale
+roots. See the [2.1.25 GUI and rendering contracts](../factorio-lua-docs/references/factorio-2.1.25.md)
+for sprite opacity and camera zoom limits before adding those controls.
+
 1. Classify the GUI surface:
    - Use `player.gui.relative` for entity-adjacent consoles opened beside a vanilla entity GUI.
    - Use `player.gui.screen` for modal confirms, intentionally detachable windows, proxy/core dashboards, or explicit fallback when a relative anchor is unsuitable.

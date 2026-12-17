@@ -14,11 +14,9 @@ def main():
     args = parser.parse_args()
     sources = [p for p in Path('.').iterdir() if p.is_dir() and (p / 'info.json').is_file()
                and (p.name.startswith('exotic-space-industries-remembrance')
-                    or p.name in ('doeworks-deer-continued', 'enhanced-walls-continued'))]
-    sources.append(Path('../nonstandard-beacons-continued'))
+                    or p.name in ('salvo-projectile-effects','doeworks-deer-continued', 'enhanced-walls-continued'))]
     profile = json.loads(Path('.codex/esir/factorio-development.json').read_text(encoding='utf-8'))
-    sources.append(Path(profile['enhanced_walls_source']))
-    sources.append(Path(profile['doeworks_source']))
+    sources.extend(Path(path) for key, path in profile.items() if key.endswith('_source'))
 
     def inspect(source):
         info = json.loads((source / 'info.json').read_text(encoding='utf-8-sig'))

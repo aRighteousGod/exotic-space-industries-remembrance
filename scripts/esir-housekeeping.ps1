@@ -14,9 +14,15 @@ function Initialize-EsirManagedQcContext {
     $run = Read-EsirArtifactRun $RepoRoot $RunId
     if ($run.status -ne 'running' -or -not $run.task_open) { throw 'Managed staging requires an open running task.' }
     $evidence = Assert-EsirArtifactTarget $RepoRoot $run.payload_path
-    $storage = Invoke-EsirQcStorage -RepoRoot $RepoRoot -Action open -Data @{
+    $storageRequest = @{
         run_id = $run.id; evidence_root = $evidence; workflow = $run.workflow; source_mode = $SourceMode
     }
+    if ($Context.PSObject.Properties.Name -contains 'qc_storage_estimate_bytes') {
+        $estimate = [long]$Context.qc_storage_estimate_bytes
+        if ($estimate -le 0) { throw 'A per-run scratch estimate must be positive.' }
+        $storageRequest.estimate_bytes = $estimate
+    }
+    $storage = Invoke-EsirQcStorage -RepoRoot $RepoRoot -Action open -Data $storageRequest
     foreach ($property in @('store_root', 'mod_view_root', 'scratch_root', 'evidence_root')) {
         $Context | Add-Member -NotePropertyName $property -NotePropertyValue $storage.$property -Force
     }

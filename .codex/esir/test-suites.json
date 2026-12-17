@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "engine_version": "2.1.24",
+  "engine_version": "2.1.25",
   "infrastructure_paths": [
     "scripts/qc/native-tests/*",
     "scripts/esir-qc-*.ps1",
@@ -21,9 +21,215 @@
   ],
   "suites": [
     {
+      "id": "advanced-roboport", "eligibility": "active", "core": false, "engine_version": "2.1.25",
+      "quick": {"cases":["candidate"],"profiles":["default"]},
+      "evidence_kind": ["native-functional","final-data","save-reload"],
+      "inventory": ["scripts/qc/advanced-roboport"],
+      "paths": ["scripts/qc/advanced-roboport/*","exotic-space-industries-remembrance/lib/advanced-roboport-modes.lua","exotic-space-industries-remembrance/scripts/control/advanced-roboport.lua","exotic-space-industries-remembrance/scripts/data-final-updates/advanced-roboport-modes.lua","exotic-space-industries-remembrance-graphics-6/graphics/advanced-roboport/*.png","exotic-space-industries-remembrance/locale/*/advanced-roboport.cfg"],
+      "cases": [{"id":"candidate"},{"id":"reload","requires":["candidate"]}], "profiles":[{"id":"default","quality":"enabled"}],
+      "deadline_ticks":3600, "timeout_seconds":600,
+      "launch":{"scenario":"esir-qc-native-tests/native","helper":"scripts/qc/native-tests/helper","report":"native-test-{phase}.json"},
+      "checkpoint_executor":"server", "supplementary_evidence":["rendered"],
+      "notes":"Live port transactions, mixed-mode blueprint book, cell geometry, robot jobs, and reload.",
+      "acceptance":"requires matching fresh receipt"
+    },
+    {
+      "id": "steam-bot-sprites", "eligibility": "active", "core": false,
+      "engine_version": "2.1.25", "quick": {"cases": ["candidate"], "profiles": ["default"]},
+      "evidence_kind": ["final-data", "native-functional"],
+      "inventory": [".codex/esir/asset-generators/steam-bots/review-data.lua"],
+      "paths": [
+        ".codex/esir/asset-generators/steam-bots/*",
+        "exotic-space-industries-remembrance/scripts/data-updates/rp-steam-roboports.lua",
+        "exotic-space-industries-remembrance-graphics-6/graphics/entities/steam-bots/*.png"
+      ],
+      "cases": [{"id": "candidate"}], "profiles": [{"id": "default", "quality": "enabled"}],
+      "deadline_ticks": 3600, "timeout_seconds": 600,
+      "launch": {"scenario": "esir-qc-native-tests/native", "helper": "scripts/qc/native-tests/helper", "report": "native-test-{phase}.json"},
+      "checkpoint_executor": "server", "supplementary_evidence": [],
+      "notes": "Seven final robot sprite states, matching shadows, cargo and charge policy, death and hit presentation. The graphical fixture captures delivery and repair separately.",
+      "acceptance": "requires matching fresh receipt"
+    },
+    {
+      "id": "exotic-magazines",
+      "eligibility": "active", "core": false, "engine_version": "2.1.25",
+      "quick": {"cases": ["candidate"], "profiles": ["default"]},
+      "evidence_kind": ["final-data", "native-functional"],
+      "inventory": ["scripts/qc/exotic-magazines"],
+      "paths": [
+        "scripts/qc/exotic-magazines/*",
+        "exotic-space-industries-remembrance/prototypes/computer-age/exotic-magazines.lua",
+        "exotic-space-industries-remembrance/prototypes/computer-age/exotic-magazine-effects.lua",
+        "../salvo-projectile-effects/salvo-projectile-effects/graphics/bullet-lingering/*.png",
+        "exotic-space-industries-remembrance-graphics-4/graphics/items/exotic-magazines/exotic-magazine-*.png",
+        "exotic-space-industries-remembrance-graphics-4/graphics/items/exotic-magazines/magazine-payload-*.png"
+      ],
+      "cases": [{"id": "candidate"}],
+      "profiles": [{"id": "default", "quality": "enabled"}],
+      "deadline_ticks": 3600, "timeout_seconds": 600,
+      "launch": {"scenario": "esir-qc-native-tests/native", "helper": "scripts/qc/native-tests/helper", "report": "native-test-{phase}.json"},
+      "checkpoint_executor": "server", "supplementary_evidence": ["rendered"],
+      "notes": "Checks the eleven component icon paths and recipe inheritance, native transport-line insertion, eight assembly recipes and the selected style, atlas layout and timing of all sixteen lingering sticker animations. Visual readability requires a graphical inspection.",
+      "acceptance": "requires matching fresh receipt"
+    },
+    {
+      "id": "bullet-impacts",
+      "eligibility": "needs-port",
+      "core": false,
+      "evidence_kind": ["host-lua"],
+      "inventory": ["scripts/qc/bullet-impacts"],
+      "paths": ["scripts/qc/bullet-impacts/*", "exotic-space-industries-remembrance/lib/bullet-impact-*.lua", "../salvo-projectile-effects/salvo-projectile-effects/graphics/bullet-impacts/*"],
+      "cases": [],
+      "profiles": [],
+      "supplementary_evidence": [],
+      "existing_workflow": {
+        "executor": "external",
+        "command": ".tools/lua-5.4.8/lua54.exe scripts/qc/bullet-impacts/test_effects.lua",
+        "reference": "scripts/qc/bullet-impacts/README.md",
+        "named_rows": ["original", "lean", "standard"]
+      },
+      "acceptance": "Host Lua fixture exercises impact effects with synthetic donors.",
+      "port_requirements": ["Add a native Factorio fixture and adapter before claiming engine coverage."]
+    },
+    {
+      "id":"bullet-visuals-review",
+      "quick":{"cases":["candidate"],"profiles":["standard-ballistic"]},
+      "eligibility":"active","core":false,"engine_version":"2.1.25",
+      "evidence_kind":["native-functional","rendered"],
+      "inventory":[".codex/esir/asset-generators/bullet-visuals/native_review.lua"],
+      "paths":[".codex/esir/asset-generators/bullet-visuals/native_review.lua"],
+      "cases":[{"id":"candidate"},{"id":"reload","requires":["candidate"]}],
+      "profiles":[
+        {"id":"standard-ballistic","quality":"enabled","fidelity":"standard","ballistic":true,"capture":true},
+        {"id":"standard-instant","quality":"enabled","fidelity":"standard","ballistic":false,"capture":true}
+      ],
+      "deadline_ticks":1800,"timeout_seconds":600,
+      "budget_reason":"Sixteen sixty-tick bearings plus queued screenshot completion; the explicit graphical checkpoint owns captures.",
+      "launch":{"scenario":"esir-qc-native-tests/native","helper":"scripts/qc/native-tests/helper","report":"native-test-{phase}.json"},
+      "checkpoint_executor":"graphical","supplementary_evidence":[],
+      "notes":"Explicit graphical checkpoint: eleven families, eight bearings, day/night, normal and distant zoom. Host must inspect actual PNGs; captures do not imply art approval or performance.",
+      "acceptance":"requires matching fresh receipt"
+    },
+    {
+      "id":"bullet-visuals-pilot",
+      "quick":{"cases":["candidate"],"profiles":["three-families"]},
+      "eligibility":"historical","core":false,"engine_version":"2.1.24",
+      "evidence_kind":["final-data","native-functional","save-reload"],
+      "inventory":["scripts/qc/bullet-visuals/pilot.json"],
+      "paths":["scripts/qc/bullet-visuals/pilot.json"],
+      "cases":[{"id":"candidate"},{"id":"reload","requires":["candidate"]}],
+      "profiles":[{"id":"three-families","quality":"enabled","fidelity":"standard","ballistic":true,"expected_families":3}],
+      "deadline_ticks":3600,"timeout_seconds":600,
+      "launch":{"scenario":"esir-qc-native-tests/native","helper":"scripts/qc/native-tests/helper","report":"native-test-{phase}.json"},
+      "checkpoint_executor":"server","supplementary_evidence":[],
+      "notes":"Completed early engine check for piercing, corrosive and arc only. The current pack contains eleven families; use bullet-visuals for maintained qualification. Historical pilot receipts do not substitute for it.",
+      "existing_workflow":{"executor":"historical","reference":"scripts/qc/bullet-visuals/README.md","replacement_suite":"bullet-visuals"},
+      "acceptance":"requires matching fresh receipt"
+    },
+    {
+      "id": "bullet-visuals",
+      "quick": {"cases": ["candidate"], "profiles": ["standard-ballistic"]},
+      "eligibility": "active", "core": false, "engine_version": "2.1.25",
+      "evidence_kind": ["final-data", "native-functional", "save-reload"],
+      "inventory": ["scripts/qc/bullet-visuals"],
+      "paths": ["scripts/qc/bullet-visuals/*", ".codex/esir/asset-generators/bullet-visuals/*", ".codex/esir/asset-generators/bullet-visuals/integration/lib/*.lua", ".codex/esir/asset-generators/bullet-visuals/integration/scripts/data-final-updates/*.lua", ".codex/esir/asset-generators/bullet-visuals/integration/locale/*/*.cfg", "exotic-space-industries-remembrance/lib/bullet-visual-*.lua", "exotic-space-industries-remembrance/scripts/data-final-updates/bullet-visuals.lua", "exotic-space-industries-remembrance/locale/*/bullet-visuals.cfg", "../salvo-projectile-effects/salvo-projectile-effects/graphics/bullet-visuals/*"],
+      "cases": [{"id":"candidate"},{"id":"reload","requires":["candidate"]}],
+      "profiles": [
+        {"id":"off-ballistic","quality":"enabled","fidelity":"off","ballistic":true},
+        {"id":"lean-ballistic","quality":"enabled","fidelity":"lean","ballistic":true},
+        {"id":"standard-ballistic","quality":"enabled","fidelity":"standard","ballistic":true},
+        {"id":"off-instant","quality":"enabled","fidelity":"off","ballistic":false},
+        {"id":"lean-instant","quality":"enabled","fidelity":"lean","ballistic":false},
+        {"id":"standard-instant","quality":"enabled","fidelity":"standard","ballistic":false},
+        {"id":"shared-foreign","quality":"enabled","fidelity":"standard","ballistic":false,"foreign":true},
+        {"id":"trails-standard","quality":"enabled","fidelity":"standard","ballistic":true,"test_dependencies":[{"name":"bullet-trails","version":"0.8.0","sha256":"8ab06c49c7db39f8352614f124655d2dd26ff1cad046853f9dbabf55c3bd7cc8","location":"factorio-user-mods"}]},
+        {"id":"trails-off","quality":"enabled","fidelity":"off","ballistic":false,"test_dependencies":[{"name":"bullet-trails","version":"0.8.0","sha256":"8ab06c49c7db39f8352614f124655d2dd26ff1cad046853f9dbabf55c3bd7cc8","location":"factorio-user-mods"}]}
+      ],
+      "deadline_ticks": 11000, "timeout_seconds": 600,
+      "budget_reason": "Fifty-five sequential three-round weapon cases, 180 ticks each, then three 120-tick parallel comparisons of eleven projectile families and checkpoint creation.",
+      "launch": {"scenario":"esir-qc-native-tests/native","helper":"scripts/qc/native-tests/helper","report":"native-test-{phase}.json"},
+      "checkpoint_executor":"server", "supplementary_evidence":[],
+      "notes":"Staged art and production Lua; complete prototype preservation, native firing and ordinary reload. Visual approval, compatibility, in-flight configuration transitions and performance have separate receipts.",
+      "acceptance":"requires matching fresh receipt"
+    },
+    {
+      "id": "scrap-recycling",
+      "quick": {"cases": ["candidate"], "profiles": ["complex-quality"]},
+      "eligibility": "active", "core": false, "engine_version": "2.1.25",
+      "evidence_kind": ["final-data", "native-functional", "save-reload"],
+      "inventory": ["scripts/qc/scrap-recycling"],
+      "paths": ["scripts/qc/scrap-recycling/*", "exotic-space-industries-remembrance/lib/scrap-salvage-config.lua", "exotic-space-industries-remembrance/prototypes/planet-fulgora/*", "exotic-space-industries-remembrance/scripts/data-final-updates/recycling.lua", "exotic-space-industries-remembrance/locale/*/scrap-salvage.cfg", "exotic-space-industries-remembrance-graphics-6/graphics/icons/scrap-salvage/*", "exotic-space-industries-remembrance-graphics-6/graphics/entities/reclamation-furnace/*", ".codex/esir/blueprints/recycling.md"],
+      "cases": [{"id":"candidate"},{"id":"reload","requires":["candidate"]}],
+      "profiles": [{"id":"complex-quality","quality":"enabled","scrap_mode":"complex"},{"id":"original-quality","quality":"enabled","scrap_mode":"original"},{"id":"complex-no-quality","quality":"disabled","scrap_mode":"complex"},{"id":"original-no-quality","quality":"disabled","scrap_mode":"original"},{"id":"complex-quality-triggers","quality":"enabled","scrap_mode":"complex","trigger_research":true}],
+      "deadline_ticks": 12000, "timeout_seconds": 600,
+      "budget_reason": "Eight automatic crafts of the longest salvage feedstock take about 10000 ticks at speed one; all twenty inputs run concurrently.",
+      "launch": {"scenario":"esir-qc-native-tests/native","helper":"scripts/qc/native-tests/helper","report":"native-test-{phase}.json"},
+      "checkpoint_executor": "server", "supplementary_evidence": [],
+      "notes": "Original and complex acquisition, salvage graph, automatic reclamation, plasma and arc remelting, quality and ordinary save/reload. Startup-mode transitions and graphical handcraft remain separate evidence.",
+      "acceptance": "requires matching fresh receipt"
+    },
+    {
+      "id": "fluid-rupture-pollution",
+      "quick": {"cases": ["candidate"], "profiles": ["default"]},
+      "eligibility": "active", "core": false, "engine_version": "2.1.25",
+      "evidence_kind": ["final-data", "native-functional", "save-reload"],
+      "inventory": ["scripts/qc/fluid-rupture-pollution"],
+      "paths": ["scripts/qc/fluid-rupture-pollution/*", "exotic-space-industries-remembrance/scripts/control/fluid-rupture-effects.lua", "exotic-space-industries-remembrance/scripts/control/flammable-fluids.lua", "exotic-space-industries-remembrance/scripts/data-updates/flammable-fluids.lua", "exotic-space-industries-remembrance/locale/*/flammable-fluids.cfg", ".codex/esir/blueprints/fluid-safety-and-ruptures.md"],
+      "cases": [{"id":"candidate"},{"id":"reload","requires":["candidate"]}],
+      "profiles": [{"id":"default","quality":"enabled"}],
+      "deadline_ticks": 3600, "timeout_seconds": 600,
+      "launch": {"scenario":"esir-qc-native-tests/native","helper":"scripts/qc/native-tests/helper","report":"native-test-{phase}.json"},
+      "checkpoint_executor": "server", "supplementary_evidence": [],
+      "notes": "Existing rupture pollution amounts and statistics attribution on pollution, spore and pollutant-free surfaces; final identity, native deaths, fluid-safety breaches, fidelity, underground follow-through and ordinary reload. Graph appearance requires separate rendered review.",
+      "acceptance": "requires matching fresh receipt"
+    },
+    {
+      "id": "recycling-conservation",
+      "quick": {"cases": ["candidate"], "profiles": ["quality-enabled"]},
+      "eligibility": "active", "core": false, "engine_version": "2.1.25",
+      "evidence_kind": ["final-data", "native-functional"],
+      "inventory": ["scripts/qc/recycling-conservation"],
+      "checkpoint_executor": "server",
+      "paths": ["scripts/qc/recycling-conservation/*", "exotic-space-industries-remembrance/lib/recycling-policy.lua", "exotic-space-industries-remembrance/scripts/data-final-updates/recycling.lua", "exotic-space-industries-remembrance/scripts/data-final-updates/final-recipe-fixes.lua", ".codex/esir/blueprints/recipe-economy.md"],
+      "cases": [{"id": "candidate"}],
+      "profiles": [{"id": "quality-enabled", "quality": "enabled"}, {"id": "quality-disabled", "quality": "disabled"}],
+      "deadline_ticks": 3600, "timeout_seconds": 600,
+      "launch": {"scenario":"esir-qc-native-tests/native","helper":"scripts/qc/native-tests/helper","report":"native-test-{phase}.json"},
+      "supplementary_evidence": [],
+      "notes": "Final recycling yields and unlocks, alternative-recipe ceilings and native manufacturing and recycling.",
+      "acceptance": "requires matching fresh receipt"
+    },
+    {
+      "id": "water-freezing",
+      "quick": {"cases": ["candidate"], "profiles": ["default"]},
+      "eligibility": "active",
+      "core": false,
+      "engine_version": "2.1.25",
+      "evidence_kind": ["native-functional", "save-reload"],
+      "inventory": ["scripts/qc/water-freezing"],
+      "paths": [
+        "scripts/qc/water-freezing/*",
+        "exotic-space-industries-remembrance/scripts/data-updates/vanilla-updates/planets/aquilo.lua",
+        "exotic-space-industries-remembrance/locale/*/water-freezing.cfg"
+      ],
+      "cases": [{"id": "candidate"}, {"id": "reload", "requires": ["candidate"]}],
+      "profiles": [{"id": "default", "quality": "enabled"}],
+      "deadline_ticks": 3600,
+      "timeout_seconds": 600,
+      "launch": {
+        "scenario": "esir-qc-native-tests/native",
+        "helper": "scripts/qc/native-tests/helper",
+        "report": "native-test-{phase}.json"
+      },
+      "checkpoint_executor": "server",
+      "supplementary_evidence": [],
+      "notes": "Freezing quantities, paired coolant ratio, actual machine times, gas-output blocking, unlocks and reload.",
+      "acceptance": "requires matching fresh receipt"
+    },
+    {
       "id": "arrival-effects",
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
-      "eligibility": "active", "core": false, "engine_version": "2.1.24",
+      "eligibility": "active", "core": false, "engine_version": "2.1.25",
       "evidence_kind": ["native-functional", "save-reload"],
       "inventory": ["scripts/qc/arrival-effects"],
       "paths": ["scripts/qc/arrival-effects/*", "exotic-space-industries-remembrance-graphics-7/info.json", "exotic-space-industries-remembrance-graphics-7/graphics/arrival-effects/**/*.png", "exotic-space-industries-remembrance-graphics-8/info.json", "exotic-space-industries-remembrance/lib/arrival-effects*.lua", "exotic-space-industries-remembrance/prototypes/arrival-effects.lua", "exotic-space-industries-remembrance/lib/echo-codex.lua", "exotic-space-industries-remembrance-graphics-8/graphics/arrival-effects/**/*.png", "exotic-space-industries-remembrance-graphics-8/sounds/arrival-effects/*"],
@@ -42,7 +248,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": false,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": ["native-functional", "save-reload"],
       "inventory": ["scripts/qc/gate-quality", "scripts/qc/factorio-2.1/gate-native.lua"],
       "paths": ["scripts/qc/gate-quality/*", "scripts/qc/factorio-2.1/gate-native.lua", "exotic-space-industries-remembrance/scripts/control/gate.lua", "exotic-space-industries-remembrance/scripts/control/gate-estimator.lua", "exotic-space-industries-remembrance/lib/gate-*.lua", "exotic-space-industries-remembrance/locale/*/gate-estimator.cfg", ".codex/esir/blueprints/gate.md"],
@@ -61,7 +267,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": false,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": ["native-initialization"],
       "inventory": [],
       "paths": [],
@@ -80,7 +286,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["quality-enabled"]},
       "eligibility": "active",
       "core": false,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": ["native-functional", "save-reload"],
       "inventory": ["scripts/qc/combustion-turbine"],
       "paths": ["scripts/qc/combustion-turbine/*", "exotic-space-industries-remembrance/scripts/control/combustion-turbine*.lua", "exotic-space-industries-remembrance/prototypes/combustion-turbine-oxygen.lua", "exotic-space-industries-remembrance/lib/combustion-turbine-config.lua"],
@@ -99,7 +305,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["quality-enabled"]},
       "eligibility": "active",
       "core": false,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": ["native-functional"],
       "inventory": ["scripts/qc/combustion-turbine"],
       "paths": ["scripts/qc/combustion-turbine/*"],
@@ -138,7 +344,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": false,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": ["native-functional"],
       "inventory": ["scripts/qc/gaia-resources"],
       "paths": [
@@ -152,7 +358,7 @@
       "deadline_ticks": 3600,
       "timeout_seconds": 600,
       "launch": {"scenario": "esir-qc-native-tests/native", "helper": "scripts/qc/native-tests/helper", "report": "native-test-{phase}.json"},
-      "profile_requirements": {"development_profile": ".codex/esir/factorio-development.json", "engine": "2.1.24", "dependency_selection": "exact development lock"},
+      "profile_requirements": {"development_profile": ".codex/esir/factorio-development.json", "engine": "2.1.25", "dependency_selection": "exact development lock"},
       "supplementary_evidence": ["native-map-preview", "historical-migration", "geographic-distribution"],
       "commands": ["invoke-esir-dev -Task qc-gaia-resources"],
       "notes": "Current six-resource presence in a 4096 square at seed 1000. The dedicated preview command owns eight seed rows and six resource-disable rows. Historical generation, reforge and geographic distribution retain separate evidence.",
@@ -164,7 +370,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": false,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": ["native-functional", "native-gui", "controlled-migration", "save-reload"],
       "inventory": ["scripts/qc/runtime-options"],
       "paths": [
@@ -209,7 +415,7 @@
       "checkpoint_executor":"graphical",
       "profile_requirements": {
         "development_profile":".codex/esir/factorio-development.json",
-        "engine":"2.1.24",
+        "engine":"2.1.25",
         "dependency_selection":"exact development lock"
       },
       "supplementary_evidence":["rendered","multiplayer"],
@@ -290,7 +496,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": true,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "save-reload"
@@ -331,7 +537,7 @@
       "acceptance": "requires matching fresh receipt",
       "profile_requirements": {
         "development_profile": ".codex/esir/factorio-development.json",
-        "engine": "2.1.24",
+        "engine": "2.1.25",
         "dependency_selection": "exact development lock"
       },
       "checkpoint_executor": "server"
@@ -341,7 +547,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": true,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "save-reload"
@@ -382,7 +588,7 @@
       "acceptance": "requires matching fresh receipt",
       "profile_requirements": {
         "development_profile": ".codex/esir/factorio-development.json",
-        "engine": "2.1.24",
+        "engine": "2.1.25",
         "dependency_selection": "exact development lock"
       },
       "checkpoint_executor": "server"
@@ -392,7 +598,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": true,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "save-reload"
@@ -432,7 +638,7 @@
       "acceptance": "requires matching fresh receipt",
       "profile_requirements": {
         "development_profile": ".codex/esir/factorio-development.json",
-        "engine": "2.1.24",
+        "engine": "2.1.25",
         "dependency_selection": "exact development lock"
       },
       "checkpoint_executor": "server"
@@ -442,7 +648,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["triggers-1-flatten-0"]},
       "eligibility": "active",
       "core": true,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "save-reload"
@@ -451,6 +657,7 @@
       "paths": [
         "exotic-space-industries-remembrance/lib/data.lua",
         "exotic-space-industries-remembrance/scripts/data-updates/vanilla-updates/planets/vulcanus.lua",
+        "exotic-space-industries-remembrance/scripts/data-updates/vanilla-updates/planets/aquilo.lua",
         "exotic-space-industries-remembrance/scripts/data-final-updates/*tech*.lua",
         "exotic-space-industries-remembrance/scripts/data-final-updates/set-*.lua",
         "scripts/qc/factorio-2.1/research-bootstrap/*"
@@ -503,7 +710,7 @@
       "acceptance": "requires matching fresh receipt",
       "profile_requirements": {
         "development_profile": ".codex/esir/factorio-development.json",
-        "engine": "2.1.24",
+        "engine": "2.1.25",
         "dependency_selection": "exact development lock"
       },
       "checkpoint_executor": "server"
@@ -513,7 +720,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": true,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "save-reload"
@@ -558,7 +765,7 @@
       "acceptance": "requires matching fresh receipt",
       "profile_requirements": {
         "development_profile": ".codex/esir/factorio-development.json",
-        "engine": "2.1.24",
+        "engine": "2.1.25",
         "dependency_selection": "exact development lock"
       },
       "checkpoint_executor": "graphical"
@@ -568,7 +775,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["default"]},
       "eligibility": "active",
       "core": true,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "save-reload"
@@ -612,7 +819,7 @@
       "acceptance": "requires matching fresh receipt",
       "profile_requirements": {
         "development_profile": ".codex/esir/factorio-development.json",
-        "engine": "2.1.24",
+        "engine": "2.1.25",
         "dependency_selection": "exact development lock"
       },
       "checkpoint_executor": "graphical"
@@ -622,7 +829,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["quality-enabled"]},
       "eligibility": "active",
       "core": true,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "save-reload"
@@ -680,7 +887,7 @@
       "acceptance": "requires matching fresh receipt",
       "profile_requirements": {
         "development_profile": ".codex/esir/factorio-development.json",
-        "engine": "2.1.24",
+        "engine": "2.1.25",
         "dependency_selection": "exact development lock"
       },
       "checkpoint_executor": "server"
@@ -690,7 +897,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["base-only"]},
       "eligibility": "active",
       "core": false,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "infrastructure"
@@ -747,7 +954,7 @@
       "acceptance": "requires matching fresh receipt",
       "profile_requirements": {
         "development_profile": ".codex/esir/factorio-development.json",
-        "engine": "2.1.24",
+        "engine": "2.1.25",
         "dependency_selection": "base-only"
       },
       "checkpoint_executor": "graphical"
@@ -2870,6 +3077,57 @@
       "native_adapter": "not-applicable to host/static checks"
     },
     {
+      "id": "parallax-radar",
+      "eligibility": "active",
+      "core": false,
+      "engine_version": "2.1.25",
+      "quick": {
+        "cases": [
+          "candidate"
+        ],
+        "profiles": [
+          "default"
+        ]
+      },
+      "evidence_kind": [
+        "native-functional",
+        "final-data"
+      ],
+      "inventory": [
+        "scripts/qc/parallax-radar"
+      ],
+      "paths": [
+        "scripts/qc/parallax-radar/*",
+        "exotic-space-industries-remembrance/prototypes/sweeping-radar.lua",
+        "exotic-space-industries-remembrance/scripts/control/sweeping-radar.lua",
+        "exotic-space-industries-remembrance/migrations/parallax-radar.json",
+        "../parallax-radar/parallax-radar/*"
+      ],
+      "cases": [
+        {
+          "id": "candidate"
+        }
+      ],
+      "profiles": [
+        {
+          "id": "default",
+          "quality": "enabled"
+        }
+      ],
+      "deadline_ticks": 600,
+      "budget_reason": "The independent three-radar rotations finish in four service ticks.",
+      "timeout_seconds": 600,
+      "launch": {
+        "scenario": "esir-qc-native-tests/native",
+        "helper": "scripts/qc/native-tests/helper",
+        "report": "native-test-{phase}.json"
+      },
+      "checkpoint_executor": "server",
+      "supplementary_evidence": [],
+      "notes": "ESIR and a second external fleet. The companion fixtures also exercise packaged base, quality, research, save adoption and ordinary reload.",
+      "acceptance": "requires matching fresh receipt"
+    },
+    {
       "id": "sweeping-radar",
       "eligibility": "needs-port",
       "core": false,
@@ -3134,7 +3392,7 @@
       "quick": {"cases": ["candidate"], "profiles": ["quality-enabled"]},
       "eligibility": "active",
       "core": false,
-      "engine_version": "2.1.24",
+      "engine_version": "2.1.25",
       "evidence_kind": [
         "native-functional",
         "save-reload",

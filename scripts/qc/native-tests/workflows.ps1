@@ -35,7 +35,7 @@ switch ($Action) {
         $result | ConvertTo-Json -Depth 60 -Compress
     }
     'register' {
-        $run = Register-EsirArtifactRun -RepoRoot $repo -Workflow $data.task -EngineVersion '2.1.24' `
+        $run = Register-EsirArtifactRun -RepoRoot $repo -Workflow $data.task -EngineVersion '2.1.25' `
             -Scenario ($data.scope | ConvertTo-Json -Compress) -Reproduction ('invoke-esir-dev -Task '+$data.task+'; see plan.json for exact scope')
         $run | ConvertTo-Json -Depth 20 -Compress
     }

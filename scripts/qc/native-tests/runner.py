@@ -25,6 +25,8 @@ FATAL_MARKERS=('non-recoverable error','error while running','failed to load mod
 def harness_inputs():
     roots=['scripts/qc/'+name for name in ('native-tests','gaia-resources','runtime-options','orbital-logistics','build-dispatch','runtime-contracts','event-tick','induction-circuit','mirroring','combustion-turbine','factorio-2.1/research-bootstrap')]
     roots+=['.codex/skills/esir-dev/assets/zzz-scripted-research-qc_0.0.1']
+    roots+=['scripts/qc/advanced-roboport','scripts/qc/water-freezing','scripts/qc/scrap-recycling','scripts/qc/bullet-visuals',
+        '.codex/esir/asset-generators/bullet-visuals','scripts/qc/recycling-conservation']
     paths={p for root in roots for p in (REPO/root).rglob('*') if p.is_file() and p.suffix in ('.py','.ps1','.lua','.json')}
     paths.update(REPO/name for name in ('.codex/esir/test-suites.json','.codex/esir/factorio-development.json',
         'scripts/esir-dev-lib.ps1','scripts/esir-housekeeping.ps1','scripts/esir-qc-version-staging.ps1','scripts/esir_qc_storage.py',
@@ -165,8 +167,8 @@ def verify_engine_log(record, log):
     match=re.search(r'Read data path: ([^\r\n]+)',text)
     expected=Path(record['engine']).resolve().parents[2]/'data'
     if not match or not Path(match[1].strip()).samefile(expected): raise RuntimeError('Engine loaded unexpected base data: '+str(log))
-    if not re.search(r'Factorio 2\.1\.24 \(build',text) or 'Loading mod base 2.1.24 (data.lua)' not in text:
-        raise RuntimeError('Executable/base log does not match exact 2.1.24: '+str(log))
+    if not re.search(r'Factorio 2\.1\.25 \(build',text) or 'Loading mod base 2.1.25 (data.lua)' not in text:
+        raise RuntimeError('Executable/base log does not match exact 2.1.25: '+str(log))
 
 
 def conformance(helper):
@@ -184,7 +186,7 @@ return {poll=function(tick)
  if not first then return end;first=false
  if phase=="explicit-failure" then return {complete=true,checks={{name="deliberate-negative",passed=false}}} end
  local player=game.connected_players[1]
- local checks={{name="native-player-present",passed=player~=nil},{name="engine-version",passed=script.active_mods.base=="2.1.24"}}
+ local checks={{name="native-player-present",passed=player~=nil},{name="engine-version",passed=script.active_mods.base=="2.1.25"}}
  if player then
   local gui=player.gui.screen.add{type="frame",name="esir_native_probe"}
   checks[#checks+1]={name="native-gui-element",passed=gui.valid};gui.destroy()
@@ -201,7 +203,7 @@ def execute_row(row, engine=None, qualification=None):
     print(f"Native tests: {suite}/{profile['id']} ({', '.join(case_ids)})",file=sys.stderr,flush=True)
     try:
         if harness_inputs()!=START_HARNESS: raise RuntimeError('Runner/fixture inputs changed since this process started; rerun the selection')
-        record=managed('stage',{'engine':engine,'base_only':suite=='runner-conformance','quality':profile['quality'],
+        record=managed('stage',{'engine':engine,'base_only':suite=='runner-conformance','quality':profile['quality'],'test_dependencies':profile.get('test_dependencies',[]),
             'scenario':suite+'/'+profile['id'],'reproduction':f'invoke-esir-dev -Task qc-test -Suite {suite} -TestProfile {profile["id"]}'})
     except Exception as error:
         return {'suite':suite,'profile':profile['id'],'overall_status':'failed','error':str(error),'stage':'registration/staging'}
@@ -220,7 +222,7 @@ def execute_row(row, engine=None, qualification=None):
         # Capture after every explicitly selected content dependency. Presence on
         # disk never introduces dependencies or adds a matrix row.
         info=read_json(helper/'info.json')
-        info['dependencies']=['base = 2.1.24']+['? '+name for name,enabled in sorted(selected_mods.items()) if enabled and name not in ('base',info['name'])]
+        info['dependencies']=['base = 2.1.25']+['? '+name for name,enabled in sorted(selected_mods.items()) if enabled and name not in ('base',info['name'])]
         write_json(helper/'info.json',info)
         if suite=='runner-conformance': conformance(helper)
         else:
@@ -232,7 +234,7 @@ def execute_row(row, engine=None, qualification=None):
             result['injected_defect']=qualification(main,helper,suite)
             metadata['injected_defect']=result['injected_defect']
         initial={'run_id':record['run_id'],'suite':suite,'profile':profile['id'],'phase':'candidate',
-            'cases':['candidate'],'deadline_ticks':row['deadline_ticks'],'checkpoint':True,'input_hash':'pending','engine_version':'2.1.24'}
+            'cases':['candidate'],'deadline_ticks':row['deadline_ticks'],'checkpoint':True,'input_hash':'pending','engine_version':'2.1.25'}
         initial['expected_mods']=selected_mods
         initial['parameters']=metadata.get('parameters',{})
         # Runtime identity is not a source/config change between candidate and reload.
