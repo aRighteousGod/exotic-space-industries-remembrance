@@ -20,6 +20,15 @@ local SOUTH = 8
 
 local force_simulation = {factoriopedia_simulation = true}
 
+-- blueprint-ref: .codex/esir/blueprints/recycling.md#salvage
+local reclamation_preview_update = [[
+local entity = game.surfaces[1].find_entity("ei-reclamation-furnace", {0, 0})
+if entity and entity.valid then
+    entity.get_inventory(defines.inventory.crafter_output).clear()
+    entity.get_inventory(defines.inventory.crafter_input).insert{name="ei-seized-drive-unit",count=50}
+end
+]]
+
 local function companion(name, x, y, direction, opts)
     local entity = {}
 
@@ -620,6 +629,23 @@ end
 return function(api)
     local simulation = api.simulation
     local entries = {}
+    entries[#entries+1] = api.entity("ei-reclamation-furnace", {
+        type="furnace",hit="entity",sound="machine",force=force_simulation,
+        simulation=api.simulation.entity("ei-reclamation-furnace", {
+            camera_position={0,-0.2},camera_zoom=1.08,
+            tiles={name="refined-concrete",area={{-8,-5},{8,5}}},
+            active=true,init_update_count=180,
+            post_init=[[
+main_entity.force.recipes["ei-reclaim-seized-drive-unit"].enabled=true
+surface.create_entity{name="substation",position={4,0},force=main_entity.force}
+local supply=surface.create_entity{name="electric-energy-interface",position={7,0},force=main_entity.force}
+supply.power_usage=0
+supply.power_production=1000000000
+supply.electric_buffer_size=1000000000
+]]..reclamation_preview_update,
+            update=reclamation_preview_update,
+        }),
+    })
 
     local containers = {
         {name = "ei-1x1-container", prototype_type = "container", size = 1},

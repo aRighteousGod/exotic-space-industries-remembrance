@@ -236,6 +236,7 @@ local family_assignments = {
     "ei-advanced-port",
     "ei-advanced-refinery",
     "ei-arc-furnace",
+    "ei-reclamation-furnace",
     "ei-bio-chamber",
     "ei-bio-reactor",
     "ei-castor",

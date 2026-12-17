@@ -308,6 +308,7 @@ function model.menu(player_index)
             bots = 1,
         },
         new_mechanics = {
+            scrap_reclamation = 1,
             beacon_overhaul = 1,
             factory_passage = 1,
             specialised_pipes = 1,
@@ -1550,6 +1551,12 @@ function model.neutron_collector(player_index, element)
 end
 
 function model.page_content(page_name, player_index, element)
+    -- blueprint-ref: .codex/esir/blueprints/recycling.md#salvage
+    if page_name=="scrap_reclamation" then
+        element.add{type="label",caption={"scrap-salvage.guide-title"},style="heading_1_label"}
+        for index=1,10 do add_wrapped_label(element,{"scrap-salvage.guide"..index},760) end
+        return
+    end
     if page_name=="factory_passage" then model.factory_passage(player_index,element);return end
     if ecology_guide_sections[page_name] and page_name~="terrain_evolution" then
         add_ecology_guide(page_name,element)

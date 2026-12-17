@@ -560,3 +560,12 @@ data:extend(require("lib/terrain-alert-config").definitions)
 data:extend(require("lib/alert-catalog").setting_definitions())
 data:extend(require("lib/alert-icon-sets").setting_definitions())
 require("lib/runtime-options-config").install()
+data:extend({{
+    type = "string-setting",
+    name = "ei-scrap-recycling-mode",
+    setting_type = "startup",
+    default_value = "complex",
+    allowed_values = {"original", "complex"},
+    order = "d-scrap-recycling",
+}})
+

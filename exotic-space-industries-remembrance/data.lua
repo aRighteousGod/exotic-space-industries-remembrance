@@ -116,5 +116,6 @@ end
 require("prototypes/terrain-evolution")
 require("prototypes/alerts")
 require("prototypes/factory-passage")
+require("prototypes/planet-fulgora/scrap-salvage").declare()
 require("lib/recipe-routing").declare_and_grant()
 require("lib/recycling-policy").capture_initial()

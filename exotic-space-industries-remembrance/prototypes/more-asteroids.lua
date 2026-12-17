@@ -712,7 +712,6 @@ data:extend(
         results =
         {
         --{type = "item", name = "scrap", amount_min = 5,amount_max=20},
-		    {type = "item", name = "ei-crushed-neodym", amount = 1, independent_probability = 0.001},
         {type = "item", name = "ei-scrap-asteroid-chunk", amount = 1, independent_probability = 0.2},
         {type = "item", name = "ei-worm-torn-relay-core", amount = 1, independent_probability = 0.02}
         },
@@ -736,7 +735,6 @@ data:extend(
         results =
         {
         --{type = "item", name = "scrap", amount_min = 10, amount_max = 20},
-    		{type = "item", name = "ei-crushed-neodym", amount = 1, independent_probability = 0.004},
         {type = "item", name = "ei-scrap-asteroid-chunk", amount = 1, independent_probability = 0.05},
         {type = "item", name = "ei-worm-torn-relay-core", amount = 1, independent_probability = 0.04}
         },

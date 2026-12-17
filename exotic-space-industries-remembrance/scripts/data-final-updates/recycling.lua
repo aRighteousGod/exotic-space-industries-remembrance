@@ -211,7 +211,9 @@ if recycler then
     if sac and not ei_lib.table_contains_value(sac_exclude,output.name) then
         output.amount_min = output.amount_min or 0
         output.amount_max = 4--output.amount_max or 1
-        table.insert(sac.results,output)
+        -- Original ESIR's effective planetary yield was also 0..4 here.
+        -- Keep that value deliberately, but do not alias the asteroid product.
+        table.insert(sac.results,table.deepcopy(output))
     end
     if saca and not ei_lib.table_contains_value(saca_exclude,output.name) then
         output_bak.amount_min = output.amount_min or 0
@@ -219,6 +221,9 @@ if recycler then
         table.insert(saca.results,output_bak)
     end
     end
+    local salvage = require("prototypes/planet-fulgora/scrap-salvage")
+    salvage.install_recipes()
+    salvage.replace_sources()
     data.raw.recipe["ei-nuclear-waste-recycling"] = nil
     removed_recipes["ei-nuclear-waste-recycling"] = true
 
