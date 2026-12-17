@@ -1,0 +1,4 @@
+interface:
+  display_name: "ESIR Companion Extraction"
+  short_description: "Extract ESIR features into standalone Factorio companions"
+  default_prompt: "Use $esir-extract-companion to trace this ESIR feature, identify the public companion contract, and work through the requested extraction scope."
